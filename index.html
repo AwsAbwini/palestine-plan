@@ -11,6 +11,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="خطة فلسطين">
+<script src="firebase-config.js"></script>
+<script>if(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey)document.documentElement.classList.add('locked','checking')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -127,9 +129,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:820px){.hgrid,.today-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.it{grid-template-columns:auto minmax(0,1fr)}.it .go{grid-column:2;justify-self:start}.ring svg{width:90px;height:90px}.logo{margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* accounts */
+[hidden]{display:none!important}
+#auth{display:none;min-height:100vh;padding:28px 16px 40px}
+html.locked #auth{display:block}
+html.locked body>header,html.locked body>nav,html.locked body>main,html.locked body>footer,html.locked #ov{display:none!important}
+.abox{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--green);border-radius:16px;padding:22px}
+.abox .logo{width:100%;margin:0 0 20px}
+.abox h1{font-size:24px;color:var(--green);margin-bottom:4px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--alt);border-radius:99px;padding:4px;margin:16px 0}
+.atabs button{border:0;background:none;border-radius:99px;min-height:42px;font-weight:600;color:var(--mute)}
+.atabs button.on{background:var(--green);color:#fff}
+.abox form .btn{width:100%;margin-top:4px}
+.amsg{min-height:1.4em;font-size:14px;margin:8px 0 0}
+.amsg.err{color:var(--red)}.amsg.ok{color:var(--green)}
+.linkbtn{background:none;border:0;color:var(--green);text-decoration:underline;padding:8px 0;min-height:40px;font-size:14px}
+html.checking #authForm,html.checking .atabs{display:none}
+.waitmsg{display:none;text-align:center;color:var(--mute);padding:20px 0}
+html.checking .waitmsg{display:block}
+#acctCard{display:none}html.hasacct #acctCard{display:block}
 </style>
 </head>
 <body>
+<div id="auth" role="main">
+<div class="abox">
+<img class="logo" src="logo.png" alt="برنامج فلسطين · منتدى الشرق" width="905" height="160">
+<h1>خطة اللحاق: قضية فلسطين</h1>
+<p class="small" style="margin:0">سجّل لحفظ تقدمك ونتائج اختباراتك في حسابك، وفتحها من أي جهاز.</p>
+<div class="waitmsg">جارٍ التحقق من الحساب…</div>
+<div class="atabs" role="tablist"><button type="button" class="on" id="tabIn" role="tab" aria-selected="true">تسجيل الدخول</button><button type="button" id="tabUp" role="tab" aria-selected="false">إنشاء حساب</button></div>
+<form id="authForm" novalidate>
+<div class="field" id="nameRow" hidden><label for="aName">الاسم</label><input id="aName" autocomplete="name"></div>
+<div class="field"><label for="aEmail">البريد الإلكتروني</label><input id="aEmail" type="email" autocomplete="email" dir="ltr" required></div>
+<div class="field"><label for="aPass">كلمة المرور</label><input id="aPass" type="password" autocomplete="current-password" dir="ltr" required minlength="6"></div>
+<div class="field" id="pass2Row" hidden><label for="aPass2">تأكيد كلمة المرور</label><input id="aPass2" type="password" autocomplete="new-password" dir="ltr"></div>
+<button class="btn" id="aSubmit" type="submit">دخول</button>
+<button class="linkbtn" id="forgotBtn" type="button">نسيت كلمة المرور؟</button>
+<p class="amsg" id="aMsg" role="status"></p>
+</form>
+</div>
+</div>
 <header class="top">
 <div class="wrap">
 <img class="logo" src="logo.png" alt="برنامج فلسطين · منتدى الشرق" width="905" height="160">
@@ -174,6 +213,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 <section id="v-reminders">
 <div class="two">
+<div class="card" id="acctCard">
+<h2 style="font-size:22px;margin-bottom:8px">حسابي</h2>
+<p style="margin:0"><b id="acctName"></b><br><span class="small" id="acctEmail" dir="ltr"></span></p>
+<p class="small" id="syncMsg" style="margin:8px 0 12px">تقدمك محفوظ في حسابك.</p>
+<button class="btn alt" id="signOutBtn" type="button">تسجيل الخروج</button>
+</div>
 <div class="card">
 <h2 style="font-size:22px;margin-bottom:12px">موعد الخطة</h2>
 <div class="field"><label for="startDate">تاريخ بداية اليوم الأول</label><input type="date" id="startDate"></div>
@@ -372,7 +417,9 @@ const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 let S={start:ymd(new Date()),remind:'20:00',done:{},quiz:{},notif:0,lastNote:''};
 const load=d=>{if(d&&typeof d==='object')S={...S,...d,done:{...(d.done||{})},quiz:{...(d.quiz||{})}}};
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.cloudSave?.(S)};
+const BLANK=JSON.stringify(S);
+window.app={get:()=>JSON.parse(JSON.stringify(S)),set:d=>{S=JSON.parse(BLANK);load(d);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll()},clear:()=>{S=JSON.parse(BLANK);try{localStorage.removeItem(KEY)}catch(e){}renderAll()}};
 
 const ITEM={};WEEKS.forEach(w=>w.items.forEach(it=>{it.w=w.id;ITEM[it.id]=it}));
 const WK=Object.fromEntries(WEEKS.map(w=>[w.id,w]));
@@ -500,6 +547,130 @@ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(
 if(ios&&!standalone){$('install').classList.add('on');$('installBtn').hidden=true;$('install').querySelector('.small').textContent='على الآيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».'}
 
 route();renderAll();
+}
+</script>
+<script type="module">
+/* Accounts: Firebase email/password sign-in, each person's progress saved in Firestore at users/{uid}.
+   Does nothing until firebase-config.js holds a real config. */
+const cfg = window.FIREBASE_CONFIG;
+if (cfg && cfg.apiKey) {
+  const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const msg = (text, ok) => { const m = $('aMsg'); m.textContent = text; m.className = 'amsg ' + (ok ? 'ok' : 'err'); };
+  const ERR = {
+    'auth/invalid-email': 'البريد الإلكتروني غير صحيح.',
+    'auth/missing-password': 'اكتب كلمة المرور.',
+    'auth/weak-password': 'كلمة المرور قصيرة: 6 أحرف على الأقل.',
+    'auth/email-already-in-use': 'هذا البريد مسجّل من قبل. استخدم «تسجيل الدخول».',
+    'auth/invalid-credential': 'البريد أو كلمة المرور غير صحيحة.',
+    'auth/wrong-password': 'البريد أو كلمة المرور غير صحيحة.',
+    'auth/user-not-found': 'لا يوجد حساب بهذا البريد. أنشئ حسابًا جديدًا.',
+    'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.',
+    'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت.'
+  };
+  const errText = e => ERR[e?.code] || 'حدث خطأ، حاول مرة أخرى.';
+  try {
+    const [{ initializeApp }, A, F] = await Promise.all([
+      import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
+    const fb = initializeApp(cfg);
+    const auth = A.getAuth(fb); auth.languageCode = 'ar';
+    const db = F.getFirestore(fb);
+    let mode = 'in', user = null, timer = null, ready = false;
+
+    const setMode = m => {
+      mode = m;
+      $('tabIn').classList.toggle('on', m === 'in'); $('tabIn').setAttribute('aria-selected', m === 'in');
+      $('tabUp').classList.toggle('on', m === 'up'); $('tabUp').setAttribute('aria-selected', m === 'up');
+      $('nameRow').hidden = $('pass2Row').hidden = m === 'in';
+      $('forgotBtn').hidden = m === 'up';
+      $('aPass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
+      $('aSubmit').textContent = m === 'in' ? 'دخول' : 'إنشاء الحساب';
+      msg('');
+    };
+    $('tabIn').onclick = () => setMode('in');
+    $('tabUp').onclick = () => setMode('up');
+
+    $('authForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = $('aEmail').value.trim(), pass = $('aPass').value, name = $('aName').value.trim();
+      if (mode === 'up') {
+        if (!name) return msg('اكتب اسمك.');
+        if (pass !== $('aPass2').value) return msg('كلمتا المرور غير متطابقتين.');
+      }
+      $('aSubmit').disabled = true; msg('جارٍ…', true);
+      try {
+        if (mode === 'up') {
+          const c = await A.createUserWithEmailAndPassword(auth, email, pass);
+          await A.updateProfile(c.user, { displayName: name });
+          await F.setDoc(F.doc(db, 'users', c.user.uid), { name, email, created: F.serverTimestamp() }, { merge: true });
+          showAccount(c.user);
+        } else {
+          await A.signInWithEmailAndPassword(auth, email, pass);
+        }
+        $('authForm').reset();
+      } catch (err) { msg(errText(err)); }
+      $('aSubmit').disabled = false;
+    });
+
+    $('forgotBtn').onclick = async () => {
+      const email = $('aEmail').value.trim();
+      if (!email) return msg('اكتب بريدك الإلكتروني أولًا، ثم اضغط «نسيت كلمة المرور».');
+      try { await A.sendPasswordResetEmail(auth, email); msg('أرسلنا رابط تغيير كلمة المرور إلى بريدك (تحقق من البريد المزعج أيضًا).', true); }
+      catch (err) { msg(errText(err)); }
+    };
+
+    $('signOutBtn').onclick = async () => {
+      clearTimeout(timer); timer = null;
+      await pushNow().catch(() => {});
+      await A.signOut(auth);
+    };
+
+    const pushNow = () => user && ready
+      ? F.setDoc(F.doc(db, 'users', user.uid), { state: window.app.get(), updated: F.serverTimestamp() }, { merge: true })
+          .then(() => { $('syncMsg').textContent = 'تقدمك محفوظ في حسابك.'; })
+          .catch(() => { $('syncMsg').textContent = 'لم يُحفظ في الحساب بعد (لا يوجد اتصال). سيُحفظ عند عودة الإنترنت.'; })
+      : Promise.resolve();
+    window.cloudSave = () => { clearTimeout(timer); timer = setTimeout(pushNow, 1200); };
+    addEventListener('online', () => pushNow());
+    addEventListener('pagehide', () => { if (timer) { clearTimeout(timer); pushNow(); } });
+
+    const showAccount = u => {
+      $('acctName').textContent = u.displayName || '';
+      $('acctEmail').textContent = u.email || '';
+    };
+
+    // Combine what was saved on this device with what is saved in the account: nothing ticked is lost.
+    const merge = (cloud, local) => {
+      const out = { ...local, ...cloud, done: { ...(local.done || {}), ...(cloud.done || {}) }, quiz: { ...(local.quiz || {}) } };
+      for (const [w, r] of Object.entries(cloud.quiz || {})) {
+        const l = out.quiz[w];
+        out.quiz[w] = l ? { best: Math.max(l.best || 0, r.best || 0), tries: Math.max(l.tries || 0, r.tries || 0), last: r.last ?? l.last } : r;
+      }
+      return out;
+    };
+
+    A.onAuthStateChanged(auth, async u => {
+      user = u; ready = false;
+      root.classList.remove('checking');
+      if (!u) { window.app.clear(); root.classList.add('locked'); root.classList.remove('hasacct'); return; }
+      showAccount(u);
+      root.classList.remove('locked'); root.classList.add('hasacct');
+      try {
+        const snap = await F.getDoc(F.doc(db, 'users', u.uid));
+        const cloud = snap.exists() ? snap.data().state : null;
+        // The device is cleared on sign-out, so anything still here is this person's own (e.g. ticked before accounts existed).
+        const local = window.app.get();
+        window.app.set(cloud ? merge(cloud, local) : local);
+      } catch (e) {
+        $('syncMsg').textContent = 'تعذّر تحميل تقدمك من الحساب الآن. ستعمل الخطة على هذا الجهاز وتُحفظ لاحقًا.';
+      }
+      ready = true; pushNow();
+    });
+  } catch (e) {
+    // Firebase could not load (for example, first visit while offline): let people use the plan on this device.
+    root.classList.remove('locked', 'checking');
+  }
 }
 </script>
 </body>
