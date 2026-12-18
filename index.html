@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة اللحاق: قضية فلسطين</title>
+<meta name="description" content="خطة دراسة من 14 يومًا لمقررات المحور الأول: قضية فلسطين، مع اختبار بعد كل أسبوع.">
+<meta name="theme-color" content="#2d6e4e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خطة فلسطين">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f8f4ee;--card:#fcfaf6;--alt:#f3eee5;--sand:#e9e2d4;
+--ink:#232220;--mute:#6f6a62;--line:#e3dbcd;
+--green:#2d6e4e;--green2:#245a40;--on:#ffffff;
+--red:#8e1b33;--redbg:#f6e3e6;--okbg:#e4efe7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+h1,h2,h3{line-height:1.25;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{padding:30px 0 18px}
+.logo{display:block;width:min(440px,86%);height:auto;margin:0 auto 34px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:end}
+.kicker{font-size:14px;color:var(--green);margin-bottom:4px}
+header h1{display:inline-block;font-size:clamp(26px,4.2vw,36px);font-weight:700;padding-bottom:8px;border-bottom:4px solid var(--green)}
+header h2{color:var(--red);font-size:clamp(20px,3vw,25px);font-weight:700;margin-top:18px}
+header p{margin:8px 0 0;max-width:62ch}
+header p b{color:var(--red)}
+.ring{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ring svg{flex:none;width:108px;height:108px}
+.stats{display:grid;gap:4px;font-size:15px}
+.stats b{font-size:19px;color:var(--red)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--green)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:rgba(255,255,255,.78);font-weight:600;border-bottom:3px solid transparent;min-height:46px}
+nav.tabs a.on{color:#fff;border-color:#fff}
+main{padding:22px 0 60px}
+section{display:none}section.on{display:block}
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:18px;background:var(--sand)}
+.banner.late{background:var(--redbg);color:var(--red)}
+.banner.good{background:var(--okbg);color:var(--green2)}
+.today-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+article.card{padding:0;overflow:hidden}
+.dhead{background:var(--green);color:#fff;padding:12px 16px}
+.dhead .wk{color:#fff;opacity:.85;font-weight:500;margin:0}
+.dayhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dayhead h2{font-size:clamp(21px,3vw,26px)}
+.dayhead .date{font-size:14px;opacity:.9}
+.wk{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:4px}
+.lateline{padding:8px 16px;background:var(--redbg);color:var(--red);font-size:14px}
+.items{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--line)}
+.it:nth-child(even){background:var(--alt)}
+.it.done .t{text-decoration:line-through;color:var(--mute)}
+.chk{width:24px;height:24px;margin:3px 0 0;accent-color:var(--green);cursor:pointer}
+.t{font-weight:700}
+.meta{font-size:13px;color:var(--red);font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.tag{font-size:12px;font-weight:500;padding:1px 10px;border-radius:99px;border:1px solid}
+.tag.v{color:var(--red);background:#f6e6e8;border-color:#e7c3c9}
+.tag.r{color:var(--green);background:#e8efe9;border-color:#c5d8cb}
+.desc{font-size:14px;color:var(--mute);margin-top:4px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:5px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:14px;color:#fff;background:var(--green);white-space:nowrap}
+.go.v{background:var(--red)}
+.btn{min-height:44px;padding:8px 18px;border-radius:99px;border:0;font-weight:600;background:var(--green);color:#fff}
+.btn.alt{background:var(--sand);color:var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.quizbox{margin:14px 16px 16px;padding:12px 14px;border-radius:12px;border:2px dashed var(--red);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.quizbox.ok{border-style:solid;border-color:var(--green)}
+.side h3{font-size:18px;margin-bottom:10px;color:var(--green)}
+.mini{display:grid;gap:6px}
+.mini button{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:start;background:none;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:44px}
+.mini button.cur{border-color:var(--green);background:var(--okbg)}
+.mini .n{font-weight:700;color:var(--red)}
+.bar{height:6px;background:var(--sand);border-radius:9px;overflow:hidden;width:60px}
+.bar i{display:block;height:100%;background:var(--green)}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.plan .card.cur{outline:3px solid var(--red)}
+.optcard .dhead{background:var(--sand);color:var(--ink)}
+.optcard .dhead .wk{color:var(--red)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.qcard{padding:18px!important}
+.qcard h3{font-size:19px;margin:4px 0 6px}
+.score{font-size:30px;font-weight:700;color:var(--green)}
+.score.low{color:var(--red)}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-weight:600;font-size:14px}
+.field input{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+textarea{width:100%;min-height:90px;font:14px/1.4 monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);direction:ltr}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.two h2{color:var(--green)}
+.callist{display:grid;gap:6px;margin-top:10px}
+.callist a{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px;align-items:center;background:#fff}
+.small{font-size:13px;color:var(--mute)}
+.guide ol{padding-inline-start:20px;margin:8px 0 0}
+.guide li{margin-bottom:6px}
+.ov{position:fixed;inset:0;background:rgba(20,28,24,.55);display:none;z-index:20;padding:16px;overflow:auto}
+.ov.on{display:block}
+.qpanel{max-width:680px;margin:4vh auto;background:var(--card);border-radius:16px;padding:22px;border-top:6px solid var(--green)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.prog{height:6px;background:var(--sand);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--red);transition:width .2s}
+.qq{font-size:19px;font-weight:700;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;min-height:48px;font-size:16px}
+.opt:hover:not([disabled]){border-color:var(--green)}
+.opt.right{background:var(--okbg);border-color:var(--green);color:var(--green2);font-weight:600}
+.opt.wrong{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.expl{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--alt);font-size:15px}
+.expl .src{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.x{background:none;border:0;font-size:26px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
+.install{display:none;margin-bottom:18px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.install.on{display:flex}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hgrid,.today-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.it{grid-template-columns:auto minmax(0,1fr)}.it .go{grid-column:2;justify-self:start}.ring svg{width:90px;height:90px}.logo{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<img class="logo" src="logo.png" alt="برنامج فلسطين · منتدى الشرق" width="905" height="160">
+<div class="hgrid">
+<div>
+<div class="kicker">المسار المعرفي</div>
+<h1>المحور الأول- قضية فلسطين</h1>
+<h2>خطة اللحاق: ستة أسابيع في 14 يومًا</h2>
+<p>مقررات الأسابيع 4 و5 و6 و7 و8 و10 موزعة على أيام، مع اختبار بعد كل أسبوع مبني على المادة نفسها فقط. الوقت الإجمالي للمهمة: <b>نحو 40 ساعة</b>، أي <b>3 ساعات يوميًا</b>.</p>
+</div>
+<div class="ring" aria-live="polite">
+<svg viewBox="0 0 120 120" role="img" aria-label="نسبة الإنجاز"><circle cx="60" cy="60" r="50" fill="none" stroke="#e9e2d4" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#2d6e4e" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/><text id="pct" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#2d6e4e">0%</text></svg>
+<div class="stats"><div><b id="sItems">0/0</b> مادة مكتملة</div><div><b id="sHours">0</b> ساعة متبقية</div><div><b id="sQuiz">0/6</b> اختبارات ناجحة</div></div>
+</div>
+</div>
+</div>
+</header>
+<nav class="tabs" aria-label="الأقسام"><div class="wrap">
+<a href="#today" data-v="today">اليوم</a>
+<a href="#plan" data-v="plan">الخطة كاملة</a>
+<a href="#quizzes" data-v="quizzes">الاختبارات</a>
+<a href="#extra" data-v="extra">فيديوهات إضافية</a>
+<a href="#reminders" data-v="reminders">التذكيرات والإعدادات</a>
+</div></nav>
+<main><div class="wrap">
+<section id="v-today">
+<div class="install" id="install"><span><b>ثبّت الخطة كتطبيق على هاتفك</b><span class="small" style="display:block">تفتح من الشاشة الرئيسية وتعمل دون إنترنت.</span></span><button class="btn" id="installBtn">تثبيت</button></div>
+<div id="banner"></div>
+<div class="today-grid">
+<div id="todayCard"></div>
+<aside class="card side"><h3>الأيام الأربعة عشر</h3><div class="mini" id="mini"></div></aside>
+</div>
+</section>
+<section id="v-plan"><div class="plan" id="planGrid"></div></section>
+<section id="v-quizzes">
+<p class="small">كل اختبار مبني على مقررات أسبوعه فقط (الملخصات والتفريغات المرفقة مع المقررات). علامة النجاح 70%، ويمكن الإعادة بلا حدود والأسئلة تُخلط في كل مرة.</p>
+<div class="qgrid" id="qGrid"></div>
+</section>
+<section id="v-extra">
+<div class="card" style="margin-bottom:14px"><h2 style="font-size:24px;color:var(--green)">فيديوهات للمشاهدة فقط</h2><p class="small" style="margin:6px 0 0">فيديوهان أُضيفا إلى المقررات للمشاهدة دون اختبار. ستظهر الروابط هنا فور إضافتها.</p></div>
+<div class="plan" id="extraGrid"></div>
+</section>
+<section id="v-reminders">
+<div class="two">
+<div class="card">
+<h2 style="font-size:22px;margin-bottom:12px">موعد الخطة</h2>
+<div class="field"><label for="startDate">تاريخ بداية اليوم الأول</label><input type="date" id="startDate"></div>
+<div class="field"><label for="remindTime">وقت التذكير اليومي</label><input type="time" id="remindTime"></div>
+<p class="small">غيّر تاريخ البداية إن بدأت متأخرًا، فتتحرك كل الأيام معه.</p>
+</div>
+<div class="card">
+<h2 style="font-size:22px;margin-bottom:8px">تنبيهات على الهاتف</h2>
+<p style="margin:0 0 10px">أضمن طريقة: أضف كل يوم من الخطة إلى تقويم Google، فيصلك تنبيه على هاتفك في الموعد حتى لو كان الموقع مغلقًا.</p>
+<div class="callist" id="calList"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<div id="notifBox"><p style="margin:0 0 8px">تنبيهات المتصفح تعمل فقط والصفحة مفتوحة.</p><button class="btn alt" id="notifBtn">تفعيل تنبيهات المتصفح</button> <span class="small" id="notifMsg"></span></div>
+</div>
+<div class="card">
+<h2 style="font-size:22px;margin-bottom:8px">نسخة احتياطية من تقدمك</h2>
+<p class="small" style="margin:0 0 10px">التقدم محفوظ في هذا المتصفح فقط. لنقله إلى جهاز آخر انسخ الرمز والصقه هناك.</p>
+<div class="row" style="margin-bottom:8px"><button class="btn alt" id="copyBtn">نسخ رمز التقدم</button><span class="small" id="copyMsg"></span></div>
+<textarea id="restoreTxt" aria-label="الصق رمز التقدم هنا" placeholder="الصق الرمز هنا"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="restoreBtn">استرجاع</button><button class="btn red" id="resetBtn">مسح كل التقدم</button><span class="small" id="restoreMsg"></span></div>
+</div>
+</div>
+</section>
+</div></main>
+<footer><div class="wrap"><span>برنامج فلسطين | دليل المحور ومقررات اللقاء</span><span>أداة دراسة أعدّها أحد المشاركين من ملفات المقررات، وليست صادرة رسميًا عن البرنامج. ما كُتب عليه «تقديري» غير محدد في المقررات.</span></div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="qTitle"><div class="qpanel" id="qPanel"></div></div>
+
+<script>
+{
+/* ---------- materials (from the weekly PDF syllabi) ---------- */
+const DRV='https://drive.google.com/file/d/', NAKBA='https://drive.google.com/drive/folders/1yBM48w1NSW2qZ7m412_bRqGky7G2Cwqh', HT='https://www.aljazeera360.com/season/25991';
+const WEEKS=[
+{id:'w4',n:'الأسبوع الرابع',topic:'الجذور الدينية والاستعمارية للمشروع الصهيوني حتى وعد بلفور',items:[
+{id:'a1',t:'نبذة مبسّطة عن الكتب السماوية',k:'ورقة',m:30,u:DRV+'11hNBhsquCWv8ebDXPsKm3iUfTAJr9Ils/view',d:'الكتب المقدسة عند اليهود والمسيحيين، والفروق بين الكتب والمصطلحات الدينية.'},
+{id:'a2',t:'المسيحية المتصهينة: كيف تحولت الكنيسة لخدمة الاحتلال',k:'فيديو',m:60,u:'https://www.youtube.com/watch?v=3zrVn-ClK3s',d:'نشأة المسيحية الصهيونية ومعتقداتها وتوظيفها لحشد الدعم للاحتلال.'},
+{id:'a3',t:'الإنجيليون: تيار «الولادة الثانية»',k:'مقال',m:30,u:'https://www.aljazeera.net/encyclopedia/2025/3/17/%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%8A%D9%84%D9%8A%D9%88%D9%86-%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A',d:'نشأة التيار الإنجيلي وتحوله إلى قوة مؤثرة في القرار السياسي.'},
+{id:'a4',t:'دور القوى الاستعمارية في دعم الصهيونية',k:'نص',m:120,u:DRV+'1GC7m3i087wO3asirww2_UF1V6ICLl4Ns/view',d:'المصالح الاستعمارية في فلسطين والدعم الأوروبي للمشروع الصهيوني.'},
+{id:'a5',t:'دليل المصطلحات لفهم نشأة الاستيطان الصهيوني',k:'ورقة',m:30,u:DRV+'1RcekMCCLGJftVSPm7po2c-Bc3N57Oa6D/view',d:'مفاهيم الهجرة والاستيطان، وأنماط المستوطنات، ودور المؤسسات الصهيونية.'},
+{id:'a6a',t:'الطريق إلى النكبة: الحلقات 1–6',k:'فيديو',m:105,u:NAKBA,d:'الجذور الدينية والفكرية للصهيونية وبدايات الهجرة. (النصف الأول من حلقات 1–12)'},
+{id:'a6b',t:'الطريق إلى النكبة: الحلقات 7–12',k:'فيديو',m:105,u:NAKBA,d:'تحول المشروع الصهيوني إلى التزام بريطاني بوعد بلفور.'},
+{id:'a7',t:'الحرب العالمية الأولى وأوضاع الدول المجاورة لفلسطين',k:'نص',m:30,u:DRV+'1sxtQULaaKolLqBFrfpkYKTnSwQJ_Ewt_/view?usp=share_link',d:'أسباب الحرب، ونهاية الحكم العثماني، وتهيئة الظروف للمشروع الصهيوني.'},
+{id:'a8',t:'اختياري: مقال د. محسن صالح «عندما سقطت القدس بيد البريطانيين»',k:'مقال',m:0,opt:1,u:'https://www.alzaytouna.net/2018/12/22/%D9%85%D9%82%D8%A7%D9%84-%D8%B9%D9%86%D8%AF%D9%85%D8%A7-%D8%B3%D9%82%D8%B7%D8%AA-%D8%A7%D9%84%D9%82%D8%AF%D8%B3-%D8%A8%D9%8A%D8%AF-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D9%8A%D9%86/',d:'ظروف احتلال القدس 1917 والوعود البريطانية.'}]},
+{id:'w5',n:'الأسبوع الخامس',topic:'اللعبة الكبرى، والانتداب، والطريق إلى الثورة الكبرى والكتاب الأبيض',items:[
+{id:'b1',t:'اللعبة الكبرى',k:'فيديو',m:17,u:'https://www.youtube.com/watch?v=WHVpF85CIIY',d:'التنافس البريطاني الروسي على النفوذ وموقع أفغانستان.'},
+{id:'b2',t:'اليمين واليسار السياسي: الجزء الأول',k:'فيديو',m:3,u:'https://www.youtube.com/watch?v=BI-yhdCsI3c',d:'معنى اليمين واليسار وجذور التصنيف.'},
+{id:'b3',t:'اليمين واليسار السياسي: الحلقة الممتدة',k:'فيديو',m:3,u:'https://www.youtube.com/watch?v=nhlvAT6gzng',d:'تنوع التيارات وحدود استخدام التصنيفات.'},
+{id:'b4a',t:'الطريق إلى النكبة: الحلقات 13–22',k:'فيديو',m:170,u:NAKBA,d:'صك الانتداب، الهجرة والأراضي، ثورة البراق، الثورة الكبرى، لجنة بيل، مؤتمر لندن.'},
+{id:'b4b',t:'الطريق إلى النكبة: الحلقات 23–33',k:'فيديو',m:170,u:NAKBA,d:'الكتاب الأبيض، بلتيمور، العصابات، التقسيم، دالت، حرب 1948 والتهجير.'},
+{id:'b4c',t:'الطريق إلى النكبة: الحلقات 34–43',k:'فيديو',m:170,u:NAKBA,d:'التغريبة الفلسطينية والمخيمات وما بعدها.'},
+{id:'b5',t:'اختياري: الانتداب في فلسطين، من كتاب «جهاد فلسطين العربية»',k:'كتاب',m:0,opt:1,u:DRV+'1cl5I-71JQoRIKQzqmhcX-E1MRqvWH8C-/view?usp=drive_link',d:'نشأة الانتداب وغاياته ودوره في تمكين المشروع الصهيوني.'}]},
+{id:'w6',n:'الأسبوع السادس',topic:'الحرب العالمية الثانية والسياق الإقليمي والطريق إلى 1948',items:[
+{id:'c1',t:'التحالفات الأوروبية وتحول ميزان القوى',k:'نص',m:30,u:DRV+'1Iw0IDeL9zpUItZz4Hhy1c3bv2QzcGEvx/view?usp=sharing',d:'السياق العالمي: من فرنسا إلى روسيا وبريطانيا.'},
+{id:'c2',t:'الحرب العالمية الثانية: التداعيات والأسباب 1939–1945',k:'نص',m:35,u:'https://www.mabdaa.edu.iq/wp-content/uploads/2024/10/5-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%AF%D8%A7%D8%B9%D9%8A%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D8%A8-1939-1945.pdf',d:'7 صفحات من غير الهوامش.'},
+{id:'c3',t:'ذكرى الحرب العالمية الثانية: هكذا عانى العرب',k:'مقال',m:30,u:'https://www.aljazeera.net/politics/2025/5/9/%D8%B0%D9%83%D8%B1%D9%89-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%87%D9%83%D8%B0%D8%A7-%D8%B9%D8%A7%D9%86%D9%89',d:'السياق الإقليمي.'},
+{id:'c4',t:'الجامعة العربية وقضية فلسطين 1945–1947',k:'نص',m:50,u:DRV+'1LADWGNMw81WNMHabdtmf3zYYW3qwHhQZ/view',d:'40 دقيقة إلى ساعة.'},
+{id:'c5',t:'الأوضاع السياسية للمشرق العربي عقب الحرب الثانية',k:'مقال',m:30,u:DRV+'1QDWGlk68nCVt-VWfLsIY-EV9LoR44JMM/view?usp=drive_link',d:'السياق الإقليمي.'},
+{id:'c6',t:'وثائقي النكبة 2: تجريم المقاومة وتقسيم فلسطين',k:'فيديو',m:46,u:'https://www.youtube.com/watch?v=LW98n8gOBV0',d:'السياق الفلسطيني.'},
+{id:'c7',t:'الحركة الوطنية الفلسطينية خلال الحرب الثانية (الفصل الثاني)',k:'كتاب',m:90,u:DRV+'1CbSwUeFG8a6DvoxOkuHxpIcuXNFgzgHy/view?usp=drive_link',d:'الصفحات 45–75 (30 صفحة): نشاط الفلسطينيين السياسي في الداخل.'},
+{id:'c8',t:'فلسطين حتى لا تكون أندلسًا أخرى (الفصل السابع)',k:'كتاب',m:30,u:DRV+'13mndga1Ba0HmNxgBU7fWJUID5x4GB6ti/view?usp=drive_link',d:'الصفحات 67–76 (9 صفحات).'},
+{id:'c9',t:'نكبة فلسطين: مؤامرات وتضحيات (حسني أدهم جرار)',k:'كتاب',m:60,u:'https://palqura.com/ar/book/2231/%D9%86%D9%83%D8%A8%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86-1947-1948-%D9%85%D8%A4%D9%85%D8%B1%D8%A7%D8%AA-%D9%88%D8%AA%D8%B6%D8%AD%D9%8A%D8%A7%D8%AA',d:'الصفحات 23–45: التواطؤ البريطاني الصهيوني ودور الجامعة العربية في قمع المقاومة.'},
+{id:'c10',t:'دور بريطانيا والولايات المتحدة في القضية 1939–1953',k:'كتاب',m:40,u:DRV+'1EIhE1ROKh5AV0KkecLeAfNhIjAojnkRY/view?usp=drive_link',d:'السياق الدولي.'},
+{id:'c11',t:'اختياري: الحسيني ودول المحور، والسياسة البريطانية خلال الحرب',k:'كتاب',m:0,opt:1,u:DRV+'1CbSwUeFG8a6DvoxOkuHxpIcuXNFgzgHy/view?usp=drive_link',d:'الصفحات 102–112 و122–154.'},
+{id:'c12',t:'اختياري: من دفاتر النكبة (19): جيش الإنقاذ بين الواقع والأسطورة',k:'مقال',m:0,opt:1,u:'https://www.arab48.com/%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A7%D8%AA/%D8%A7%D9%84%D9%86%D9%83%D8%A8%D8%A9:-%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D9%88%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-/2010/01/14/%D9%85%D9%86-%D8%AF%D9%81%D8%A7%D8%AA%D8%B1-%D8%A7%D9%84%D9%86%D9%83%D8%A8%D8%A9-19--%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B7%D9%88%D8%B1%D8%A9--%D8%AF-%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D9%83%D8%A8%D9%87%D8%A7',d:'د. مصطفى كبها.'}],
+guide:['إلى أي مدى أسهمت تحولات الحرب العالمية الثانية في تحويل القضية من قضية انتداب بريطاني إلى قضية ذات أبعاد دولية؟','كيف تفاعلت ثلاثة مستويات من الفاعلين: المجتمع الفلسطيني وقواه، والحكومات العربية، والقوى الدولية؟','ما العلاقة بين تراجع النفوذ البريطاني وصعود النفوذ الأمريكي وتحولات القضية حتى 1948؟','ما العوامل الداخلية الفلسطينية، وما العوامل الإقليمية والدولية على الطريق إلى النكبة؟ وكيف تفاعلت؟','كيف أعادت الحرب الثانية تشكيل موازين القوى، وما انعكاس ذلك على القضية؟','كيف تشكلت البنية السياسية الفلسطينية خلال الحرب، وما مواقف القيادات من الحرب ومن مشاريع الوحدة العربية؟','كيف تفاعلت المواقف الفلسطينية والعربية والدولية مع مشروع التقسيم 1947، وما العوامل التي هيّأت للنكبة؟']},
+{id:'w7',n:'الأسبوع السابع',topic:'سنوات التيه وإعادة التشكل: الفلسطينيون بين النكبة والنكسة 1948–1967',items:[
+{id:'d1',t:'الجذور الأولية للقومية العربية (كتاب القومية العربية)',k:'فصل',m:30,u:DRV+'1XzQCuTrU8aI-CQVTY9KzMFC4oHEQZAmq/view?usp=drivesdk',d:'الصفحات 51–62.'},
+{id:'d2',t:'مذكرة اللجنة التنفيذية بشأن فلسطين والحلف العربي وسوريا',k:'فصل',m:30,u:DRV+'1XzQCuTrU8aI-CQVTY9KzMFC4oHEQZAmq/view?usp=drivesdk',d:'الصفحات 134–144.'},
+{id:'d3',t:'القومية العربية حلم ضائع لم يتحقق',k:'فيديو',m:6,u:'https://www.youtube.com/watch?v=69F1bmIrU5M',d:'مسار الفكرة وأسباب تعثر مشروع الوحدة.'},
+{id:'d4',t:'قصة تأسيس حركة القوميين العرب',k:'فيديو',m:9,u:'https://www.youtube.com/watch?v=yMl53m2LMFo',d:'ظروف النشأة والمبادئ والقيادات.'},
+{id:'d5',t:'تاريخ منظمة التحرير',k:'مقال',m:20,u:'https://www.msad.ps/p/1948-1964.html',d:'ظروف التأسيس وتطور بنية المؤسسة.'},
+{id:'d6',t:'سلسلة حكاية ثورة: أول ثلاث حلقات',k:'فيديو',m:130,u:HT,d:'بدايات العمل الفدائي والتحديات العسكرية والأمنية.'},
+{id:'d7',t:'وثائقي أحمد الشقيري',k:'فيديو',m:60,u:'https://www.youtube.com/watch?v=2U6ZPmJd-I8',d:'السيرة ودوره في تأسيس المنظمة.'},
+{id:'d8',t:'اختياري: الحرب الباردة',k:'فيديو',m:0,opt:1,u:'https://www.youtube.com/watch?v=RmUQnyExSl8',d:'صراع القوى العظمى وانعكاساته على المنطقة.'},
+{id:'d9',t:'اختياري: القومية العربية، الأهداف الاقتصادية والاجتماعية',k:'كتاب',m:0,opt:1,u:DRV+'1XzQCuTrU8aI-CQVTY9KzMFC4oHEQZAmq/view?usp=drivesdk',d:'الصفحات 63–119.'},
+{id:'d10',t:'اختياري: الاتجاهات الفكرية المعاصرة: الناصرية',k:'كتاب',m:0,opt:1,u:'https://shamela.ws/book/1075',d:'الصفحات 247–253 (عشرون دقيقة).'}]},
+{id:'w8',n:'الأسبوع الثامن',topic:'من العدوان الثلاثي إلى حرب أكتوبر: الحروب والتحولات العربية 1956–1973',items:[
+{id:'e1',t:'تاريخ الشرق الأوسط الحديث: حرب 1956',k:'كتاب',m:60,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'الصفحات 341–356.'},
+{id:'e2',t:'إدارة أزمة مايو ومقدمات حرب يونيو 1967',k:'بحث',m:120,u:DRV+'1a87Kit2EaoQM0pWEIjSqfSmM30jLclGj/view',d:'ابتداءً من صفحة 363 (41 صفحة).'},
+{id:'e3',t:'الوضع الإقليمي لمصر والعراق ولبنان وسوريا والأردن',k:'كتاب',m:40,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'الصفحات 357–372.'},
+{id:'e4',t:'تاريخ الشرق الأوسط الحديث: حرب 1967',k:'كتاب',m:40,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'الصفحات 372–380.'},
+{id:'e5',t:'الوضع في فلسطين وأيلول الأسود',k:'كتاب',m:40,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'الصفحات 395–405.'},
+{id:'e6',t:'حرب أكتوبر 1973: قراءة في الظروف والأسباب والمجريات',k:'بحث',m:40,u:DRV+'191bPXeaGlfp7weytjGd0_YNbjmDDyiDB/view',d:'الاستعدادات والتنسيق المصري السوري والتدخلات الدولية.'},
+{id:'e7',t:'اختياري: أسباب حرب 1956 وأهم نتائجها',k:'فيديو',m:0,opt:1,u:'https://www.youtube.com/watch?v=oEfUrsLTCy8',d:''},
+{id:'e8',t:'اختياري: الأمة العربية وتداعيات حرب أكتوبر',k:'مقال',m:0,opt:1,u:DRV+'191bPXeaGlfp7weytjGd0_YNbjmDDyiDB/view?usp=share_link',d:''}]},
+{id:'w10',n:'الأسبوع العاشر',topic:'حكاية ثورة (إكمال) ووثائقي كامب ديفيد',items:[
+{id:'f1',t:'حكاية ثورة: هانوي العرب',k:'حلقة',m:45,est:1,u:HT,d:'تصاعد التوتر بين الفصائل والسلطة الأردنية وأحداث أيلول 1970.'},
+{id:'f2',t:'حكاية ثورة: أيلول الأسود',k:'حلقة',m:45,est:1,u:HT,d:'نشأة منظمة «أيلول الأسود» والعمليات الخارجية.'},
+{id:'f3',t:'حكاية ثورة: البندقية وغصن الزيتون',k:'حلقة',m:45,est:1,u:HT,d:'الكفاح المسلح والتحرك الدبلوماسي ودور وديع حداد.'},
+{id:'f4',t:'حكاية ثورة: في بلاد الأرز',k:'حلقة',m:45,est:1,u:HT,d:'الوجود الفلسطيني في لبنان والحرب اللبنانية.'},
+{id:'f5',t:'حكاية ثورة: هبّت رياح الجنة',k:'حلقة',m:45,est:1,u:HT,d:'الاجتياح الإسرائيلي للبنان وحصار بيروت وخروج المنظمة.'},
+{id:'f6',t:'حكاية ثورة: الدم المستباح',k:'حلقة',m:45,est:1,u:HT,d:'مجزرة صبرا وشاتيلا ومسؤولية الأطراف.'},
+{id:'f7',t:'وثائقي اتفاقية كامب ديفيد: السلام المر',k:'فيديو',m:50,est:1,u:'https://www.youtube.com/watch?v=AqxoF6N60IQ',d:'التفاوض المصري الإسرائيلي وأثره على التضامن العربي.'}]}];
+
+const EXTRA=[{id:'x1',t:'الفيديو الإضافي الأول',u:''},{id:'x2',t:'الفيديو الإضافي الثاني',u:''}];
+
+const DAYS=[
+{w:'w4',i:['a1','a2','a3','a4']},{w:'w4',i:['a5','a7','a6a']},{w:'w4',i:['a6b'],q:'w4'},
+{w:'w5',i:['b1','b2','b3','b4a']},{w:'w5',i:['b4b']},{w:'w5',i:['b4c'],q:'w5'},
+{w:'w6',i:['c1','c2','c3','c4','c5']},{w:'w6',i:['c6','c7','c8']},{w:'w6',i:['c9','c10'],q:'w6'},
+{w:'w7',i:['d1','d2','d3','d4','d5','d7']},{w:'w7',i:['d6'],q:'w7'},
+{w:'w8',i:['e1','e3','e4','e5']},{w:'w8',i:['e2','e6'],q:'w8'},
+{w:'w10',i:['f1','f2','f3','f4','f5','f6','f7'],q:'w10',heavy:1}];
+
+/* ---------- quizzes: correct answer is always o[0]; options are shuffled on screen ---------- */
+const QZ={
+w4:{src:'تفريغ لقاء «الحلم الأوروبي والثمن الفلسطيني» وورقة «نشأة الحركة الصهيونية وتياراتها»',q:[
+{q:'في أي عام عُقد المؤتمر الصهيوني الأول في بازل؟',o:['1897','1882','1903','1917'],e:'عُقد في بازل بسويسرا في أغسطس 1897، وكتب هرتزل في يومياته أنه أسس الدولة اليهودية في بازل.'},
+{q:'من يُعد المبشر النظري الأول بالصهيونية قبل هرتزل، وصاحب مبدأ «الخلاص الطبيعي» الذي يوجب التدخل البشري؟',o:['الحاخام يهودا القلعي','أحاد هعام','ليون بينسكر','ماكس نوردو'],e:'القلعي (1798–1878) دعا إلى خطوات بشرية منظمة تمهيدًا للخلاص، وكان والد هرتزل من تلاميذه.'},
+{q:'من صاحب كتاب «التحرر الذاتي» (1882) الذي رأى أن أصل المشكلة غياب كيان قومي لليهود؟',o:['ليون بينسكر','تيودور هرتزل','موسى هِس','تسفي هيرش كاليشر'],e:'بينسكر دعا اليهود إلى تولي مصيرهم بأنفسهم، ولم يحدد فلسطين خيارًا حتميًا.'},
+{q:'أي تيار دعا إلى جعل فلسطين مركزًا روحيًا وثقافيًا لليهودية لا مجرد ملجأ سياسي؟',o:['الصهيونية الثقافية (أحاد هعام)','الصهيونية السياسية (هرتزل)','الصهيونية العمالية','الصهيونية الدينية (المزراحي)'],e:'اشتهر أحاد هعام أيضًا بموقف نقدي مبكر من ممارسات الاستيطان ضد الفلاحين الفلسطينيين.'},
+{q:'ما الفرق الجوهري بين الصهيونية العملية والصهيونية السياسية؟',o:['العملية تعمل من الأسفل بفرض واقع ميداني، والسياسية تبدأ بانتزاع الاعتراف الدولي','العملية ترفض الاستيطان، والسياسية تؤيده','العملية دينية، والسياسية اشتراكية','لا فرق بينهما'],e:'السياسية (هرتزل ونوردو) من الأعلى إلى الأسفل، والعملية امتداد لـ«أحباء صهيون» عبر شراء الأراضي والهجرة وبناء المستوطنات.'},
+{q:'ماذا يعني مفهوم «العمل العبري» (العفوداه العفريت)؟',o:['إحلال العمالة اليهودية واستبعاد العامل العربي','تعليم اللغة العبرية للمهاجرين','العمل التطوعي في الكيبوتس','نقابة العمال اليهود في أوروبا'],e:'جرى الإصرار عليه رغم كلفته العالية، وغطّت الصناديق الصهيونية فروق التكلفة.'},
+{q:'ما الذي ميّز الهجرة الثانية (1904–1914) عن الأولى (1882–1903)؟',o:['كانت أكثر تنظيمًا وأيديولوجية واشتراكية، وأسست الكيبوتس وتل أبيب','اعتمدت كليًا على تمويل روتشيلد','كانت هجرة دينية خلاصية فردية','توجهت إلى أوغندا'],e:'الأولى افتقرت للخبرة واعتمدت على روتشيلد، والثانية أسست دغانيا (1909) وتل أبيب (1909).'},
+{q:'لماذا أُسس الصندوق القومي اليهودي (الكيرن كيمت) عام 1901؟',o:['لشراء الأراضي وتحويلها إلى أصل قومي لا يُباع للأفراد','لتمويل الصحف الصهيونية','لإنشاء الجامعة العبرية','لحراسة المستوطنات'],e:'وردت في التفريغ ضمن المؤسسات التي جعلت الحركة لا مركزية ومستمرة.'},
+{q:'«خطة أوغندا» (1903) التي أثارت خلافًا داخل الحركة الصهيونية، كانت أرضها المقترحة فعليًا ضمن:',o:['كينيا الحالية','أوغندا الحالية','الأرجنتين','قبرص'],e:'رفضها كثيرون لأن فصل الحل القومي عن فلسطين يغيّر طبيعة المشروع في نظرهم.'},
+{q:'أي مما يلي ليس من دوافع بريطانيا لإصدار وعد بلفور كما ذكرتها المحاضرة؟',o:['الحصول على موافقة السلطان العثماني','حماية قناة السويس والطريق إلى الهند','منافسة النفوذ الفرنسي في الشام','كسب النفوذ اليهودي في أمريكا وروسيا'],e:'الدافع الرابع المذكور هو الخلفية الدينية البروتستانتية لدى بعض النخب. أما السلطان العثماني فقد رفض عرض هرتزل.'},
+{q:'إلى من وجّه آرثر بلفور رسالته في 2 نوفمبر 1917؟',o:['اللورد ليونيل والتر روتشيلد','حاييم وايزمان','تيودور هرتزل','هربرت صموئيل'],e:'أعلنت الرسالة تأييد إقامة «وطن قومي للشعب اليهودي» في فلسطين.'},
+{q:'ما موقف التيار الحريدي التقليدي من الصهيونية؟',o:['يقع خارجها ويرفضها، لأن الخلاص أمر إلهي يحرم التعجيل به بشريًا','يقود الاستيطان في الضفة','هو أصل الصهيونية العمالية','أيّد خطة أوغندا'],e:'مشاركة أحزابه في الكنيست تعاطٍ مع واقع قائم لا إيمان بالدولة ككيان خلاصي.'},
+{q:'ما معنى مصطلحي «علياه» و«يريداه»؟',o:['علياه: الهجرة إلى فلسطين (الصعود)، يريداه: الهجرة العكسية منها (النزول)','علياه: الاستيطان الزراعي، يريداه: الاستيطان المدني','علياه: الهجرة الأولى، يريداه: الهجرة الثانية','كلاهما اسم لمستوطنة'],e:'التسمية تضفي صبغة قدسية على الهجرة إلى فلسطين.'},
+{q:'أي قانون عثماني استغلته المؤسسات الصهيونية لشراء أراضٍ مسجلة بأسماء كبار الملاك؟',o:['قانون الأراضي 1858','قانون الجنسية 1925','قانون الغابات 1926','صك الانتداب 1922'],e:'استُغل تسجيل الأراضي بأسماء الوجهاء لشراء مساحات واسعة وطرد الفلاحين العاملين فيها.'}]},
+w5:{src:'ملخص «اللعبة الكبرى»، ومحاضرة خالد عودة الله، و«المنظمات والمؤسسات الصهيونية»، وتفريغ «الطريق إلى النكبة»',q:[
+{q:'«اللعبة الكبرى» هي التنافس في القرن التاسع عشر بين:',o:['بريطانيا وروسيا القيصرية على وسط آسيا وأفغانستان','فرنسا وبريطانيا على مصر','الدولة العثمانية وروسيا على البلقان','ألمانيا وبريطانيا على الهند'],e:'ورد أول ذكر للمصطلح في الوثائق البريطانية عام 1840 في رسالة آرثر كونولي.'},
+{q:'ما الذي أراده البريطانيون من أفغانستان؟',o:['دولة عازلة تحمي مستعمرتهم في الهند','قاعدة للهجوم على إيران','مصدرًا للنفط','ممرًا إلى الصين'],e:'خاضوا لذلك الحروب الأنجلو-أفغانية ورسموا خط ديورند (1893).'},
+{q:'بأي اتفاقية انتهت «اللعبة الكبرى» رسميًا؟',o:['الاتفاقية الأنجلو-روسية 1907','معاهدة غندمك','اتفاقية لاسا 1904','خط ديورند 1893'],e:'قُسمت إيران إلى نفوذ روسي شمالًا وبريطاني جنوبًا، واعتُبرت التبت منطقة محايدة.'},
+{q:'في معركة غزة الثالثة (31 أكتوبر 1917)، إلى أين اتجه الهجوم البريطاني؟',o:['إلى بئر السبع مع تمويه يوحي بضرب غزة','إلى يافا من البحر','إلى القدس مباشرة','إلى نابلس'],e:'كسر الخط في بئر السبع فتح الطريق إلى القدس، وتزامن مع وعد بلفور بعد يومين.'},
+{q:'كيف وصفت محاضرة خالد عودة الله مجزرة صرفند الخراب (10 ديسمبر 1918)؟',o:['«بروفة دير ياسين»: سابقة لاستخدام القتل والتهجير لإزالة عائق أمام التمدد','حادثًا فرديًا لا دلالة له','معركة بين الجيش العثماني والبريطاني','انتفاضة فلاحية ضد المستوطنين'],e:'ربطتها الروايات المحلية بالصراع السابق على الأرض وعلاقة الجنود بالمستوطنين.'},
+{q:'من أسس «فرق الليل الخاصة» عام 1938، ولحماية ماذا؟',o:['أورد تشارلز وينغيت، لحماية خط نفط كركوك–حيفا','هربرت صموئيل، لحماية القدس','جابوتنسكي، لحماية تل أبيب','ألنبي، لحماية قناة السويس'],e:'انطلقت من عين حارود، وأسهمت في بناء عقيدة قتالية انتقلت إلى قيادات لاحقة.'},
+{q:'ماذا نصت المادة الرابعة من صك الانتداب؟',o:['الاعتراف بوكالة يهودية هيئةً عمومية لإسداء المشورة لإدارة فلسطين','تقسيم فلسطين إلى دولتين','وقف الهجرة اليهودية','استقلال فلسطين خلال عشر سنوات'],e:'أما المادة الثانية فجعلت الدولة المنتدبة مسؤولة عن وضع البلاد في أحوال تضمن إنشاء الوطن القومي اليهودي.'},
+{q:'من كان أول مندوب سامٍ بريطاني في فلسطين (1920)؟',o:['هربرت صموئيل','آرثر واكهوب','إدموند ألنبي','آرثر بلفور'],e:'قال وايزمان عنه: «إن صموئيل هذا هو صموئيلنا».'},
+{q:'في أي عام وقعت ثورة البراق؟',o:['1929','1920','1936','1921'],e:'أعدمت بريطانيا بعدها فؤاد حجازي ومحمد جمجوم وعطا الزير في سجن عكا (17 حزيران 1930).'},
+{q:'أين ومتى استُشهد الشيخ عز الدين القسام؟',o:['أحراش يعبد قرب جنين، نوفمبر 1935','القسطل، أبريل 1948','حيفا، 1929','نابلس، 1939'],e:'مهّد نشاطه وأحداث نهاية 1935 لانطلاق الثورة الكبرى 1936–1939.'},
+{q:'بماذا أوصى تقرير لجنة بيل الملكية (1937) لأول مرة؟',o:['تقسيم فلسطين إلى دولة يهودية ودولة عربية مع إقليم انتداب','إنهاء الانتداب فورًا','وقف الهجرة اليهودية نهائيًا','ضم فلسطين إلى سوريا'],e:'جاء التقرير بعد إضراب 1936 الذي استمر قرابة ستة أشهر.'},
+{q:'كم حدد الكتاب الأبيض (مايو 1939) عدد المهاجرين اليهود المسموح به؟',o:['75 ألفًا خلال خمس سنوات','100 ألف فورًا','16,500 في السنة الأولى','لا قيود'],e:'بعدها تتوقف الهجرة إلا بموافقة العرب، مع وعد بدولة مستقلة خلال عشر سنوات.'},
+{q:'ما شبكة «نيلي»؟',o:['أول شبكة تجسس صهيونية، أسسها آرون أهرونسون لدعم بريطانيا ضد العثمانيين','منظمة رياضية صهيونية','صندوق لشراء الأراضي','حزب عمالي صهيوني'],e:'اسمها اختصار عبري لعبارة «النصر لإسرائيل لن يتأخر»، وكانت نواة لأجهزة الاستخبارات لاحقًا.'},
+{q:'ما «هشومير» (الحارس) التي تأسست عام 1909؟',o:['أول تنظيم عسكري صهيوني في فلسطين لاستبدال الحراس العرب بحراس يهود','الجامعة العبرية','الوكالة اليهودية','بنك أنجلو فلسطين'],e:'شكلت نواة لتنظيمات أكبر مثل الهاغاناه.'}]},
+w6:{src:'ملخص الأسبوع السادس، و«الحرب العالمية الثانية: الأسباب والتداعيات»، و«العرب والحرب العالمية الثانية»',q:[
+{q:'ما الذي يمثله مؤتمر بلتيمور في نيويورك (مايو 1942)؟',o:['نقل مركز الثقل الصهيوني إلى أمريكا والمطالبة صراحة بدولة يهودية','تأسيس الجامعة العربية','إصدار الكتاب الأبيض','بداية الانتداب البريطاني'],e:'قال فيه بن غوريون إنه لا حل إلا إنشاء الدولة اليهودية في فلسطين.'},
+{q:'متى تأسست جامعة الدول العربية؟',o:['22 مارس 1945، بعد بروتوكول الإسكندرية (1944)','1936','29 نوفمبر 1947','1958'],e:'كرّس ميثاقها السيادة الفردية للدول، مما أضعف قدرتها على قرارات عسكرية حاسمة.'},
+{q:'أين عُقدت أول قمة عربية (مايو 1946)؟',o:['أنشاص في مصر','بلودان في سوريا','صوفر في لبنان','عمّان'],e:'أكدت أن مصير فلسطين هو مصير الدول العربية كافة. وتبعها مؤتمر بلودان في يونيو 1946.'},
+{q:'متى صدر قرار التقسيم 181، وكم خصص للدولة اليهودية؟',o:['29 نوفمبر 1947، نحو 56% من فلسطين','15 مايو 1948، نحو 78%','1937، نحو 20%','1939، نحو 43%'],e:'خُصص نحو 43% للدولة العربية، والقدس وبيت لحم منطقة دولية، رغم أن ملكية اليهود لم تتجاوز 7% من الأرض.'},
+{q:'من قاد «جيش الإنقاذ» الذي شكلته الجامعة العربية؟',o:['فوزي القاوقجي','عبد القادر الحسيني','حسن سلامة','غلوب باشا'],e:'عانى من ضعف التجهيز والتنسيق. أما «جيش الجهاد المقدس» فقاده عبد القادر الحسيني.'},
+{q:'في أي معركة استُشهد عبد القادر الحسيني (8 أبريل 1948)؟',o:['القسطل','الدهيشة','مشمار هعيمك','كفار عتصيون'],e:'طلب السلاح في دمشق فرُفض طلبه، فعاد وقاد الهجوم لاستعادة القسطل.'},
+{q:'من نفذ مجزرة دير ياسين (9 أبريل 1948)؟',o:['عصابتا الإرغون وشتيرن','البالماخ وحدها','الجيش البريطاني','اللواء اليهودي'],e:'استهدفت إرهاب السكان وتهجيرهم.'},
+{q:'ما السبب المباشر لاندلاع الحرب العالمية الثانية؟',o:['غزو ألمانيا لبولندا في 1 سبتمبر 1939','معاهدة فرساي','الأزمة الاقتصادية','الهجوم على بيرل هاربر'],e:'فرساي والأزمة الاقتصادية والاسترضاء أسباب متراكمة، وبولندا كانت الشرارة الأخيرة.'},
+{q:'ما المقصود بـ«سياسة الاسترضاء»؟',o:['تقديم تنازلات لدولة عدوانية أملًا بتجنب الحرب','تعاون الدول لمنع الاعتداء','تدمير الموارد أثناء الانسحاب','نظام تهيمن عليه قوتان'],e:'اتبعتها بريطانيا وفرنسا مع هتلر فشجعته على التوسع. (تعاون الدول = الأمن الجماعي؛ تدمير الموارد = الأرض المحروقة)'},
+{q:'من انتصر في معركة العلمين الثانية (أكتوبر–نوفمبر 1942)؟',o:['الحلفاء بقيادة مونتغمري','المحور بقيادة رومل','الجيش المصري منفردًا','فرنسا الفيشية'],e:'تبدد بعدها التهديد المباشر لمصر وقناة السويس.'},
+{q:'ماذا حدث في مصر في 4 فبراير 1942؟',o:['ضغطت بريطانيا على الملك فاروق ليكلف مصطفى النحاس بتشكيل الحكومة','أُلغيت الملكية','أُممت قناة السويس','انتهت معركة العلمين'],e:'أظهرت الحادثة مدى النفوذ البريطاني على القرار المصري رغم إعلان الحياد.'},
+{q:'ما الذي وقع في الجزائر يوم 8 مايو 1945؟',o:['مجازر سطيف وقالمة وخراطة ضد متظاهرين طالبوا بالاستقلال','استقلال الجزائر','إنزال عملية الشعلة','مجزرة تياروي'],e:'في يوم احتفال أوروبا بالنصر على النازية، قمعت فرنسا مطالب الجزائريين بالحرية.'},
+{q:'متى تأسست «البالماخ»، وضمن أي تنظيم؟',o:['1941 ضمن الهاغاناه','1931 ضمن الإرغون','1944 ضمن الجيش البريطاني','1909 ضمن هشومير'],e:'أسهمت في إعداد كوادر استُخدمت في حرب 1948.'},
+{q:'بماذا أوصت لجنة الأمم المتحدة الخاصة بفلسطين (UNSCOP) عام 1947؟',o:['الأغلبية بالتقسيم والأقلية بالحل الفدرالي','الأغلبية بالفدرالية والأقلية بالتقسيم','استمرار الانتداب','دولة عربية موحدة'],e:'تكونت من 11 دولة برئاسة القاضي السويدي إميل ساندستروم.'},
+{q:'ما «خطة دالت» (ربيع 1948)؟',o:['خطة الهاغاناه لاحتلال المدن والقرى الفلسطينية وتهجير سكانها','خطة بريطانية لتقسيم فلسطين','خطة عربية للهجوم','مشروع أممي للهدنة'],e:'مع اكتمالها دُمرت 531 بلدة وقرية بحسب إيلان بابيه.'}]},
+w7:{src:'«لماذا خسرنا حرب 1948؟»، و«صعود فتح 1948–1965»، وتفريغ وثائقي «القومية العربية حلم ضائع»',q:[
+{q:'من صاحب كتاب «معنى النكبة» (آب 1948)؟',o:['قسطنطين زريق','جورج حبش','موسى العلمي','ميشيل عفلق'],e:'رأى أن الخطر لا يُدفع إلا بكيان عربي موحد تقدمي، وأن الانتصار الصهيوني تفوّق نظام على نظام.'},
+{q:'من أسس «حركة القوميين العرب»؟',o:['جورج حبش ورفاقه','ميشيل عفلق وصلاح البيطار','ياسر عرفات وخليل الوزير','أحمد الشقيري'],e:'وُلدت من رحم النكبة، وارتبطت ارتباطًا وثيقًا بعبد الناصر.'},
+{q:'كم كانت الحامية التي تركها الجيش الأردني بقيادة غلوب باشا في اللد والرملة (تموز 1948)؟',o:['نحو 125 جنديًا','نحو 4,500 جندي','لا أحد','نحو 1,000 جندي'],e:'سقطت المدينتان وهُجّر 50–70 ألفًا.'},
+{q:'كم أصبحت نسبة فلسطين الانتدابية بيد إسرائيل بعد هدنة 1949؟',o:['78%','56%','43%','100%'],e:'مقارنة بـ56% في قرار التقسيم.'},
+{q:'أي انقلاب افتتح عصر الانقلابات في سوريا (30 آذار 1949)؟',o:['انقلاب حسني الزعيم','انقلاب الشيشكلي','انقلاب الحناوي','انقلاب البعث'],e:'تلاه انقلابا الحناوي والشيشكلي في العام نفسه.'},
+{q:'متى أعلن عبد الناصر صفقة السلاح التشيكية؟',o:['27 أيلول 1955','26 تموز 1956','1948','1967'],e:'جاءت بعد غارة إسرائيلية على غزة في شباط 1955، وكانت أول صفقة كبرى بين الكتلة الشرقية ودولة عربية.'},
+{q:'من أسس حزب البعث العربي الاشتراكي في سوريا (1945–1947)؟',o:['ميشيل عفلق وصلاح البيطار','زكي الأرسوزي وحده','جمال عبد الناصر','جورج حبش'],e:'دعا الأرسوزي قبلهما إلى حزب يبعث الأمة بعد اقتطاع لواء الإسكندرون.'},
+{q:'كم دامت الوحدة المصرية السورية (الجمهورية العربية المتحدة)؟',o:['من 1958 إلى انفصال 1961','من 1952 إلى 1967','من 1945 إلى 1948','لم تتحقق'],e:'أسقط الانفصال أطروحة «الوحدة طريق التحرير» وقوّى حجة فتح.'},
+{q:'متى كانت الانطلاقة الرسمية لحركة فتح؟',o:['1 كانون الثاني 1965','1959','1964','1957'],e:'الأرجح أن الفكرة وُلدت 1957، والخلية 1958، والهيكل التنظيمي 1959.'},
+{q:'من أين جاء اسم «فتح»؟',o:['قلب أحرف «حتف» من حركة التحرير الوطني الفلسطيني','من اسم مجلتها الأولى','من اسم قائدها','من فتح مكة فقط'],e:'«حتف» تعني الموت فقُلبت الأحرف تيمنًا بالنصر، على وزن «جبهة التحرير الوطني» الجزائرية.'},
+{q:'ما التجربة التي اعتُبرت «الملهم الأول» لفكرة فتح؟',o:['الثورة الجزائرية وجبهة التحرير الوطني','الثورة الكوبية','الثورة الفرنسية','الثورة البلشفية'],e:'استقلال الجزائر (5 تموز 1962) برهن أن شعبًا قليل السلاح يمكنه هزيمة قوة استعمارية كبرى.'},
+{q:'ما اسم المجلة التي نشرت برنامج فتح وجنّدت أعضاءها بين 1959 و1964؟',o:['«فلسطيننا – نداء الحياة»','«روز اليوسف»','«العروة الوثقى»','«فلسطين الثورة»'],e:'صدرت من بيروت في 40 عددًا.'},
+{q:'كيف وُلدت منظمة التحرير الفلسطينية عام 1964؟',o:['بقرار من الجامعة العربية وبدفع مصري','بقرار من فتح','بقرار أممي','بانقلاب عسكري'],e:'سبقت فتح إلى جمهورها وعجّلت قرار انطلاقتها. ويتناول وثائقي الشقيري دوره في تأسيسها.'},
+{q:'أي مما يلي ليس من أسباب تعثر المشروع القومي العربي بحسب وثائقي «حلم ضائع»؟',o:['قلة عدد السكان العرب','الأنانية الفردية للقيادات','التفاوت الاقتصادي بين البلدان','تحول الهدف إلى الحفاظ على السلطة'],e:'السبب الرابع المذكور هو التنازع والتنافس السياسي بين الأنظمة.'}]},
+w8:{src:'«العدوان الثلاثي 1956 في سياق الصراع»، وتفريغ «القومية العربية»، ووصف مقررات الأسبوع الثامن',q:[
+{q:'لماذا أمّم عبد الناصر شركة قناة السويس (26 تموز 1956)؟',o:['لتمويل السد العالي بعد سحب واشنطن ولندن والبنك الدولي تمويله','ردًا على وعد بلفور','لإعلان الحرب على إسرائيل','بطلب من الاتحاد السوفييتي'],e:'سُحب التمويل في 19 تموز 1956 بعد صفقة السلاح السوفييتية عبر براغ.'},
+{q:'ما «بروتوكول سيفر» (22–24 تشرين الأول 1956)؟',o:['اتفاق سري بين بريطانيا وفرنسا وإسرائيل رسم سيناريو الحرب على مصر','هدنة بين مصر وإسرائيل','قرار أممي بوقف النار','اتفاق السلاح التشيكي'],e:'لم يُكشف نصه إلا عام 1996، ووصفه آفي شلايم بأنه «أشهر مؤامرة حرب في التاريخ الحديث».'},
+{q:'ما الذي حدث في كفر قاسم يوم 29 تشرين الأول 1956؟',o:['قُتل 49 مواطنًا فلسطينيًا بينهم 23 طفلًا أثناء حظر تجوّل مباغت','معركة بين الجيشين المصري والإسرائيلي','إنزال بريطاني','توقيع الهدنة'],e:'ربطت المجزرة بخطة «خُلد» لتهجير أهالي المثلث.'},
+{q:'كيف تلخص القراءة التحليلية نتيجة 1956 لمصر؟',o:['هزيمة عسكرية وانتصار سياسي','نصر عسكري وهزيمة سياسية','هزيمة كاملة','حياد'],e:'بقيت القناة مصرية وصار عبد الناصر بطل القومية العربية حتى وحدة 1958.'},
+{q:'ماذا كسبت إسرائيل من فرنسا في سياق سيفر؟',o:['اتفاق مفاعل ديمونا وصارت فرنسا المورد الأول لسلاحها','قطاع غزة نهائيًا','قناة السويس','لا شيء'],e:'طرح بيريز طلب المفاعل على هامش الاجتماع.'},
+{q:'أي ترتيبات من 1956 انهار في أيار 1967 فاشتعلت الحرب بعد ثلاثة أسابيع؟',o:['قوات الطوارئ الدولية وحرية الملاحة في تيران','الوحدة المصرية السورية','حلف بغداد','الهدنة الأردنية'],e:'بقيت قوات الطوارئ على الحدود عشر سنوات حتى سحبها في أيار 1967.'},
+{q:'ماذا احتلت إسرائيل في حرب حزيران 1967؟',o:['الضفة والقدس الشرقية وغزة والجولان وسيناء','الجليل فقط','جنوب لبنان','غزة فقط'],e:'شكلت النكسة صدمة عنيفة للروح القومية العربية.'},
+{q:'ماذا جعل «مبدأ أيزنهاور» (1957)؟',o:['أمريكا القوة الغربية الأولى في المنطقة','بريطانيا القوة الأولى','الاتحاد السوفييتي حليفًا لإسرائيل','مصر محمية أمريكية'],e:'ورثت واشنطن النفوذ الأوروبي بعد أن أوقفت الحرب بالضغط المالي.'},
+{q:'ما الموضوع الذي تتناوله مادة «الوضع في فلسطين وأيلول الأسود» (ص 395–405)؟',o:['علاقة الفصائل الفلسطينية بالسلطة الأردنية بعد 1967 وأحداث أيلول','حرب 1956','تأسيس الجامعة العربية','الحرب العالمية الثانية'],e:'وتمتد هذه الأحداث في حلقات «حكاية ثورة» في الأسبوع العاشر.'},
+{q:'من قاد الحظر النفطي العربي أثناء حرب أكتوبر 1973 بحسب وثائقي القومية العربية؟',o:['الملك فيصل بن عبد العزيز','جمال عبد الناصر','الملك عبد الله','نوري السعيد'],e:'كان عنصر تصالح عربي، وبفقده تزايدت الانشقاقات.'},
+{q:'ما الخلاف الذي ظهر بعد حرب أكتوبر 1973 رغم الإنجاز العسكري؟',o:['بين الجبهتين المصرية والسورية، وبين الأردن والفدائيين الفلسطينيين','بين مصر والسعودية على النفط','بين العراق والكويت','لم تظهر خلافات'],e:'تناولت مادة حرب أكتوبر التنسيق المصري السوري والتدخلات الدولية.'},
+{q:'من دفع ثمن العدوان الثلاثي في غزة بحسب القراءة التحليلية؟',o:['المدنيون: مجازر خان يونس (275) ورفح (111) واحتلال أربعة أشهر','الجيش البريطاني','الفدائيون وحدهم','لا أحد'],e:'كان الفدائيون مبرر الحرب، ثم جُمّدت جبهة غزة عقدًا كاملًا.'}]},
+w10:{src:'وصف حلقات «حكاية ثورة» ووثائقي كامب ديفيد في مقررات الأسبوع العاشر، مع ما يتصل بها من مواد الأسابيع السابقة',note:'مقررات هذا الأسبوع فيديوهات فقط ولم تُرفق معها ملخصات، لذلك بُني الاختبار على وصف الحلقات في ملف المقررات. شاهد الحلقات أولًا.',q:[
+{q:'ما موضوع حلقة «هانوي العرب»؟',o:['تصاعد التوتر بين الفصائل الفلسطينية والسلطة الأردنية وأحداث أيلول 1970','الاجتياح الإسرائيلي للبنان','اتفاقية كامب ديفيد','مجزرة صبرا وشاتيلا'],e:'وتتناول أثر الصراع في مستقبل الوجود الفلسطيني في الأردن.'},
+{q:'متى نشأت منظمة «أيلول الأسود» وبماذا ارتبطت؟',o:['بعد المواجهات في الأردن، وارتبطت بالعمليات الخارجية','قبل النكبة، وارتبطت بالعمل الدبلوماسي','بعد كامب ديفيد، وارتبطت بالانتخابات','في لبنان 1982، وارتبطت بالإغاثة'],e:'تناقش الحلقة تداعيات هذه العمليات على مسار الثورة.'},
+{q:'حلقة «البندقية وغصن الزيتون» تدور حول:',o:['العلاقة بين الكفاح المسلح والتحرك الدبلوماسي، ودور وديع حداد','حرب أكتوبر','الوحدة المصرية السورية','الانتداب البريطاني'],e:'وتتناول مساعي انتزاع الاعتراف الدولي بالحقوق الفلسطينية.'},
+{q:'أي بلد تقصده حلقة «في بلاد الأرز»؟',o:['لبنان','الأردن','سوريا','مصر'],e:'الوجود الفلسطيني وتوازنات الساحة اللبنانية وانخراط الفصائل في الصراعات الداخلية.'},
+{q:'ما الذي تتناوله حلقة «هبّت رياح الجنة»؟',o:['الاجتياح الإسرائيلي للبنان وحصار بيروت وخروج منظمة التحرير','أيلول الأسود في الأردن','العدوان الثلاثي','الثورة الكبرى'],e:'وتعرض المقاومة والمواقف العربية من الحصار.'},
+{q:'عن أي مجزرة تتحدث حلقة «الدم المستباح»؟',o:['صبرا وشاتيلا','دير ياسين','كفر قاسم','الطنطورة'],e:'وتناقش مسؤولية الأطراف ودور الاحتلال وغياب محاسبة المسؤولين.'},
+{q:'وثائقي «كامب ديفيد: السلام المر» يتناول:',o:['التفاوض المصري الإسرائيلي وأثر الاتفاقية في التضامن العربي والقضية','وحدة 1958','حرب 1948','تأسيس فتح'],e:'ذُكر في لقاء الأسبوع الرابع أن الانسحاب من سيناء جرى ضمن مسار كامب ديفيد في عهد بيغن.'},
+{q:'أي مخيم في لبنان دُمر عام 1976 بعد حصار 52 يومًا (من تفريغ الطريق إلى النكبة)؟',o:['تل الزعتر','عين الحلوة','نهر البارد','شاتيلا'],e:'وتتصل هذه الأحداث بحلقة «في بلاد الأرز».'},
+{q:'ما الترتيب الصحيح لهذه الحلقات كما وردت في المقررات؟',o:['هانوي العرب ← أيلول الأسود ← البندقية وغصن الزيتون ← في بلاد الأرز','في بلاد الأرز ← هانوي العرب ← أيلول الأسود ← البندقية','أيلول الأسود ← في بلاد الأرز ← هانوي العرب ← البندقية','البندقية ← هانوي العرب ← في بلاد الأرز ← أيلول الأسود'],e:'ثم «هبّت رياح الجنة» و«الدم المستباح».'}]}};
+
+/* ---------- state ---------- */
+const KEY='pal-catchup-v1';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+let S={start:ymd(new Date()),remind:'20:00',done:{},quiz:{},notif:0,lastNote:''};
+const load=d=>{if(d&&typeof d==='object')S={...S,...d,done:{...(d.done||{})},quiz:{...(d.quiz||{})}}};
+try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const ITEM={};WEEKS.forEach(w=>w.items.forEach(it=>{it.w=w.id;ITEM[it.id]=it}));
+const WK=Object.fromEntries(WEEKS.map(w=>[w.id,w]));
+const core=Object.values(ITEM).filter(i=>!i.opt);
+const $=id=>document.getElementById(id);
+const fmtM=m=>m>=60?(Math.floor(m/60)+' س'+(m%60?' و'+m%60+' د':'')):m+' د';
+const dayDate=i=>{const d=parse(S.start);d.setDate(d.getDate()+i);return d};
+const todayIdx=()=>Math.round((parse(ymd(new Date()))-parse(S.start))/864e5);
+const fmtD=d=>d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+const passed=w=>(S.quiz[w]?.best??-1)>=70;
+const dayDone=d=>d.i.every(x=>S.done[x])&&(!d.q||passed(d.q));
+const dayFrac=d=>{const t=d.i.length+(d.q?1:0);return (d.i.filter(x=>S.done[x]).length+(d.q&&passed(d.q)?1:0))/t};
+
+function itemHTML(id){const it=ITEM[id],v=/فيديو|حلقة/.test(it.k);
+return `<li class="it${S.done[id]?' done':''}"><input type="checkbox" class="chk" data-id="${id}" id="c-${id}" ${S.done[id]?'checked':''} aria-label="أنهيت: ${it.t}">
+<div><label class="t" for="c-${id}">${it.t}</label><div class="meta"><span class="tag ${v?'v':'r'}">${it.k}</span>${it.m?`<span>${fmtM(it.m)}${it.est?' (تقديري)':''}</span>`:''}</div>${it.d?`<div class="desc">${it.d}</div>`:''}</div>
+${it.u?`<a class="go${v?' v':''}" href="${it.u}" target="_blank" rel="noopener">${v?'شاهد':'اقرأ'} ←</a>`:''}</li>`}
+
+function quizBox(w){const r=S.quiz[w];return `<div class="quizbox${passed(w)?' ok':''}"><div><b>اختبار ${WK[w].n}</b><div class="small">${QZ[w].q.length} سؤالًا · ${r?'أفضل نتيجة '+r.best+'%':'لم يُحل بعد'}</div></div><button class="btn${passed(w)?' alt':' red'}" data-quiz="${w}">${r?'أعد الاختبار':'ابدأ الاختبار'}</button></div>`}
+
+function dayCard(d,i,big){const dt=dayDate(i),ti=todayIdx(),mins=d.i.reduce((a,x)=>a+ITEM[x].m,0),late=i<ti&&!dayDone(d);
+return `<article class="card${i===ti?' cur':''}"><div class="dhead"><div class="wk">${WK[d.w].n} · ${WK[d.w].topic}</div>
+<div class="dayhead"><${big?'h2':'h3'} style="${big?'':'font-size:20px'}">اليوم ${i+1}${dayDone(d)?' ✓':''}</${big?'h2':'h3'}><span class="date">${fmtD(dt)} · نحو ${fmtM(mins)}${d.heavy?' · يوم طويل':''}</span></div></div>
+${late?'<div class="lateline">متأخر عن موعده</div>':''}
+<ul class="items">${d.i.map(itemHTML).join('')}</ul>${d.q?quizBox(d.q):''}</article>`}
+
+let viewDay=null;
+function renderToday(){const ti=todayIdx();
+const firstOpen=DAYS.findIndex(d=>!dayDone(d));
+let show=viewDay??(ti<0?0:ti>13?(firstOpen<0?13:firstOpen):ti);
+const lateDays=DAYS.filter((d,i)=>i<ti&&!dayDone(d)).length;
+let b='';
+if(firstOpen<0)b='<div class="banner good">أنهيت الخطة كاملة ونجحت في كل الاختبارات. أحسنت.</div>';
+else if(ti<0)b=`<div class="banner">تبدأ الخطة بعد ${-ti} ${-ti===1?'يوم':'أيام'}. يمكنك البدء مبكرًا من اليوم الأول.</div>`;
+else if(lateDays)b=`<div class="banner late">عليك ${lateDays} ${lateDays===1?'يوم متأخر':'أيام متأخرة'}. أكمل أقدمها أولًا: اليوم ${firstOpen+1}.</div>`;
+else if(ti<=13)b=`<div class="banner good">أنت في الموعد. مهمة اليوم ${ti+1} أدناه.</div>`;
+$('banner').innerHTML=b;
+$('todayCard').innerHTML=dayCard(DAYS[show],show,1);
+$('mini').innerHTML=DAYS.map((d,i)=>`<button class="${i===show?'cur':''}" data-day="${i}"><span class="n">${i+1}</span><span>${WK[d.w].n}<span class="small"> · ${dayDate(i).toLocaleDateString('ar',{day:'numeric',month:'short'})}</span></span><span class="bar"><i style="width:${Math.round(dayFrac(d)*100)}%"></i></span></button>`).join('')}
+
+function renderPlan(){$('planGrid').innerHTML=DAYS.map((d,i)=>dayCard(d,i)).join('')+WEEKS.filter(w=>w.items.some(i=>i.opt)).map(w=>`<article class="card optcard"><div class="dhead"><div class="wk">${w.n}</div><h3 style="font-size:20px">مادة اختيارية</h3></div><ul class="items">${w.items.filter(i=>i.opt).map(i=>itemHTML(i.id)).join('')}</ul></article>`).join('')}
+
+function renderQuizzes(){$('qGrid').innerHTML=WEEKS.map(w=>{const r=S.quiz[w.id],z=QZ[w.id];return `<article class="card qcard"><div class="wk">${w.n}</div><h3>${w.topic}</h3>
+<div class="row" style="justify-content:space-between;margin:8px 0"><span class="score${r&&r.best<70?' low':''}">${r?r.best+'%':'—'}</span><span class="small">${z.q.length} سؤالًا${r?' · '+r.tries+' محاولة':''}</span></div>
+<p class="small" style="margin:0 0 10px">المصدر: ${z.src}.${z.note?' '+z.note:''}</p>
+<button class="btn${passed(w.id)?' alt':''}" data-quiz="${w.id}">${r?'أعد الاختبار':'ابدأ'}</button>
+${w.guide?`<details class="guide" style="margin-top:12px"><summary>أسئلة توجيهية للتفكير (من المقررات)</summary><ol>${w.guide.map(g=>`<li>${g}</li>`).join('')}</ol></details>`:''}</article>`}).join('')}
+
+function renderExtra(){$('extraGrid').innerHTML=EXTRA.map(x=>`<article class="card"><ul class="items"><li class="it${S.done[x.id]?' done':''}"><input type="checkbox" class="chk" data-id="${x.id}" id="c-${x.id}" ${S.done[x.id]?'checked':''} ${x.u?'':'disabled'} aria-label="شاهدت ${x.t}"><div><label class="t" for="c-${x.id}">${x.t}</label><div class="meta"><span class="tag v">فيديو</span><span>للمشاهدة فقط، بلا اختبار</span></div></div>${x.u?`<a class="go v" href="${x.u}" target="_blank" rel="noopener">شاهد ←</a>`:'<span class="small">الرابط قريبًا</span>'}</li></ul></article>`).join('')}
+
+function gcal(i){const d=DAYS[i],dt=dayDate(i),[h,m]=S.remind.split(':').map(Number);
+const a=new Date(dt);a.setHours(h,m,0,0);const mins=Math.max(60,Math.min(240,d.i.reduce((s,x)=>s+ITEM[x].m,0)));const b=new Date(a.getTime()+mins*6e4);
+const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
+const det=d.i.map(x=>'• '+ITEM[x].t).join('\n')+(d.q?'\n• اختبار '+WK[d.q].n:'');
+return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('دراسة فلسطين: اليوم '+(i+1)+' ('+WK[d.w].n+')')+'&dates='+f(a)+'/'+f(b)+'&details='+encodeURIComponent(det)}
+function renderRem(){$('startDate').value=S.start;$('remindTime').value=S.remind;
+$('calList').innerHTML=DAYS.map((d,i)=>`<a href="${gcal(i)}" target="_blank" rel="noopener"><span>اليوم ${i+1} · ${dayDate(i).toLocaleDateString('ar',{weekday:'short',day:'numeric',month:'short'})}</span><span style="color:var(--green);font-weight:600">أضف إلى التقويم +</span></a>`).join('');
+const ok='Notification' in window;$('notifBtn').hidden=!ok;
+$('notifMsg').textContent=!ok?'متصفحك لا يدعم تنبيهات الصفحات هنا، استخدم روابط التقويم.':Notification.permission==='granted'&&S.notif?'مفعّلة: ستصلك رسالة في '+S.remind+' إن كانت الصفحة مفتوحة.':Notification.permission==='denied'?'التنبيهات محظورة في هذا المتصفح، استخدم روابط التقويم.':''}
+
+function renderStats(){const total=core.length+WEEKS.length,dn=core.filter(i=>S.done[i.id]).length,qp=WEEKS.filter(w=>passed(w.id)).length;
+const p=Math.round((dn+qp)/total*100);$('pct').textContent=p+'%';$('arc').style.strokeDashoffset=314.16*(1-p/100);
+$('sItems').textContent=dn+'/'+core.length;$('sQuiz').textContent=qp+'/'+WEEKS.length;
+$('sHours').textContent=(core.filter(i=>!S.done[i.id]).reduce((a,i)=>a+i.m,0)/60).toFixed(1)}
+
+function renderAll(){renderStats();renderToday();renderPlan();renderQuizzes();renderExtra();renderRem()}
+
+/* ---------- views ---------- */
+const VIEWS=['today','plan','quizzes','extra','reminders'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
+addEventListener('hashchange',route);
+
+/* ---------- quiz ---------- */
+let Q=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function openQuiz(w){Q={w,list:shuf(QZ[w].q),i:0,right:0,ans:null};$('ov').classList.add('on');document.body.style.overflow='hidden';drawQ()}
+function closeQuiz(){$('ov').classList.remove('on');document.body.style.overflow='';Q=null}
+function drawQ(){const z=Q.list,p=$('qPanel');
+if(Q.i>=z.length){const sc=Math.round(Q.right/z.length*100),r=S.quiz[Q.w]||{best:0,tries:0};r.tries++;r.best=Math.max(r.best,sc);r.last=sc;S.quiz[Q.w]=r;save();renderAll();
+p.innerHTML=`<div class="qtop"><h2 id="qTitle" style="font-size:22px">نتيجة ${WK[Q.w].n}</h2><button class="x" data-close aria-label="إغلاق">×</button></div>
+<div class="score${sc<70?' low':''}" style="font-size:52px">${sc}%</div><p>${Q.right} من ${z.length} إجابة صحيحة. ${sc>=70?'نجحت في اختبار هذا الأسبوع.':'تحتاج 70% للنجاح. راجع المواد التي أخطأت فيها ثم أعد المحاولة.'}</p>
+<div class="row"><button class="btn" data-quiz="${Q.w}">أعد الاختبار</button><button class="btn alt" data-close>رجوع إلى الخطة</button></div>`;p.querySelector('.btn').focus();return}
+const q=z[Q.i];if(!q._o)q._o=shuf(q.o);
+p.innerHTML=`<div class="qtop"><div><div class="wk">${WK[Q.w].n}</div><h2 id="qTitle" style="font-size:16px;color:var(--mute)">سؤال ${Q.i+1} من ${z.length}</h2></div><button class="x" data-close aria-label="إغلاق">×</button></div>
+<div class="prog"><i style="width:${Q.i/z.length*100}%"></i></div><div class="qq">${q.q}</div>
+<div class="opts">${q._o.map((o,k)=>`<button class="opt" data-opt="${k}">${o}</button>`).join('')}</div><div id="qx"></div>`;
+p.querySelector('.opt').focus()}
+function answer(k){if(!Q||Q.ans!==null)return;const q=Q.list[Q.i],pick=q._o[k],ok=pick===q.o[0];Q.ans=k;if(ok)Q.right++;
+document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q._o[j]===q.o[0])b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+$('qx').innerHTML=`<div class="expl"><b>${ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+q.o[0]}</b> ${q.e}<span class="src">المصدر: ${QZ[Q.w].src}</span></div><div class="row" style="margin-top:12px"><button class="btn" id="nextQ">${Q.i+1<Q.list.length?'السؤال التالي':'عرض النتيجة'}</button></div>`;$('nextQ').focus()}
+
+/* ---------- events ---------- */
+document.addEventListener('change',e=>{const id=e.target.dataset?.id;if(id){S.done[id]=e.target.checked;if(!e.target.checked)delete S.done[id];save();renderAll()}
+if(e.target.id==='startDate'&&e.target.value){S.start=e.target.value;viewDay=null;save();renderAll()}
+if(e.target.id==='remindTime'&&e.target.value){S.remind=e.target.value;save();renderRem()}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.quiz){openQuiz(t.dataset.quiz);return}
+if(t.dataset.day!==undefined){viewDay=+t.dataset.day;renderToday();$('todayCard').scrollIntoView({behavior:'smooth',block:'start'});return}
+if(t.dataset.opt!==undefined){answer(+t.dataset.opt);return}
+if(t.id==='nextQ'){Q.i++;Q.ans=null;drawQ();return}
+if(t.hasAttribute('data-close')){closeQuiz();return}
+if(t.id==='notifBtn'){try{Notification.requestPermission().then(p=>{S.notif=p==='granted'?1:0;save();renderRem();if(p==='granted')notify('تم تفعيل التذكير','سنذكّرك يوميًا في '+S.remind+' ما دام التطبيق مفتوحًا.')}).catch(()=>{$('notifMsg').textContent='تعذّر التفعيل هنا، استخدم روابط التقويم.'})}catch(x){$('notifMsg').textContent='تعذّر التفعيل هنا، استخدم روابط التقويم.'}return}
+if(t.id==='copyBtn'){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));navigator.clipboard?.writeText(code).then(()=>$('copyMsg').textContent='نُسخ الرمز.',()=>{$('restoreTxt').value=code;$('copyMsg').textContent='انسخ الرمز من المربع أدناه.'})??($('restoreTxt').value=code);return}
+if(t.id==='restoreBtn'){try{load(JSON.parse(decodeURIComponent(escape(atob($('restoreTxt').value.trim())))));save();renderAll();$('restoreMsg').textContent='تم الاسترجاع.'}catch(x){$('restoreMsg').textContent='الرمز غير صالح.'}return}
+if(t.id==='resetBtn'){if(t.dataset.sure){S.done={};S.quiz={};save();renderAll();t.textContent='مسح كل التقدم';delete t.dataset.sure;$('restoreMsg').textContent='تم المسح.'}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}});
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeQuiz()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Q)closeQuiz()});
+
+/* in-page daily reminder while the page is open */
+setInterval(()=>{try{if(!S.notif||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),k=ymd(n);
+if(S.lastNote===k||pad(n.getHours())+':'+pad(n.getMinutes())<S.remind)return;const ti=todayIdx();if(ti<0||ti>13)return;
+const left=DAYS[ti].i.filter(x=>!S.done[x]).length;S.lastNote=k;save();if(left||DAYS[ti].q&&!passed(DAYS[ti].q))notify('موعد دراسة اليوم '+(ti+1),left?'باقٍ '+left+' من مواد اليوم.':'باقٍ اختبار الأسبوع.')}catch(x){}},60000);
+
+function notify(title,body){const o={body,icon:'icon-192.png',badge:'icon-192.png',lang:'ar',dir:'rtl'};
+if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,o)).catch(()=>{});else try{new Notification(title,o)}catch(x){}}
+
+/* installable app + offline */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').classList.add('on')});
+$('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('install').classList.remove('on')});
+addEventListener('appinstalled',()=>$('install').classList.remove('on'));
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(ios&&!standalone){$('install').classList.add('on');$('installBtn').hidden=true;$('install').querySelector('.small').textContent='على الآيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».'}
+
+route();renderAll();
+}
+</script>
+</body>
+</html>
