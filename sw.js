@@ -1,7 +1,7 @@
 // Offline support. The site's own files are fetched fresh when online and served from the cache when offline;
 // fonts and the Firebase sign-in scripts are cached the first time they load.
 // Bump VERSION whenever you upload changed files so installed phones refresh their cache.
-const VERSION = 'v2';
+const VERSION = 'v4';
 const CORE = ['./', './index.html', './firebase-config.js', './logo.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
