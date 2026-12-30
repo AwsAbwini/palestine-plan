@@ -1,17 +1,32 @@
 {
-  "name": "خطة اللحاق: قضية فلسطين",
+  "name": "متابعة مقررات قضية فلسطين",
   "short_name": "خطة فلسطين",
-  "description": "خطة دراسة من 14 يومًا لمقررات المحور الأول مع اختبار بعد كل أسبوع",
+  "description": "متابعة مقررات المحور الأول مع اختبار لكل أسبوع ولوحة للمجموعة وملاحظات",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html#today",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f8f4ee",
   "theme_color": "#2d6e4e",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

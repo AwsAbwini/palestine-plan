@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="locked checking">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خطة اللحاق: قضية فلسطين</title>
-<meta name="description" content="خطة دراسة من 14 يومًا لمقررات المحور الأول: قضية فلسطين، مع اختبار بعد كل أسبوع.">
+<title>متابعة مقررات قضية فلسطين</title>
+<meta name="description" content="متابعة مقررات المحور الأول: قضية فلسطين، مع اختبار لكل أسبوع ولوحة للمجموعة وملاحظات مشتركة.">
 <meta name="theme-color" content="#2d6e4e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -12,7 +12,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="خطة فلسطين">
 <script src="firebase-config.js"></script>
-<script>if(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey)document.documentElement.classList.add('locked','checking')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 [hidden]{display:none!important}
 #auth{display:none;min-height:100vh;padding:28px 16px 40px}
 html.locked #auth{display:block}
-html.locked body>header,html.locked body>nav,html.locked body>main,html.locked body>footer,html.locked #ov{display:none!important}
+html.locked body>header,html.locked body>nav,html.locked body>main,html.locked body>footer,html.locked #ov,html.locked #nv{display:none!important}
 .abox{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--green);border-radius:16px;padding:22px}
 .abox .logo{width:100%;margin:0 0 20px}
 .abox h1{font-size:24px;color:var(--green);margin-bottom:4px}
@@ -144,25 +143,60 @@ html.locked body>header,html.locked body>nav,html.locked body>main,html.locked b
 .amsg{min-height:1.4em;font-size:14px;margin:8px 0 0}
 .amsg.err{color:var(--red)}.amsg.ok{color:var(--green)}
 .linkbtn{background:none;border:0;color:var(--green);text-decoration:underline;padding:8px 0;min-height:40px;font-size:14px}
-html.checking #authForm,html.checking .atabs{display:none}
-.waitmsg{display:none;text-align:center;color:var(--mute);padding:20px 0}
-html.checking .waitmsg{display:block}
-#acctCard{display:none}html.hasacct #acctCard{display:block}
+html.checking #authForm,html.checking .atabs,html.blocked #authForm,html.blocked .atabs{display:none}
+.waitmsg,.statemsg{display:none;color:var(--mute);padding:20px 0}
+.statemsg{color:var(--red)}.statemsg .btn{margin-top:12px}
+html.checking .waitmsg,html.blocked .statemsg{display:block}
+/* weeks */
+.weeks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.weeks button{display:grid;gap:3px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;min-height:44px}
+.weeks button.cur{background:var(--okbg);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.weeks .bar{width:100%}
+.dhead h2{font-size:clamp(21px,3vw,26px)}
+.opthead{background:var(--sand);color:var(--green2);font-size:17px;padding:10px 16px}
+.acts{display:grid;gap:6px;justify-items:stretch}
+.notesbtn{min-height:38px;padding:5px 14px;border-radius:99px;border:1px solid var(--green);background:none;color:var(--green);font-weight:600;font-size:14px}
+/* group */
+.gsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.gsum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.gsum b{display:block;font-size:24px;color:var(--red);line-height:1.3}
+.people{list-style:none;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.people li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px 18px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.people li:last-child{border-bottom:0}.people li:nth-child(even){background:var(--alt)}.people li.me{background:var(--okbg)}
+.pname{font-weight:700;overflow-wrap:anywhere}
+.pbar{display:flex;align-items:center;gap:10px}.pbar .bar{flex:1;width:auto;height:9px}.pbar b{color:var(--green);min-width:3em}
+.wdots{display:flex;gap:4px;margin-top:6px}.wdots i{flex:1;height:5px;border-radius:9px;background:var(--sand);overflow:hidden}.wdots i::before{content:"";display:block;height:100%;width:var(--w);background:var(--red)}
+/* notes */
+#nForm textarea{font:inherit;direction:inherit;min-height:110px}
+#nForm input[type=file]{padding:9px;width:100%}
+#nList h3{font-size:17px;color:var(--green);margin:20px 0 8px}
+.note{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:10px}
+.nhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.nhead b{color:var(--ink);overflow-wrap:anywhere}
+.nbody{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+.note img{display:block;max-width:100%;height:auto;border-radius:8px;margin-top:8px}
+.nacts{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:4px}
+.linkbtn.del{color:var(--red)}
+@media(max-width:820px){.weeks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.acts{grid-column:2;grid-auto-flow:column;justify-content:start}.people li{grid-template-columns:minmax(0,1fr)}.gsum div{padding:10px;font-size:13px}.ov{padding:10px}.qpanel{padding:18px 16px}}
 </style>
+
 </head>
 <body>
 <div id="auth" role="main">
 <div class="abox">
 <img class="logo" src="logo.png" alt="برنامج فلسطين · منتدى الشرق" width="905" height="160">
-<h1>خطة اللحاق: قضية فلسطين</h1>
-<p class="small" style="margin:0">سجّل لحفظ تقدمك ونتائج اختباراتك في حسابك، وفتحها من أي جهاز.</p>
+<h1>متابعة مقررات قضية فلسطين</h1>
+<p class="small" style="margin:0">سجّل الدخول لتتابع المواد وتحل الاختبارات وتشارك ملاحظاتك مع المجموعة.</p>
 <div class="waitmsg">جارٍ التحقق من الحساب…</div>
+<div class="statemsg" id="stateMsg" role="alert"></div>
 <div class="atabs" role="tablist"><button type="button" class="on" id="tabIn" role="tab" aria-selected="true">تسجيل الدخول</button><button type="button" id="tabUp" role="tab" aria-selected="false">إنشاء حساب</button></div>
 <form id="authForm" novalidate>
-<div class="field" id="nameRow" hidden><label for="aName">الاسم</label><input id="aName" autocomplete="name"></div>
+<div class="field" id="nameRow" hidden><label for="aName">الاسم</label><input id="aName" autocomplete="name" maxlength="60"></div>
 <div class="field"><label for="aEmail">البريد الإلكتروني</label><input id="aEmail" type="email" autocomplete="email" dir="ltr" required></div>
 <div class="field"><label for="aPass">كلمة المرور</label><input id="aPass" type="password" autocomplete="current-password" dir="ltr" required minlength="6"></div>
 <div class="field" id="pass2Row" hidden><label for="aPass2">تأكيد كلمة المرور</label><input id="aPass2" type="password" autocomplete="new-password" dir="ltr"></div>
+<p class="small" id="shareNote" style="margin:0 0 10px" hidden>سيرى المسجّلون الآخرون اسمك ونسبة تقدمك. لن يظهر لهم بريدك الإلكتروني.</p>
 <button class="btn" id="aSubmit" type="submit">دخول</button>
 <button class="linkbtn" id="forgotBtn" type="button">نسيت كلمة المرور؟</button>
 <p class="amsg" id="aMsg" role="status"></p>
@@ -176,68 +210,62 @@ html.checking .waitmsg{display:block}
 <div>
 <div class="kicker">المسار المعرفي</div>
 <h1>المحور الأول- قضية فلسطين</h1>
-<h2>خطة اللحاق: ستة أسابيع في 14 يومًا</h2>
-<p>مقررات الأسابيع 4 و5 و6 و7 و8 و10 موزعة على أيام، مع اختبار بعد كل أسبوع مبني على المادة نفسها فقط. الوقت الإجمالي للمهمة: <b>نحو 40 ساعة</b>، أي <b>3 ساعات يوميًا</b>.</p>
+<h2>متابعة المقررات والاختبارات</h2>
+<p>مقررات الأسابيع 4 و5 و6 و7 و8 و10 و11، مع اختبار لكل أسبوع. تقدّم بالسرعة التي تناسبك، بلا مواعيد نهائية.</p>
 </div>
 <div class="ring" aria-live="polite">
 <svg viewBox="0 0 120 120" role="img" aria-label="نسبة الإنجاز"><circle cx="60" cy="60" r="50" fill="none" stroke="#e9e2d4" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#2d6e4e" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/><text id="pct" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#2d6e4e">0%</text></svg>
-<div class="stats"><div><b id="sItems">0/0</b> مادة مكتملة</div><div><b id="sHours">0</b> ساعة متبقية</div><div><b id="sQuiz">0/6</b> اختبارات ناجحة</div></div>
+<div class="stats"><div><b id="sItems">0/0</b> مادة مكتملة</div><div><b id="sQuiz">0/0</b> اختبارات ناجحة</div></div>
 </div>
 </div>
 </div>
 </header>
 <nav class="tabs" aria-label="الأقسام"><div class="wrap">
-<a href="#today" data-v="today">اليوم</a>
-<a href="#plan" data-v="plan">الخطة كاملة</a>
+<a href="#materials" data-v="materials">المواد</a>
+<a href="#group" data-v="group">لوحة المجموعة</a>
 <a href="#quizzes" data-v="quizzes">الاختبارات</a>
 <a href="#extra" data-v="extra">فيديوهات إضافية</a>
-<a href="#reminders" data-v="reminders">التذكيرات والإعدادات</a>
+<a href="#account" data-v="account">حسابي</a>
 </div></nav>
 <main><div class="wrap">
-<section id="v-today">
-<div class="install" id="install"><span><b>ثبّت الخطة كتطبيق على هاتفك</b><span class="small" style="display:block">تفتح من الشاشة الرئيسية وتعمل دون إنترنت.</span></span><button class="btn" id="installBtn">تثبيت</button></div>
-<div id="banner"></div>
-<div class="today-grid">
-<div id="todayCard"></div>
-<aside class="card side"><h3>الأيام الأربعة عشر</h3><div class="mini" id="mini"></div></aside>
-</div>
+<section id="v-materials">
+<div class="install" id="install"><span><b>ثبّت الموقع كتطبيق على هاتفك</b><span class="small" style="display:block">يفتح من الشاشة الرئيسية ويعمل دون إنترنت.</span></span><button class="btn" id="installBtn">تثبيت</button></div>
+<div class="weeks" id="weekNav" role="group" aria-label="اختر الأسبوع"></div>
+<div id="weekCard"></div>
 </section>
-<section id="v-plan"><div class="plan" id="planGrid"></div></section>
+<section id="v-group">
+<div class="gsum" id="gSum"></div>
+<div id="gList"></div>
+<p class="small">يرى هذه اللوحة المسجّلون فقط. تظهر فيها الأسماء والتقدم، ولا يظهر البريد الإلكتروني ولا درجات الاختبارات.</p>
+</section>
 <section id="v-quizzes">
-<p class="small">كل اختبار مبني على مقررات أسبوعه فقط (الملخصات والتفريغات المرفقة مع المقررات). علامة النجاح 70%، ويمكن الإعادة بلا حدود والأسئلة تُخلط في كل مرة.</p>
+<p class="small">كل اختبار مبني على مقررات أسبوعه فقط. علامة النجاح 70%، ويمكن الإعادة بلا حدود والأسئلة تُخلط في كل مرة.</p>
 <div class="qgrid" id="qGrid"></div>
 </section>
 <section id="v-extra">
 <div class="card" style="margin-bottom:14px"><h2 style="font-size:24px;color:var(--green)">فيديوهات للمشاهدة فقط</h2><p class="small" style="margin:6px 0 0">فيديوهان أُضيفا إلى المقررات للمشاهدة دون اختبار. ضع علامة على كل فيديو بعد مشاهدته.</p></div>
 <div class="plan" id="extraGrid"></div>
 </section>
-<section id="v-reminders">
+<section id="v-account">
 <div class="two">
-<div class="card" id="acctCard">
+<div class="card">
 <h2 style="font-size:22px;margin-bottom:8px">حسابي</h2>
-<p style="margin:0"><b id="acctName"></b><br><span class="small" id="acctEmail" dir="ltr"></span></p>
-<p class="small" id="syncMsg" style="margin:8px 0 12px">تقدمك محفوظ في حسابك.</p>
+<form id="nameForm"><div class="field"><label for="acctName">الاسم الظاهر للمجموعة</label><input id="acctName" maxlength="60" autocomplete="name"></div>
+<div class="row"><button class="btn alt" type="submit">حفظ الاسم</button><span class="small" id="nameMsg" role="status"></span></div></form>
+<p class="small" style="margin:14px 0 0">البريد: <span id="acctEmail" dir="ltr"></span></p>
+<p class="small" id="syncMsg" role="status" style="margin:4px 0 12px"></p>
 <button class="btn alt" id="signOutBtn" type="button">تسجيل الخروج</button>
 </div>
 <div class="card">
-<h2 style="font-size:22px;margin-bottom:12px">موعد الخطة</h2>
-<div class="field"><label for="startDate">تاريخ بداية اليوم الأول</label><input type="date" id="startDate"></div>
-<div class="field"><label for="remindTime">وقت التذكير اليومي</label><input type="time" id="remindTime"></div>
-<p class="small">غيّر تاريخ البداية إن بدأت متأخرًا، فتتحرك كل الأيام معه.</p>
+<h2 style="font-size:22px;margin-bottom:8px">تذكير يومي (اختياري)</h2>
+<p style="margin:0 0 10px">أضف تذكيرًا يوميًا متكررًا إلى تقويم Google، فيصلك تنبيه على هاتفك. ليس موعدًا نهائيًا، ويمكنك حذفه من التقويم متى شئت.</p>
+<div class="field"><label for="remindTime">الوقت</label><input type="time" id="remindTime"></div>
+<a class="go" id="calLink" target="_blank" rel="noopener">أضف إلى التقويم +</a>
 </div>
 <div class="card">
-<h2 style="font-size:22px;margin-bottom:8px">تنبيهات على الهاتف</h2>
-<p style="margin:0 0 10px">أضمن طريقة: أضف كل يوم من الخطة إلى تقويم Google، فيصلك تنبيه على هاتفك في الموعد حتى لو كان الموقع مغلقًا.</p>
-<div class="callist" id="calList"></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-<div id="notifBox"><p style="margin:0 0 8px">تنبيهات المتصفح تعمل فقط والصفحة مفتوحة.</p><button class="btn alt" id="notifBtn">تفعيل تنبيهات المتصفح</button> <span class="small" id="notifMsg"></span></div>
-</div>
-<div class="card">
-<h2 style="font-size:22px;margin-bottom:8px">نسخة احتياطية من تقدمك</h2>
-<p class="small" style="margin:0 0 10px">التقدم محفوظ في هذا المتصفح فقط. لنقله إلى جهاز آخر انسخ الرمز والصقه هناك.</p>
-<div class="row" style="margin-bottom:8px"><button class="btn alt" id="copyBtn">نسخ رمز التقدم</button><span class="small" id="copyMsg"></span></div>
-<textarea id="restoreTxt" aria-label="الصق رمز التقدم هنا" placeholder="الصق الرمز هنا"></textarea>
-<div class="row" style="margin-top:8px"><button class="btn" id="restoreBtn">استرجاع</button><button class="btn red" id="resetBtn">مسح كل التقدم</button><span class="small" id="restoreMsg"></span></div>
+<h2 style="font-size:22px;margin-bottom:8px">البدء من جديد</h2>
+<p class="small" style="margin:0 0 10px">يمسح علاماتك ونتائج اختباراتك من حسابك. ملاحظاتك لا تُحذف.</p>
+<div class="row"><button class="btn red" id="resetBtn">مسح كل التقدم</button><span class="small" id="resetMsg" role="status"></span></div>
 </div>
 </div>
 </section>
@@ -245,6 +273,16 @@ html.checking .waitmsg{display:block}
 <footer><div class="wrap"><span>برنامج فلسطين | دليل المحور ومقررات اللقاء</span><span>أداة دراسة أعدّها أحد المشاركين من ملفات المقررات، وليست صادرة رسميًا عن البرنامج. ما كُتب عليه «تقديري» غير محدد في المقررات.</span></div></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="qTitle"><div class="qpanel" id="qPanel"></div></div>
+<div class="ov" id="nv" role="dialog" aria-modal="true" aria-labelledby="nTitle"><div class="qpanel">
+<div class="qtop"><div><div class="wk">ملاحظات على</div><h2 id="nTitle" style="font-size:20px"></h2></div><button class="x" type="button" id="nClose" aria-label="إغلاق">×</button></div>
+<form id="nForm">
+<div class="field"><label for="nText">اكتب ملاحظتك</label><textarea id="nText" maxlength="20000" dir="auto"></textarea></div>
+<div class="field"><label for="nFile">أو أرفق ملفات: نص أو PDF أو صور</label><input id="nFile" type="file" multiple accept="application/pdf,image/*,.pdf,.txt,text/plain"><span class="small">حتى 5 ميغابايت لملف PDF. تُصغَّر الصور تلقائيًا.</span></div>
+<div class="row"><button class="btn" type="submit" value="group">نشر للمجموعة</button><button class="btn alt" type="submit" value="me">حفظ لي فقط</button></div>
+<p class="amsg" id="nMsg" role="status"></p>
+</form>
+<div id="nList"></div>
+</div></div>
 
 <script>
 {
@@ -310,17 +348,21 @@ guide:['إلى أي مدى أسهمت تحولات الحرب العالمية �
 {id:'f4',t:'حكاية ثورة: في بلاد الأرز',k:'حلقة',m:45,est:1,u:HT,d:'الوجود الفلسطيني في لبنان والحرب اللبنانية.'},
 {id:'f5',t:'حكاية ثورة: هبّت رياح الجنة',k:'حلقة',m:45,est:1,u:HT,d:'الاجتياح الإسرائيلي للبنان وحصار بيروت وخروج المنظمة.'},
 {id:'f6',t:'حكاية ثورة: الدم المستباح',k:'حلقة',m:45,est:1,u:HT,d:'مجزرة صبرا وشاتيلا ومسؤولية الأطراف.'},
-{id:'f7',t:'وثائقي اتفاقية كامب ديفيد: السلام المر',k:'فيديو',m:50,est:1,u:'https://www.youtube.com/watch?v=AqxoF6N60IQ',d:'التفاوض المصري الإسرائيلي وأثره على التضامن العربي.'}]}];
+{id:'f7',t:'وثائقي اتفاقية كامب ديفيد: السلام المر',k:'فيديو',m:50,est:1,u:'https://www.youtube.com/watch?v=AqxoF6N60IQ',d:'التفاوض المصري الإسرائيلي وأثره على التضامن العربي.'}]},
+{id:'w11',n:'الأسبوع الحادي عشر',topic:'من كامب ديفيد مرورًا بالثورة الإيرانية إلى أوسلو',items:[
+{id:'g1',t:'حكاية ثورة: المنفى مجددًا',k:'حلقة',m:50,u:'https://www.youtube.com/watch?v=o9AFvcH4ONM',d:'انتقال منظمة التحرير إلى تونس بعد الخروج من لبنان، وخيارات القيادة في المنفى، وتجدد الصلة بمقاومة الداخل.'},
+{id:'g2',t:'حكاية ثورة: الانتفاضة',k:'حلقة',m:44,u:'https://www.youtube.com/watch?v=fQpNgj5gpgI',d:'صعود الانتفاضة الشعبية، وعلاقة المبادرة الشعبية بالقيادة في الخارج، وانتقال ثقل النضال إلى الداخل.'},
+{id:'g3',t:'حكاية ثورة: سراب الدولة أم بذورها',k:'حلقة',m:42,u:'https://www.youtube.com/watch?v=DIhGpilLgV4',d:'بدايات الاتصالات بين منظمة التحرير وإسرائيل، ودور الوسطاء في الوصول إلى اتفاق أوسلو.'},
+{id:'g4',t:'العلاقات الثورية الإيرانية الفلسطينية: 1968–1990 (أحمد حسين)',k:'مقال',m:0,u:DRV+'1pw4UIPDNJUzwwLPerV5z7WwmPHtKsfsW/view?usp=sharing',d:'جذور التعاون، وتطور العلاقات بعد انتصار الثورة، وأثر الحرب الإيرانية العراقية.'},
+{id:'g5',t:'الانتفاضة الأولى بين الداخل ومنظمة التحرير',k:'كتاب',m:0,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'من كتاب «تاريخ الشرق الأوسط الحديث»، الصفحات 513–518.'},
+{id:'g6',t:'الطريق إلى أوسلو',k:'كتاب',m:0,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'من كتاب «تاريخ الشرق الأوسط الحديث»، الصفحات 540–552: من مؤتمر مدريد إلى المفاوضات السرية.'},
+{id:'g7',t:'ثمن أوسلو: الجزء الأول',k:'فيديو',m:50,u:'https://www.youtube.com/watch?v=fstR_9s2sKI',d:'بدايات الاتصالات السرية والدور النرويجي، والانتقال من المفاوضات العلنية إلى قناة أوسلو.'},
+{id:'g8',t:'ثمن أوسلو: الجزء الثاني',k:'فيديو',m:50,u:'https://www.youtube.com/watch?v=B2emYLb13yg',d:'كواليس المفاوضات حتى التوقيع، وتأجيل القضايا الأساسية، وحصيلة الاتفاق.'},
+{id:'g9',t:'في إعادة الاعتبار إلى «تحرير فلسطين» (إبراهيم حامد)',k:'مقال',m:0,u:DRV+'1yEr5p81knehkhsqpN_KZr2BeDn6wFAM1/view?usp=sharing',d:'نقد التحول من هدف التحرير إلى مسار التسوية، ومراجعة أوسلو وآثاره.'},
+{id:'g10',t:'اختياري: الثورة الإيرانية',k:'كتاب',m:0,opt:1,u:DRV+'1Kg1PJAKT2a_vdbZDKPlwJiSwVfY3Tpjp/view',d:'من كتاب «تاريخ الشرق الأوسط الحديث»، الصفحات 464–489.'},
+{id:'g11',t:'اختياري: جذور قضية فلسطين وتطورها (دراسة الأمم المتحدة)',k:'دراسة',m:0,opt:1,u:'https://www.un.org/unispal/ar/history/origins-and-evolution-of-the-palestine-problem/part-v-1989-2000',d:'الفصلان الثالث والرابع من الجزء الخامس (1989–2000).'}]}];
 
 const EXTRA=[{id:'x1',t:'فيديو المناظرات',u:'https://www.youtube.com/watch?v=l6tplJJasfQ'},{id:'x2',t:'محاضرة الدفعة الماضية',u:''}];
-
-const DAYS=[
-{w:'w4',i:['a1','a2','a3','a4']},{w:'w4',i:['a5','a7','a6a']},{w:'w4',i:['a6b'],q:'w4'},
-{w:'w5',i:['b1','b2','b3','b4a']},{w:'w5',i:['b4b']},{w:'w5',i:['b4c'],q:'w5'},
-{w:'w6',i:['c1','c2','c3','c4','c5']},{w:'w6',i:['c6','c7','c8']},{w:'w6',i:['c9','c10'],q:'w6'},
-{w:'w7',i:['d1','d2','d3','d4','d5','d7']},{w:'w7',i:['d6'],q:'w7'},
-{w:'w8',i:['e1','e3','e4','e5']},{w:'w8',i:['e2','e6'],q:'w8'},
-{w:'w10',i:['f1','f2','f3','f4','f5','f6','f7'],q:'w10',heavy:1}];
 
 /* ---------- quizzes: correct answer is always o[0]; options are shuffled on screen ---------- */
 const QZ={
@@ -407,61 +449,59 @@ w10:{src:'وصف حلقات «حكاية ثورة» ووثائقي كامب دي
 {q:'عن أي مجزرة تتحدث حلقة «الدم المستباح»؟',o:['صبرا وشاتيلا','دير ياسين','كفر قاسم','الطنطورة قرب حيفا'],e:'وتناقش مسؤولية الأطراف ودور الاحتلال وغياب محاسبة المسؤولين.'},
 {q:'وثائقي «كامب ديفيد: السلام المر» يتناول:',o:['التفاوض المصري الإسرائيلي وأثره في التضامن العربي','قيام الوحدة المصرية السورية ثم انفصالها وأثره على العمل الفلسطيني','مسار حرب 1948 وأسباب الهزيمة العربية','نشأة حركة فتح وانطلاقتها الأولى عام 1965'],e:'ذُكر في لقاء الأسبوع الرابع أن الانسحاب من سيناء جرى ضمن مسار كامب ديفيد في عهد بيغن.'},
 {q:'أي مخيم في لبنان دُمر عام 1976 بعد حصار 52 يومًا (من تفريغ الطريق إلى النكبة)؟',o:['تل الزعتر','عين الحلوة','نهر البارد','شاتيلا'],e:'وتتصل هذه الأحداث بحلقة «في بلاد الأرز».'},
-{q:'ما الترتيب الصحيح لهذه الحلقات كما وردت في المقررات؟',o:['هانوي العرب ← أيلول الأسود ← البندقية وغصن الزيتون ← في بلاد الأرز','في بلاد الأرز ← هانوي العرب ← أيلول الأسود ← البندقية وغصن الزيتون','أيلول الأسود ← في بلاد الأرز ← هانوي العرب ← البندقية وغصن الزيتون','البندقية وغصن الزيتون ← هانوي العرب ← في بلاد الأرز ← أيلول الأسود'],e:'ثم «هبّت رياح الجنة» و«الدم المستباح».'}]}};
+{q:'ما الترتيب الصحيح لهذه الحلقات كما وردت في المقررات؟',o:['هانوي العرب ← أيلول الأسود ← البندقية وغصن الزيتون ← في بلاد الأرز','في بلاد الأرز ← هانوي العرب ← أيلول الأسود ← البندقية وغصن الزيتون','أيلول الأسود ← في بلاد الأرز ← هانوي العرب ← البندقية وغصن الزيتون','البندقية وغصن الزيتون ← هانوي العرب ← في بلاد الأرز ← أيلول الأسود'],e:'ثم «هبّت رياح الجنة» و«الدم المستباح».'}]},
+w11:{src:'وصف المواد في ملف مقررات الأسبوع الحادي عشر',note:'لم تُرفق ملخصات مع هذا الأسبوع، لذلك بُني الاختبار على وصف المواد في ملف المقررات. ادرس المواد أولًا.',q:[
+{q:'إلى أي بلد انتقلت منظمة التحرير بعد الخروج من لبنان، كما تصف حلقة «المنفى مجددًا»؟',o:['تونس','المغرب','ليبيا','قبرص'],e:'تتناول الحلقة خيارات القيادة السياسية والنضالية في المنفى وتجدد صلتها بمقاومة الداخل.'},
+{q:'كيف تصف حلقة «الانتفاضة» انتقال ثقل النضال الفلسطيني؟',o:['من الخارج إلى الداخل الفلسطيني','من الداخل إلى مخيمات لبنان','من تونس إلى العاصمة الأردنية','من الضفة إلى الساحة الأوروبية'],e:'وتتناول أيضًا العلاقة بين المبادرة الشعبية والقيادة الفلسطينية في الخارج.'},
+{q:'ما التساؤل الذي تطرحه حلقة «سراب الدولة أم بذورها»؟',o:['هل يمكن أن يحقق الاتفاق الدولة الفلسطينية؟','هل كان ممكنًا تجنب الخروج من بيروت عام 1982؟','هل نجحت الوحدة المصرية السورية؟','هل كان قرار التقسيم ملزمًا للعرب؟'],e:'وتعرض بدايات الاتصالات بين منظمة التحرير وإسرائيل ودور الوسطاء في الوصول إلى اتفاق أوسلو.'},
+{q:'ما الذي أثّر في العلاقة الإيرانية الفلسطينية بعد الثورة، بحسب وصف مقال أحمد حسين؟',o:['الحرب الإيرانية العراقية والخلافات الإقليمية','العدوان الثلاثي وتأميم شركة قناة السويس','حرب أكتوبر والحظر النفطي العربي','قرار التقسيم وتأسيس الجامعة العربية'],e:'يتناول المقال جذور التعاون بين الثوار الإيرانيين والفصائل الفلسطينية بين 1968 و1990.'},
+{q:'كيف كان تنظيم الانتفاضة الأولى، بحسب وصف مادة «الانتفاضة الأولى بين الداخل ومنظمة التحرير»؟',o:['مقاومة شعبية تعددت القوى المشاركة فيها','جيش نظامي موحد بقيادة عربية مشتركة','عمليات خارجية تديرها منظمة واحدة','تحرك دبلوماسي بلا مشاركة شعبية تُذكر'],e:'وتربط المادة بين قيادة الداخل والتحرك الدبلوماسي لمنظمة التحرير.'},
+{q:'بعد أي مؤتمر انتقل المسار إلى المفاوضات السرية؟',o:['مؤتمر مدريد','مؤتمر بلتيمور','مؤتمر بلودان','مؤتمر لندن'],e:'ورد ذلك في وصف مادة «الطريق إلى أوسلو» (الصفحات 540–552).'},
+{q:'أي دولة رعت الاتصالات السرية التي يتناولها «ثمن أوسلو»؟',o:['النرويج','السويد','سويسرا','إسبانيا'],e:'يتناول الجزء الأول الدور النرويجي والانتقال من المفاوضات العلنية إلى قناة أوسلو السرية.'},
+{q:'ماذا حدث لقضايا التسوية النهائية في ترتيبات أوسلو؟',o:['أُجّلت إلى مرحلة لاحقة','حُسمت كلها عند التوقيع','أُحيلت إلى الجامعة العربية','أُسقطت باتفاق الطرفين'],e:'وصف المقررات يربط ذلك بترتيبات الحكم الذاتي واختلال التوازن التفاوضي.'},
+{q:'ما الذي أسهم في تعثر مسار أوسلو، بحسب وصف «الطريق إلى أوسلو»؟',o:['الاستيطان واختلال القوة','رفض النرويج متابعة الوساطة','انسحاب الوفود العربية','اندلاع الحرب العراقية الإيرانية'],e:'ويضيف وصف «ثمن أوسلو» أن الاحتلال والاستيطان استمرا بعد توقيع الاتفاق.'},
+{q:'إلى ماذا يدعو مقال إبراهيم حامد «في إعادة الاعتبار إلى تحرير فلسطين»؟',o:['إجماع تحرري يجمع الفلسطينيين أينما وُجدوا','استكمال مسار التسوية بشروطه القائمة نفسها','حصر القرار الوطني بسكان الضفة وغزة','نقل ملف القضية كاملًا إلى الأمم المتحدة'],e:'ينتقد المقال التحول من هدف التحرير إلى مسار التسوية ويراجع آثار أوسلو.'}]}};
 
 /* ---------- state ---------- */
 const KEY='pal-catchup-v1';
 const pad=n=>String(n).padStart(2,'0');
-const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
-const PLAN_START='2026-12-19';
-let S={start:PLAN_START,remind:'20:00',done:{},quiz:{},notif:0,lastNote:''};
-const load=d=>{if(d&&typeof d==='object')S={...S,...d,done:{...(d.done||{})},quiz:{...(d.quiz||{})}};if(!S.v2start){if(S.start==='2026-12-18')S.start=PLAN_START;S.v2start=1}};
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+let S={remind:'20:00',done:{},quiz:{}};
+const load=d=>{d=obj(d);S={remind:/^\d\d:\d\d$/.test(d.remind)?d.remind:'20:00',done:{...obj(d.done)},quiz:{...obj(d.quiz)}}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.cloudSave?.(S)};
-const BLANK=JSON.stringify(S);
-window.app={get:()=>JSON.parse(JSON.stringify(S)),set:d=>{S=JSON.parse(BLANK);load(d);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll()},clear:()=>{S=JSON.parse(BLANK);try{localStorage.removeItem(KEY)}catch(e){}renderAll()}};
+/* path: what changed ('done.a1', 'quiz.w4', 'remind' or 'reset'); the account code sends only that to the cloud */
+const save=path=>{store();window.cloudSave?.(path)};
 
 const ITEM={};WEEKS.forEach(w=>w.items.forEach(it=>{it.w=w.id;ITEM[it.id]=it}));
 const WK=Object.fromEntries(WEEKS.map(w=>[w.id,w]));
-const core=Object.values(ITEM).filter(i=>!i.opt);
+const core=Object.values(ITEM); // optional materials count toward progress too
 const $=id=>document.getElementById(id);
 const fmtM=m=>m>=60?(Math.floor(m/60)+' س'+(m%60?' و'+m%60+' د':'')):m+' د';
-const dayDate=i=>{const d=parse(S.start);d.setDate(d.getDate()+i);return d};
-const todayIdx=()=>Math.round((parse(ymd(new Date()))-parse(S.start))/864e5);
-const fmtD=d=>d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
 const passed=w=>(S.quiz[w]?.best??-1)>=70;
-const dayDone=d=>d.i.every(x=>S.done[x])&&(!d.q||passed(d.q));
-const dayFrac=d=>{const t=d.i.length+(d.q?1:0);return (d.i.filter(x=>S.done[x]).length+(d.q&&passed(d.q)?1:0))/t};
+const weekParts=w=>{const c=w.items;return{done:c.filter(i=>S.done[i.id]).length+(passed(w.id)?1:0),total:c.length+1}};
+const summary=()=>{const items=core.filter(i=>S.done[i.id]).length,quizzes=WEEKS.filter(w=>passed(w.id)).length;
+return{items,itemsTotal:core.length,quizzes,quizzesTotal:WEEKS.length,pct:Math.round((items+quizzes)/(core.length+WEEKS.length)*100),
+weeks:Object.fromEntries(WEEKS.map(w=>{const p=weekParts(w);return[w.id,Math.round(p.done/p.total*100)]}))}};
+window.app={get:()=>JSON.parse(JSON.stringify(S)),set:d=>{load(d);store();renderAll()},clear:()=>{load(null);try{localStorage.removeItem(KEY)}catch(e){}week=null;renderAll()},
+summary,title:id=>ITEM[id]?.t||EXTRA.find(x=>x.id===id)?.t||'',weeks:WEEKS.map(w=>({id:w.id,n:w.n}))};
 
+const notesBtn=id=>`<button class="notesbtn" type="button" data-notes="${id}">ملاحظات</button>`;
 function itemHTML(id){const it=ITEM[id],v=/فيديو|حلقة/.test(it.k);
 return `<li class="it${S.done[id]?' done':''}"><input type="checkbox" class="chk" data-id="${id}" id="c-${id}" ${S.done[id]?'checked':''} aria-label="أنهيت: ${it.t}">
 <div><label class="t" for="c-${id}">${it.t}</label><div class="meta"><span class="tag ${v?'v':'r'}">${it.k}</span>${it.m?`<span>${fmtM(it.m)}${it.est?' (تقديري)':''}</span>`:''}</div>${it.d?`<div class="desc">${it.d}</div>`:''}</div>
-${it.u?`<a class="go${v?' v':''}" href="${it.u}" target="_blank" rel="noopener">${v?'شاهد':'اقرأ'} ←</a>`:''}</li>`}
+<div class="acts">${it.u?`<a class="go${v?' v':''}" href="${it.u}" target="_blank" rel="noopener">${v?'شاهد':'اقرأ'} ←</a>`:''}${notesBtn(id)}</div></li>`}
 
 function quizBox(w){const r=S.quiz[w];return `<div class="quizbox${passed(w)?' ok':''}"><div><b>اختبار ${WK[w].n}</b><div class="small">${QZ[w].q.length} سؤالًا · ${r?'أفضل نتيجة '+r.best+'%':'لم يُحل بعد'}</div></div><button class="btn${passed(w)?' alt':' red'}" data-quiz="${w}">${r?'أعد الاختبار':'ابدأ الاختبار'}</button></div>`}
 
-function dayCard(d,i,big){const dt=dayDate(i),ti=todayIdx(),mins=d.i.reduce((a,x)=>a+ITEM[x].m,0),late=i<ti&&!dayDone(d);
-return `<article class="card${i===ti?' cur':''}"><div class="dhead"><div class="wk">${WK[d.w].n} · ${WK[d.w].topic}</div>
-<div class="dayhead"><${big?'h2':'h3'} style="${big?'':'font-size:20px'}">اليوم ${i+1}${dayDone(d)?' ✓':''}</${big?'h2':'h3'}><span class="date">${fmtD(dt)} · نحو ${fmtM(mins)}${d.heavy?' · يوم طويل':''}</span></div></div>
-${late?'<div class="lateline">متأخر عن موعده</div>':''}
-<ul class="items">${d.i.map(itemHTML).join('')}</ul>${d.q?quizBox(d.q):''}</article>`}
-
-let viewDay=null;
-function renderToday(){const ti=todayIdx();
-const firstOpen=DAYS.findIndex(d=>!dayDone(d));
-let show=viewDay??(ti<0?0:ti>13?(firstOpen<0?13:firstOpen):ti);
-const lateDays=DAYS.filter((d,i)=>i<ti&&!dayDone(d)).length;
-let b='';
-if(firstOpen<0)b='<div class="banner good">أنهيت الخطة كاملة ونجحت في كل الاختبارات. أحسنت.</div>';
-else if(ti<0)b=`<div class="banner">تبدأ الخطة بعد ${-ti} ${-ti===1?'يوم':'أيام'}. يمكنك البدء مبكرًا من اليوم الأول.</div>`;
-else if(lateDays)b=`<div class="banner late">عليك ${lateDays} ${lateDays===1?'يوم متأخر':'أيام متأخرة'}. أكمل أقدمها أولًا: اليوم ${firstOpen+1}.</div>`;
-else if(ti<=13)b=`<div class="banner good">أنت في الموعد. مهمة اليوم ${ti+1} أدناه.</div>`;
-$('banner').innerHTML=b;
-$('todayCard').innerHTML=dayCard(DAYS[show],show,1);
-$('mini').innerHTML=DAYS.map((d,i)=>`<button class="${i===show?'cur':''}" data-day="${i}"><span class="n">${i+1}</span><span>${WK[d.w].n}<span class="small"> · ${dayDate(i).toLocaleDateString('ar',{day:'numeric',month:'short'})}</span></span><span class="bar"><i style="width:${Math.round(dayFrac(d)*100)}%"></i></span></button>`).join('')}
-
-function renderPlan(){$('planGrid').innerHTML=DAYS.map((d,i)=>dayCard(d,i)).join('')+WEEKS.filter(w=>w.items.some(i=>i.opt)).map(w=>`<article class="card optcard"><div class="dhead"><div class="wk">${w.n}</div><h3 style="font-size:20px">مادة اختيارية</h3></div><ul class="items">${w.items.filter(i=>i.opt).map(i=>itemHTML(i.id)).join('')}</ul></article>`).join('')}
+let week=null;
+function renderMaterials(){
+if(!week)week=(WEEKS.find(w=>{const p=weekParts(w);return p.done<p.total})||WEEKS[WEEKS.length-1]).id;
+$('weekNav').innerHTML=WEEKS.map(w=>{const p=weekParts(w);return `<button type="button" data-week="${w.id}" class="${w.id===week?'cur':''}" aria-pressed="${w.id===week}"><b>${w.n.replace('الأسبوع ','')}</b><span class="small">${p.done===p.total?'مكتمل ✓':p.done+' من '+p.total}</span><span class="bar"><i style="width:${p.done/p.total*100}%"></i></span></button>`}).join('');
+const w=WK[week],opt=w.items.filter(i=>i.opt);
+$('weekCard').innerHTML=`<article class="card"><div class="dhead"><h2>${w.n}</h2><div class="wk">${w.topic}</div></div>
+<ul class="items">${w.items.filter(i=>!i.opt).map(i=>itemHTML(i.id)).join('')}</ul>
+${opt.length?`<h3 class="opthead">مواد اختيارية</h3><ul class="items">${opt.map(i=>itemHTML(i.id)).join('')}</ul>`:''}${quizBox(w.id)}</article>`}
 
 function renderQuizzes(){$('qGrid').innerHTML=WEEKS.map(w=>{const r=S.quiz[w.id],z=QZ[w.id];return `<article class="card qcard"><div class="wk">${w.n}</div><h3>${w.topic}</h3>
 <div class="row" style="justify-content:space-between;margin:8px 0"><span class="score${r&&r.best<70?' low':''}">${r?r.best+'%':'—'}</span><span class="small">${z.q.length} سؤالًا${r?' · '+r.tries+' محاولة':''}</span></div>
@@ -469,29 +509,21 @@ function renderQuizzes(){$('qGrid').innerHTML=WEEKS.map(w=>{const r=S.quiz[w.id]
 <button class="btn${passed(w.id)?' alt':''}" data-quiz="${w.id}">${r?'أعد الاختبار':'ابدأ'}</button>
 ${w.guide?`<details class="guide" style="margin-top:12px"><summary>أسئلة توجيهية للتفكير (من المقررات)</summary><ol>${w.guide.map(g=>`<li>${g}</li>`).join('')}</ol></details>`:''}</article>`}).join('')}
 
-function renderExtra(){$('extraGrid').innerHTML=EXTRA.map(x=>`<article class="card"><ul class="items"><li class="it${S.done[x.id]?' done':''}"><input type="checkbox" class="chk" data-id="${x.id}" id="c-${x.id}" ${S.done[x.id]?'checked':''} aria-label="شاهدت ${x.t}"><div><label class="t" for="c-${x.id}">${x.t}</label><div class="meta"><span class="tag v">فيديو</span><span>للمشاهدة فقط، بلا اختبار</span></div></div>${x.u?`<a class="go v" href="${x.u}" target="_blank" rel="noopener">شاهد ←</a>`:'<span class="small">بلا رابط</span>'}</li></ul></article>`).join('')}
+function renderExtra(){$('extraGrid').innerHTML=EXTRA.map(x=>`<article class="card"><ul class="items"><li class="it${S.done[x.id]?' done':''}"><input type="checkbox" class="chk" data-id="${x.id}" id="c-${x.id}" ${S.done[x.id]?'checked':''} aria-label="شاهدت ${x.t}"><div><label class="t" for="c-${x.id}">${x.t}</label><div class="meta"><span class="tag v">فيديو</span><span>للمشاهدة فقط، بلا اختبار</span></div></div><div class="acts">${x.u?`<a class="go v" href="${x.u}" target="_blank" rel="noopener">شاهد ←</a>`:'<span class="small">بلا رابط</span>'}${notesBtn(x.id)}</div></li></ul></article>`).join('')}
 
-function gcal(i){const d=DAYS[i],dt=dayDate(i),[h,m]=S.remind.split(':').map(Number);
-const a=new Date(dt);a.setHours(h,m,0,0);const mins=Math.max(60,Math.min(240,d.i.reduce((s,x)=>s+ITEM[x].m,0)));const b=new Date(a.getTime()+mins*6e4);
+function renderReminder(){$('remindTime').value=S.remind;const[h,m]=S.remind.split(':').map(Number),a=new Date();a.setHours(h,m,0,0);const b=new Date(a.getTime()+36e5);
 const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
-const det=d.i.map(x=>'• '+ITEM[x].t).join('\n')+(d.q?'\n• اختبار '+WK[d.q].n:'');
-return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('دراسة فلسطين: اليوم '+(i+1)+' ('+WK[d.w].n+')')+'&dates='+f(a)+'/'+f(b)+'&details='+encodeURIComponent(det)}
-function renderRem(){$('startDate').value=S.start;$('remindTime').value=S.remind;
-$('calList').innerHTML=DAYS.map((d,i)=>`<a href="${gcal(i)}" target="_blank" rel="noopener"><span>اليوم ${i+1} · ${dayDate(i).toLocaleDateString('ar',{weekday:'short',day:'numeric',month:'short'})}</span><span style="color:var(--green);font-weight:600">أضف إلى التقويم +</span></a>`).join('');
-const ok='Notification' in window;$('notifBtn').hidden=!ok;
-$('notifMsg').textContent=!ok?'متصفحك لا يدعم تنبيهات الصفحات هنا، استخدم روابط التقويم.':Notification.permission==='granted'&&S.notif?'مفعّلة: ستصلك رسالة في '+S.remind+' إن كانت الصفحة مفتوحة.':Notification.permission==='denied'?'التنبيهات محظورة في هذا المتصفح، استخدم روابط التقويم.':''}
+$('calLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('دراسة قضية فلسطين')+'&dates='+f(a)+'/'+f(b)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')}
 
-function renderStats(){const total=core.length+WEEKS.length,dn=core.filter(i=>S.done[i.id]).length,qp=WEEKS.filter(w=>passed(w.id)).length;
-const p=Math.round((dn+qp)/total*100);$('pct').textContent=p+'%';$('arc').style.strokeDashoffset=314.16*(1-p/100);
-$('sItems').textContent=dn+'/'+core.length;$('sQuiz').textContent=qp+'/'+WEEKS.length;
-$('sHours').textContent=(core.filter(i=>!S.done[i.id]).reduce((a,i)=>a+i.m,0)/60).toFixed(1)}
+function renderStats(){const s=summary();$('pct').textContent=s.pct+'%';$('arc').style.strokeDashoffset=314.16*(1-s.pct/100);
+$('sItems').textContent=s.items+'/'+s.itemsTotal;$('sQuiz').textContent=s.quizzes+'/'+s.quizzesTotal}
 
-function renderAll(){renderStats();renderToday();renderPlan();renderQuizzes();renderExtra();renderRem()}
+function renderAll(){renderStats();renderMaterials();renderQuizzes();renderExtra();renderReminder()}
 
 /* ---------- views ---------- */
-const VIEWS=['today','plan','quizzes','extra','reminders'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
-VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
+const VIEWS=['materials','group','quizzes','extra','account'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'materials';
+VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.onView?.(v)}
 addEventListener('hashchange',route);
 
 /* ---------- quiz ---------- */
@@ -500,10 +532,10 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 function openQuiz(w){Q={w,list:shuf(QZ[w].q),i:0,right:0,ans:null};$('ov').classList.add('on');document.body.style.overflow='hidden';drawQ()}
 function closeQuiz(){$('ov').classList.remove('on');document.body.style.overflow='';Q=null}
 function drawQ(){const z=Q.list,p=$('qPanel');
-if(Q.i>=z.length){const sc=Math.round(Q.right/z.length*100),r=S.quiz[Q.w]||{best:0,tries:0};r.tries++;r.best=Math.max(r.best,sc);r.last=sc;S.quiz[Q.w]=r;save();renderAll();
+if(Q.i>=z.length){const sc=Math.round(Q.right/z.length*100),r=S.quiz[Q.w]||{best:0,tries:0};r.tries++;r.best=Math.max(r.best,sc);r.last=sc;S.quiz[Q.w]=r;save('quiz.'+Q.w);renderAll();
 p.innerHTML=`<div class="qtop"><h2 id="qTitle" style="font-size:22px">نتيجة ${WK[Q.w].n}</h2><button class="x" data-close aria-label="إغلاق">×</button></div>
 <div class="score${sc<70?' low':''}" style="font-size:52px">${sc}%</div><p>${Q.right} من ${z.length} إجابة صحيحة. ${sc>=70?'نجحت في اختبار هذا الأسبوع.':'تحتاج 70% للنجاح. راجع المواد التي أخطأت فيها ثم أعد المحاولة.'}</p>
-<div class="row"><button class="btn" data-quiz="${Q.w}">أعد الاختبار</button><button class="btn alt" data-close>رجوع إلى الخطة</button></div>`;p.querySelector('.btn').focus();return}
+<div class="row"><button class="btn" data-quiz="${Q.w}">أعد الاختبار</button><button class="btn alt" data-close>رجوع</button></div>`;p.querySelector('.btn').focus();return}
 const q=z[Q.i];if(!q._o)q._o=shuf(q.o);
 p.innerHTML=`<div class="qtop"><div><div class="wk">${WK[Q.w].n}</div><h2 id="qTitle" style="font-size:16px;color:var(--mute)">سؤال ${Q.i+1} من ${z.length}</h2></div><button class="x" data-close aria-label="إغلاق">×</button></div>
 <div class="prog"><i style="width:${Q.i/z.length*100}%"></i></div><div class="qq">${q.q}</div>
@@ -514,29 +546,18 @@ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q._o[j]===q
 $('qx').innerHTML=`<div class="expl"><b>${ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+q.o[0]}</b> ${q.e}<span class="src">المصدر: ${QZ[Q.w].src}</span></div><div class="row" style="margin-top:12px"><button class="btn" id="nextQ">${Q.i+1<Q.list.length?'السؤال التالي':'عرض النتيجة'}</button></div>`;$('nextQ').focus()}
 
 /* ---------- events ---------- */
-document.addEventListener('change',e=>{const id=e.target.dataset?.id;if(id){S.done[id]=e.target.checked;if(!e.target.checked)delete S.done[id];save();renderAll()}
-if(e.target.id==='startDate'&&e.target.value){S.start=e.target.value;viewDay=null;save();renderAll()}
-if(e.target.id==='remindTime'&&e.target.value){S.remind=e.target.value;save();renderRem()}});
+document.addEventListener('change',e=>{const id=e.target.dataset?.id;
+if(id){if(e.target.checked)S.done[id]=true;else delete S.done[id];save('done.'+id);renderAll();$('c-'+id)?.focus({preventScroll:true})}
+if(e.target.id==='remindTime'&&e.target.value){S.remind=e.target.value;save('remind');renderReminder()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.dataset.quiz){openQuiz(t.dataset.quiz);return}
-if(t.dataset.day!==undefined){viewDay=+t.dataset.day;renderToday();$('todayCard').scrollIntoView({behavior:'smooth',block:'start'});return}
+if(t.dataset.week){week=t.dataset.week;renderMaterials();document.querySelector('#weekNav .cur').focus({preventScroll:true});return}
 if(t.dataset.opt!==undefined){answer(+t.dataset.opt);return}
 if(t.id==='nextQ'){Q.i++;Q.ans=null;drawQ();return}
 if(t.hasAttribute('data-close')){closeQuiz();return}
-if(t.id==='notifBtn'){try{Notification.requestPermission().then(p=>{S.notif=p==='granted'?1:0;save();renderRem();if(p==='granted')notify('تم تفعيل التذكير','سنذكّرك يوميًا في '+S.remind+' ما دام التطبيق مفتوحًا.')}).catch(()=>{$('notifMsg').textContent='تعذّر التفعيل هنا، استخدم روابط التقويم.'})}catch(x){$('notifMsg').textContent='تعذّر التفعيل هنا، استخدم روابط التقويم.'}return}
-if(t.id==='copyBtn'){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));navigator.clipboard?.writeText(code).then(()=>$('copyMsg').textContent='نُسخ الرمز.',()=>{$('restoreTxt').value=code;$('copyMsg').textContent='انسخ الرمز من المربع أدناه.'})??($('restoreTxt').value=code);return}
-if(t.id==='restoreBtn'){try{load(JSON.parse(decodeURIComponent(escape(atob($('restoreTxt').value.trim())))));save();renderAll();$('restoreMsg').textContent='تم الاسترجاع.'}catch(x){$('restoreMsg').textContent='الرمز غير صالح.'}return}
-if(t.id==='resetBtn'){if(t.dataset.sure){S.done={};S.quiz={};save();renderAll();t.textContent='مسح كل التقدم';delete t.dataset.sure;$('restoreMsg').textContent='تم المسح.'}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}});
+if(t.id==='resetBtn'){if(t.dataset.sure){S.done={};S.quiz={};week=null;save('reset');renderAll();t.textContent='مسح كل التقدم';delete t.dataset.sure;$('resetMsg').textContent='تم المسح.'}else{t.dataset.sure=1;t.textContent='اضغط مرة أخرى للتأكيد'}return}});
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeQuiz()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&Q)closeQuiz()});
-
-/* in-page daily reminder while the page is open */
-setInterval(()=>{try{if(!S.notif||!('Notification' in window)||Notification.permission!=='granted')return;const n=new Date(),k=ymd(n);
-if(S.lastNote===k||pad(n.getHours())+':'+pad(n.getMinutes())<S.remind)return;const ti=todayIdx();if(ti<0||ti>13)return;
-const left=DAYS[ti].i.filter(x=>!S.done[x]).length;S.lastNote=k;save();if(left||DAYS[ti].q&&!passed(DAYS[ti].q))notify('موعد دراسة اليوم '+(ti+1),left?'باقٍ '+left+' من مواد اليوم.':'باقٍ اختبار الأسبوع.')}catch(x){}},60000);
-
-function notify(title,body){const o={body,icon:'icon-192.png',badge:'icon-192.png',lang:'ar',dir:'rtl'};
-if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,o)).catch(()=>{});else try{new Notification(title,o)}catch(x){}}
 
 /* installable app + offline */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -551,16 +572,52 @@ route();renderAll();
 }
 </script>
 <script type="module">
-/* Accounts: Firebase email/password sign-in, each person's progress saved in Firestore at users/{uid}.
-   Does nothing until firebase-config.js holds a real config. */
+/* Accounts, group dashboard and notes (Firebase Authentication + Firestore).
+   users/{uid}         private: email, name and progress. Only its owner can read it.
+   members/{uid}       what the group sees: name, counts, percentages.
+   notes/{id}          a note on one material; files are stored in notes/{id}/parts/{n} in pieces under Firestore's 1 MB limit.
+   Who may read or write what is enforced by firestore.rules, not by this page. */
+const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
 const cfg = window.FIREBASE_CONFIG;
-if (cfg && cfg.apiKey) {
-  const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  const $ = id => document.getElementById(id);
-  const root = document.documentElement;
-  const msg = (text, ok) => { const m = $('aMsg'); m.textContent = text; m.className = 'amsg ' + (ok ? 'ok' : 'err'); };
+const setMsg = (el, text, ok) => { el.textContent = text; el.className = 'amsg ' + (ok ? 'ok' : 'err'); };
+
+function block(text, retry) {
+  root.classList.remove('checking'); root.classList.add('locked', 'blocked');
+  $('stateMsg').textContent = text;
+  if (retry) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = 'إعادة المحاولة'; b.style.display = 'block';
+    b.onclick = () => location.reload();
+    $('stateMsg').append(b);
+  }
+}
+
+if (!cfg || !cfg.apiKey) {
+  block('لم يُفعَّل تسجيل الدخول بعد. على مسؤول الموقع إضافة إعدادات Firebase في ملف firebase-config.js.');
+} else {
+  let sdk = null;
+  try {
+    sdk = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
+  } catch (e) { block('تعذّر الاتصال بخدمة تسجيل الدخول. تحقق من الإنترنت ثم أعد المحاولة.', true); }
+  if (sdk) try { start(sdk); } catch (e) { block('إعدادات تسجيل الدخول غير صحيحة. راجع ملف firebase-config.js.', true); }
+}
+
+function start([{ initializeApp }, A, F]) {
+  const fb = initializeApp(cfg);
+  const auth = A.getAuth(fb); auth.languageCode = 'ar';
+  const db = F.getFirestore(fb);
+  const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+  const OLD_RULES = 'رفضت قاعدة البيانات الطلب. على مسؤول الموقع نشر قواعد Firestore الجديدة.';
+  let sentSum = '';
+  let user = null, ready = false, busy = false, timer = null, signupName = '';
+
+  /* ---------- sign in / sign up ---------- */
   const ERR = {
     'auth/invalid-email': 'البريد الإلكتروني غير صحيح.',
+    'auth/missing-email': 'اكتب بريدك الإلكتروني.',
     'auth/missing-password': 'اكتب كلمة المرور.',
     'auth/weak-password': 'كلمة المرور قصيرة: 6 أحرف على الأقل.',
     'auth/email-already-in-use': 'هذا البريد مسجّل من قبل. استخدم «تسجيل الدخول».',
@@ -568,110 +625,383 @@ if (cfg && cfg.apiKey) {
     'auth/wrong-password': 'البريد أو كلمة المرور غير صحيحة.',
     'auth/user-not-found': 'لا يوجد حساب بهذا البريد. أنشئ حسابًا جديدًا.',
     'auth/too-many-requests': 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.',
-    'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت.'
+    'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت.',
+    'auth/operation-not-allowed': 'التسجيل بالبريد غير مفعّل. على مسؤول الموقع تفعيل Email/Password في Firebase.',
+    'auth/configuration-not-found': 'خدمة التسجيل غير مفعّلة. على مسؤول الموقع تفعيل Authentication في Firebase.',
+    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'إعدادات الموقع غير صحيحة. على مسؤول الموقع مراجعة firebase-config.js.'
   };
   const errText = e => ERR[e?.code] || 'حدث خطأ، حاول مرة أخرى.';
-  try {
-    const [{ initializeApp }, A, F] = await Promise.all([
-      import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')]);
-    const fb = initializeApp(cfg);
-    const auth = A.getAuth(fb); auth.languageCode = 'ar';
-    const db = F.getFirestore(fb);
-    let mode = 'in', user = null, timer = null, ready = false;
+  const msg = (t, ok) => setMsg($('aMsg'), t, ok);
+  let mode = 'in';
+  const setMode = m => {
+    mode = m;
+    $('tabIn').classList.toggle('on', m === 'in'); $('tabIn').setAttribute('aria-selected', m === 'in');
+    $('tabUp').classList.toggle('on', m === 'up'); $('tabUp').setAttribute('aria-selected', m === 'up');
+    $('nameRow').hidden = $('pass2Row').hidden = $('shareNote').hidden = m === 'in';
+    $('forgotBtn').hidden = m === 'up';
+    $('aPass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
+    $('aSubmit').textContent = m === 'in' ? 'دخول' : 'إنشاء الحساب';
+    msg('');
+  };
+  $('tabIn').onclick = () => setMode('in');
+  $('tabUp').onclick = () => setMode('up');
 
-    const setMode = m => {
-      mode = m;
-      $('tabIn').classList.toggle('on', m === 'in'); $('tabIn').setAttribute('aria-selected', m === 'in');
-      $('tabUp').classList.toggle('on', m === 'up'); $('tabUp').setAttribute('aria-selected', m === 'up');
-      $('nameRow').hidden = $('pass2Row').hidden = m === 'in';
-      $('forgotBtn').hidden = m === 'up';
-      $('aPass').autocomplete = m === 'in' ? 'current-password' : 'new-password';
-      $('aSubmit').textContent = m === 'in' ? 'دخول' : 'إنشاء الحساب';
-      msg('');
-    };
-    $('tabIn').onclick = () => setMode('in');
-    $('tabUp').onclick = () => setMode('up');
-
-    $('authForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const email = $('aEmail').value.trim(), pass = $('aPass').value, name = $('aName').value.trim();
+  $('authForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('aEmail').value.trim(), pass = $('aPass').value, name = $('aName').value.trim().slice(0, 60);
+    if (mode === 'up') {
+      if (!name) return msg('اكتب اسمك.');
+      if (pass !== $('aPass2').value) return msg('كلمتا المرور غير متطابقتين.');
+    }
+    $('aSubmit').disabled = true; msg('جارٍ…', true);
+    try {
       if (mode === 'up') {
-        if (!name) return msg('اكتب اسمك.');
-        if (pass !== $('aPass2').value) return msg('كلمتا المرور غير متطابقتين.');
+        signupName = name; // the sign-in listener below runs before the profile is updated
+        const c = await A.createUserWithEmailAndPassword(auth, email, pass);
+        await A.updateProfile(c.user, { displayName: name });
+      } else await A.signInWithEmailAndPassword(auth, email, pass);
+      $('authForm').reset(); msg('');
+    } catch (err) { msg(errText(err)); }
+    $('aSubmit').disabled = false;
+  });
+
+  $('forgotBtn').onclick = async () => {
+    const email = $('aEmail').value.trim();
+    if (!email) return msg('اكتب بريدك الإلكتروني أولًا، ثم اضغط «نسيت كلمة المرور».');
+    try { await A.sendPasswordResetEmail(auth, email); msg('إن كان البريد مسجّلًا فسيصلك رابط لتغيير كلمة المرور. تحقق من البريد المزعج أيضًا.', true); }
+    catch (err) { msg(errText(err)); }
+  };
+
+  /* ---------- progress sync: only what changed is sent, and unsent changes survive closing the app ---------- */
+  let pending = {};
+  try { pending = JSON.parse(LS.get('pal-pending') || '{}') || {}; } catch (e) {}
+  const keep = () => LS.set('pal-pending', Object.keys(pending).length ? JSON.stringify(pending) : null);
+  const sync = t => { $('syncMsg').textContent = t; };
+  const myName = () => (user?.displayName || signupName || 'مشارك').slice(0, 60);
+
+  window.cloudSave = path => {
+    const s = window.app.get();
+    if (path === 'reset') pending = { reset: Date.now() };
+    else {
+      const [k, id] = path.split('.');
+      pending[path] = id ? (s[k][id] ?? null) : s[k];
+    }
+    keep(); sync(navigator.onLine === false ? 'لا يوجد اتصال. سيُحفظ التقدم عند عودة الإنترنت.' : 'جارٍ الحفظ…');
+    clearTimeout(timer); timer = setTimeout(push, 800);
+  };
+
+  async function push() {
+    clearTimeout(timer); timer = null;
+    if (!user || !ready || busy) return;
+    const sent = { ...pending }, keys = Object.keys(sent), s = window.app.get(), sum = window.app.summary(), uid = user.uid;
+    const sumKey = uid + JSON.stringify(sum);
+    if (!keys.length && sentSum === sumKey) return;
+    const up = { updated: F.serverTimestamp() };
+    if (sent.reset) Object.assign(up, { 'state.done': s.done, 'state.quiz': s.quiz, 'state.remind': s.remind });
+    else for (const k of keys) up['state.' + k] = sent[k] === null ? F.deleteField() : sent[k];
+    const member = { name: myName(), ...sum };
+    if (keys.some(k => k !== 'remind')) member.lastStudy = F.serverTimestamp();
+    busy = true;
+    try {
+      const b = F.writeBatch(db);
+      b.update(F.doc(db, 'users', uid), up);
+      b.set(F.doc(db, 'members', uid), member, { merge: true });
+      await b.commit();
+      sentSum = sumKey;
+      if (user?.uid === uid) {
+        for (const k of keys) if (JSON.stringify(pending[k]) === JSON.stringify(sent[k])) delete pending[k];
+        keep(); sync('تقدمك محفوظ في حسابك.');
       }
-      $('aSubmit').disabled = true; msg('جارٍ…', true);
-      try {
-        if (mode === 'up') {
-          const c = await A.createUserWithEmailAndPassword(auth, email, pass);
-          await A.updateProfile(c.user, { displayName: name });
-          await F.setDoc(F.doc(db, 'users', c.user.uid), { name, email, created: F.serverTimestamp() }, { merge: true });
-          showAccount(c.user);
-        } else {
-          await A.signInWithEmailAndPassword(auth, email, pass);
-        }
-        $('authForm').reset();
-      } catch (err) { msg(errText(err)); }
-      $('aSubmit').disabled = false;
-    });
-
-    $('forgotBtn').onclick = async () => {
-      const email = $('aEmail').value.trim();
-      if (!email) return msg('اكتب بريدك الإلكتروني أولًا، ثم اضغط «نسيت كلمة المرور».');
-      try { await A.sendPasswordResetEmail(auth, email); msg('أرسلنا رابط تغيير كلمة المرور إلى بريدك (تحقق من البريد المزعج أيضًا).', true); }
-      catch (err) { msg(errText(err)); }
-    };
-
-    $('signOutBtn').onclick = async () => {
-      clearTimeout(timer); timer = null;
-      await pushNow().catch(() => {});
-      await A.signOut(auth);
-    };
-
-    const pushNow = () => user && ready
-      ? F.setDoc(F.doc(db, 'users', user.uid), { state: window.app.get(), updated: F.serverTimestamp() }, { merge: true })
-          .then(() => { $('syncMsg').textContent = 'تقدمك محفوظ في حسابك.'; })
-          .catch(() => { $('syncMsg').textContent = 'لم يُحفظ في الحساب بعد (لا يوجد اتصال). سيُحفظ عند عودة الإنترنت.'; })
-      : Promise.resolve();
-    window.cloudSave = () => { clearTimeout(timer); timer = setTimeout(pushNow, 1200); };
-    addEventListener('online', () => pushNow());
-    addEventListener('pagehide', () => { if (timer) { clearTimeout(timer); pushNow(); } });
-
-    const showAccount = u => {
-      $('acctName').textContent = u.displayName || '';
-      $('acctEmail').textContent = u.email || '';
-    };
-
-    // Combine what was saved on this device with what is saved in the account: nothing ticked is lost.
-    const merge = (cloud, local) => {
-      const out = { ...local, ...cloud, done: { ...(local.done || {}), ...(cloud.done || {}) }, quiz: { ...(local.quiz || {}) } };
-      for (const [w, r] of Object.entries(cloud.quiz || {})) {
-        const l = out.quiz[w];
-        out.quiz[w] = l ? { best: Math.max(l.best || 0, r.best || 0), tries: Math.max(l.tries || 0, r.tries || 0), last: r.last ?? l.last } : r;
-      }
-      return out;
-    };
-
-    A.onAuthStateChanged(auth, async u => {
-      user = u; ready = false;
-      root.classList.remove('checking');
-      if (!u) { window.app.clear(); root.classList.add('locked'); root.classList.remove('hasacct'); return; }
-      showAccount(u);
-      root.classList.remove('locked'); root.classList.add('hasacct');
-      try {
-        const snap = await F.getDoc(F.doc(db, 'users', u.uid));
-        const cloud = snap.exists() ? snap.data().state : null;
-        // The device is cleared on sign-out, so anything still here is this person's own (e.g. ticked before accounts existed).
-        const local = window.app.get();
-        window.app.set(cloud ? merge(cloud, local) : local);
-      } catch (e) {
-        $('syncMsg').textContent = 'تعذّر تحميل تقدمك من الحساب الآن. ستعمل الخطة على هذا الجهاز وتُحفظ لاحقًا.';
-      }
-      ready = true; pushNow();
-    });
-  } catch (e) {
-    // Firebase could not load (for example, first visit while offline): let people use the plan on this device.
-    root.classList.remove('locked', 'checking');
+    } catch (e) {
+      sync(e?.code === 'permission-denied' ? OLD_RULES : 'لم يُحفظ في الحساب بعد. سنحاول مجددًا.');
+      busy = false; return;
+    }
+    busy = false;
+    if (Object.keys(pending).length) push();
   }
+
+  async function pull(u) {
+    const ref = F.doc(db, 'users', u.uid);
+    const snap = await F.getDoc(ref);
+    if (user?.uid !== u.uid) return;
+    const data = snap.exists() ? snap.data() : null;
+    if (!data || !data.state) await F.setDoc(ref, { name: myName(), email: u.email || '', state: { done: {}, quiz: {} } }, { merge: true });
+    if (user?.uid !== u.uid) return;
+    const s = { remind: '20:00', ...(data?.state || {}) };
+    s.done = { ...(s.done || {}) }; s.quiz = { ...(s.quiz || {}) };
+    if (pending.reset) { s.done = {}; s.quiz = {}; }
+    for (const [path, v] of Object.entries(pending)) {
+      const [k, id] = path.split('.');
+      if (k === 'remind') s.remind = v;
+      else if (k === 'done') { if (v) s.done[id] = true; else delete s.done[id]; }
+      else if (k === 'quiz' && v) {
+        const c = s.quiz[id] || {};
+        s.quiz[id] = pending[path] = { ...v, best: Math.max(v.best || 0, c.best || 0), tries: Math.max(v.tries || 0, c.tries || 0) };
+      }
+    }
+    window.app.set(s); keep(); ready = true; sync('تقدمك محفوظ في حسابك.');
+    await push();
+  }
+  async function connect() {
+    if (!user || ready) return;
+    try { await pull(user); }
+    catch (e) { sync(e?.code === 'permission-denied' ? OLD_RULES : 'تعذّر الاتصال بحسابك الآن. ما تنجزه محفوظ على هذا الجهاز وسيُرسل لاحقًا.'); }
+  }
+  addEventListener('online', () => { ready ? push() : connect(); });
+  addEventListener('pagehide', () => { if (timer) push(); });
+  // Coming back to the app: pick up what was done on another device.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || !user) return;
+    if (!ready) return connect();
+    if (!busy && !Object.keys(pending).length && !$('ov').classList.contains('on')) pull(user).catch(() => {});
+  });
+
+  A.onAuthStateChanged(auth, async u => {
+    user = u; ready = false;
+    stopGroup(); names.clear(); closeNotes();
+    root.classList.remove('checking');
+    if (!u) { root.classList.add('locked'); return; }
+    const owner = LS.get('pal-owner');
+    if (owner && owner !== u.uid) { window.app.clear(); pending = {}; }
+    else if (!owner) {
+      // Ticked on this device before accounts existed: add it to the account.
+      const s = window.app.get();
+      for (const id of Object.keys(s.done)) if (s.done[id]) pending['done.' + id] ??= true;
+      for (const w of Object.keys(s.quiz)) pending['quiz.' + w] ??= s.quiz[w];
+    }
+    LS.set('pal-owner', u.uid); keep();
+    $('acctName').value = myName(); $('acctEmail').textContent = u.email || '';
+    root.classList.remove('locked');
+    showView(location.hash.slice(1));
+    await connect();
+  });
+
+  $('signOutBtn').onclick = async () => {
+    const b = $('signOutBtn');
+    await Promise.race([push(), new Promise(r => setTimeout(r, 4000))]);
+    if (Object.keys(pending).length && !b.dataset.sure) {
+      b.dataset.sure = 1; b.textContent = 'الخروج رغم ذلك';
+      return sync('بعض تقدمك لم يُحفظ في حسابك بعد، وسيضيع إن خرجت الآن.');
+    }
+    delete b.dataset.sure; b.textContent = 'تسجيل الخروج';
+    await A.signOut(auth);
+    pending = {}; keep(); LS.set('pal-owner', null); signupName = '';
+    window.app.clear(); sync('');
+  };
+
+  $('nameForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('acctName').value.trim().slice(0, 60);
+    if (!name) { $('nameMsg').textContent = 'اكتب اسمك.'; return; }
+    try {
+      await A.updateProfile(user, { displayName: name });
+      await F.setDoc(F.doc(db, 'members', user.uid), { name, ...window.app.summary() }, { merge: true });
+      names.set(user.uid, name); $('nameMsg').textContent = 'حُفظ الاسم.';
+    } catch (err) { $('nameMsg').textContent = 'لم يُحفظ الاسم، حاول مرة أخرى.'; }
+  });
+
+  /* ---------- group dashboard ---------- */
+  // Names and notes come from other people: always inserted as text, never as HTML.
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const num = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  const rel = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' });
+  const ago = ts => {
+    const d = ts?.toDate?.(); if (!d) return 'لم يبدأ بعد';
+    const m = Math.min(0, Math.round((d - Date.now()) / 6e4));
+    if (m > -2) return 'الآن';
+    return m > -60 ? rel.format(m, 'minute') : m > -1440 ? rel.format(Math.round(m / 60), 'hour') : rel.format(Math.round(m / 1440), 'day');
+  };
+  let stop = null;
+  const stopGroup = () => { if (stop) { stop(); stop = null; } $('gSum').replaceChildren(); $('gList').replaceChildren(); };
+
+  function drawGroup(rows) {
+    const weekAgo = Date.now() - 7 * 864e5;
+    const active = rows.filter(r => (r.lastStudy?.toDate?.() || 0) > weekAgo).length;
+    const avg = rows.length ? Math.round(rows.reduce((a, r) => a + num(r.pct, 100), 0) / rows.length) : 0;
+    $('gSum').replaceChildren(...[[rows.length, 'المسجّلون'], [active, 'درسوا هذا الأسبوع'], [avg + '%', 'متوسط التقدم']]
+      .map(([v, t]) => { const d = el('div'); d.append(el('b', '', v), t); return d; }));
+    rows.sort((a, b) => num(b.pct, 100) - num(a.pct, 100) || String(a.name).localeCompare(String(b.name), 'ar'));
+    const ul = el('ul', 'people');
+    for (const r of rows) {
+      const li = el('li', r.id === user?.uid ? 'me' : ''), who = el('div'), prog = el('div'), info = el('div', 'small'), pb = el('div', 'pbar'), bar = el('span', 'bar'), fill = el('i'), dots = el('div', 'wdots');
+      who.append(el('div', 'pname', (r.name || 'مشارك') + (r.id === user?.uid ? ' (أنت)' : '')), el('div', 'small', 'آخر دراسة: ' + ago(r.lastStudy)));
+      fill.style.width = num(r.pct, 100) + '%'; bar.append(fill); pb.append(bar, el('b', '', num(r.pct, 100) + '%'));
+      for (const w of window.app.weeks) { const i = el('i'), p = num(r.weeks?.[w.id], 100); i.style.setProperty('--w', p + '%'); i.title = w.n + ': ' + p + '%'; dots.append(i); }
+      prog.append(pb, dots);
+      info.append(el('div', '', `${num(r.items, 999)} من ${num(r.itemsTotal, 999)} مادة`), el('div', '', `${num(r.quizzes, 99)} من ${num(r.quizzesTotal, 99)} اختبارات ناجحة`));
+      li.append(who, prog, info); ul.append(li);
+    }
+    $('gList').replaceChildren(ul);
+  }
+  function showView(v) {
+    if (v !== 'group' || !user) return stopGroup();
+    if (stop) return;
+    $('gList').replaceChildren(el('p', 'small', 'جارٍ تحميل اللوحة…'));
+    stop = F.onSnapshot(F.query(F.collection(db, 'members'), F.limit(300)),
+      s => { const rows = s.docs.map(d => ({ ...d.data({ serverTimestamps: 'estimate' }), id: d.id })); rows.forEach(r => names.set(r.id, String(r.name || 'مشارك'))); drawGroup(rows); },
+      e => { stop = null; $('gList').replaceChildren(el('p', 'banner late', e?.code === 'permission-denied' ? OLD_RULES : 'تعذّر تحميل اللوحة. افتحها مرة أخرى بعد قليل.')); });
+  }
+  window.onView = showView;
+
+  /* ---------- notes ---------- */
+  const names = new Map();
+  const nameOf = async uid => {
+    if (!names.has(uid)) { const s = await F.getDoc(F.doc(db, 'members', uid)).catch(() => null); if (s) names.set(uid, String(s.data()?.name || 'مشارك')); }
+    return names.get(uid) || 'مشارك';
+  };
+  const PART = 900000, MAX_FILE = 5 * 1024 * 1024, MAX_TEXT = 20000;
+  let item = null, opener = null, urls = [], uploading = false;
+  const nMsg = (t, ok) => setMsg($('nMsg'), t, ok);
+
+  function closeNotes() {
+    $('nv').classList.remove('on'); document.body.style.overflow = '';
+    urls.forEach(u => URL.revokeObjectURL(u)); urls = []; item = null;
+    $('nList').replaceChildren(); $('nForm').reset(); nMsg(''); opener?.isConnected && opener.focus(); opener = null;
+  }
+  const tryClose = () => {
+    if (uploading) return nMsg('انتظر حتى يكتمل الرفع.', true);
+    if (($('nText').value.trim() || $('nFile').files.length) && !$('nClose').dataset.sure) { $('nClose').dataset.sure = 1; return nMsg('لم تحفظ ملاحظتك بعد. اضغط إغلاق مرة أخرى لتجاهلها.'); }
+    delete $('nClose').dataset.sure; closeNotes();
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-notes]');
+    if (!b || !user) return;
+    item = b.dataset.notes; opener = b; delete $('nClose').dataset.sure;
+    $('nTitle').textContent = window.app.title(item);
+    $('nv').classList.add('on'); document.body.style.overflow = 'hidden'; $('nClose').focus();
+    loadNotes();
+  });
+  $('nClose').onclick = tryClose;
+  $('nv').addEventListener('click', e => { if (e.target.id === 'nv') tryClose(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && item) tryClose(); });
+
+  async function loadNotes() {
+    const at = item, uid = user.uid, col = F.collection(db, 'notes');
+    if (!$('nList').childElementCount) $('nList').append(el('p', 'small', 'جارٍ تحميل الملاحظات…'));
+    try {
+      const [mine, shared] = await Promise.all([
+        F.getDocs(F.query(col, F.where('uid', '==', uid), F.where('item', '==', at))),
+        F.getDocs(F.query(col, F.where('shared', '==', true), F.where('item', '==', at), F.limit(200)))]);
+      const list = s => s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => (b.created?.toMillis?.() || 0) - (a.created?.toMillis?.() || 0));
+      const own = list(mine), others = list(shared).filter(n => n.uid !== uid);
+      await Promise.all([...new Set(others.map(n => n.uid))].map(nameOf));
+      if (item !== at || user?.uid !== uid) return;
+      const out = [el('h3', '', 'ملاحظاتي'), ...(own.length ? own.map(n => noteCard(n, true)) : [el('p', 'small', 'لم تضف ملاحظة على هذه المادة بعد.')]),
+        el('h3', '', 'ملاحظات المجموعة'), ...(others.length ? others.map(n => noteCard(n, false)) : [el('p', 'small', 'لم ينشر أحد من المجموعة ملاحظة هنا بعد.')])];
+      $('nList').replaceChildren(...out);
+    } catch (e) {
+      if (item === at) $('nList').replaceChildren(el('p', 'banner late', e?.code === 'permission-denied' ? OLD_RULES : 'تعذّر تحميل الملاحظات. تحقق من الإنترنت ثم افتحها مجددًا.'));
+    }
+  }
+
+  const button = (text, cls, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = () => fn(b); return b; };
+  function noteCard(n, own) {
+    const c = el('div', 'note'), h = el('div', 'nhead'), acts = el('div', 'nacts');
+    const date = n.created?.toDate?.().toLocaleDateString('ar', { day: 'numeric', month: 'long' }) || '';
+    h.append(el('b', '', own ? (n.shared ? 'منشورة للمجموعة' : 'لي فقط') : names.get(n.uid) || 'مشارك'), el('span', '', date));
+    c.append(h);
+    if (n.kind === 'text') { const t = el('div', 'nbody', n.text); t.dir = 'auto'; c.append(t); }
+    else {
+      const f = el('div', 'nbody', n.file); f.dir = 'auto'; c.append(f);
+      acts.append(button(n.kind === 'image' ? 'عرض الصورة' : 'تحميل ملف PDF', 'linkbtn', b => openFile(n, c, b)));
+    }
+    if (own) {
+      acts.append(button(n.shared ? 'اجعلها لي فقط' : 'انشرها للمجموعة', 'linkbtn', async b => {
+        b.disabled = true;
+        try { await F.updateDoc(F.doc(db, 'notes', n.id), { shared: !n.shared }); await loadNotes(); } catch (e) { b.disabled = false; nMsg('لم يتم التغيير، حاول مرة أخرى.'); }
+      }), button('حذف', 'linkbtn del', async b => {
+        if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'اضغط مرة أخرى للحذف نهائيًا'; return; }
+        b.disabled = true;
+        try {
+          const bt = F.writeBatch(db);
+          for (let i = 0; i < (n.parts || 0); i++) bt.delete(F.doc(db, 'notes', n.id, 'parts', String(i)));
+          bt.delete(F.doc(db, 'notes', n.id)); await bt.commit(); await loadNotes();
+        } catch (e) { b.disabled = false; nMsg('لم تُحذف، حاول مرة أخرى.'); }
+      }));
+    }
+    c.append(acts); return c;
+  }
+  async function openFile(n, card, b) {
+    const at = item, label = b.textContent; b.disabled = true; b.textContent = 'جارٍ التحميل…';
+    try {
+      const parts = await Promise.all(Array.from({ length: num(n.parts, 8) }, (_, i) => F.getDoc(F.doc(db, 'notes', n.id, 'parts', String(i)))));
+      if (!parts.length || parts.some(p => !p.exists())) throw 0;
+      if (item !== at) return;
+      // The type is fixed here, never taken from the uploader, so a file can't run as a web page.
+      const url = URL.createObjectURL(new Blob(parts.map(p => p.data().data.toUint8Array()), { type: n.kind === 'image' ? 'image/jpeg' : 'application/pdf' }));
+      urls.push(url);
+      if (n.kind === 'image') { const i = el('img'); i.src = url; i.alt = n.file; card.insertBefore(i, card.lastChild); b.remove(); }
+      else {
+        const o = el('a', 'go', 'فتح'), d = el('a', 'linkbtn', 'تنزيل'); o.href = d.href = url; o.target = '_blank'; o.rel = 'noopener'; d.download = /\.pdf$/i.test(n.file) ? n.file : n.file + '.pdf'; b.replaceWith(o, d);
+      }
+    } catch (e) { b.disabled = false; b.textContent = label; nMsg('تعذّر تحميل الملف، حاول مرة أخرى.'); }
+  }
+
+  async function toJpeg(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      for (const [max, q] of [[2000, .82], [1500, .7]]) {
+        const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+        if (b && (b.size <= PART || max === 1500)) return new Uint8Array(await b.arrayBuffer());
+      }
+    } catch (e) {} finally { URL.revokeObjectURL(url); }
+    throw new Error('تعذّرت قراءة الصورة «' + file.name + '». جرّب حفظها بصيغة JPG.');
+  }
+  // Turns a chosen file into { kind, file, text? , bytes? }, or throws an Error with a message for the person.
+  async function prepare(file) {
+    const name = file.name.slice(0, 120) || 'ملف';
+    if (file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(name)) return { kind: 'image', file: name, bytes: await toJpeg(file) };
+    if (file.type === 'text/plain' || /\.txt$/i.test(name)) {
+      const text = (await file.text()).trim();
+      if (!text) throw new Error('الملف «' + name + '» فارغ.');
+      if (text.length > MAX_TEXT) throw new Error('الملف «' + name + '» أطول من 20 ألف حرف. ارفعه بصيغة PDF.');
+      return { kind: 'text', text };
+    }
+    if (file.type === 'application/pdf' || /\.pdf$/i.test(name)) {
+      if (file.size > MAX_FILE) throw new Error('الملف «' + name + '» أكبر من 5 ميغابايت. اضغطه أو قسّمه ثم أعد المحاولة.');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (!new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).includes('%PDF')) throw new Error('الملف «' + name + '» ليس ملف PDF صالحًا.');
+      return { kind: 'pdf', file: name, bytes };
+    }
+    throw new Error('الملف «' + name + '» غير مدعوم. المسموح: نص (txt) أو PDF أو صور.');
+  }
+  async function addNote(n, at, shared) {
+    const ref = F.doc(F.collection(db, 'notes')), uid = user.uid, b = F.writeBatch(db);
+    const base = { uid, item: at, shared, kind: n.kind, created: F.serverTimestamp() };
+    if (n.kind === 'text') b.set(ref, { ...base, text: n.text });
+    else {
+      const parts = Math.ceil(n.bytes.length / PART);
+      b.set(ref, { ...base, file: n.file, parts });
+      for (let i = 0; i < parts; i++) b.set(F.doc(db, 'notes', ref.id, 'parts', String(i)), { uid, data: F.Bytes.fromUint8Array(n.bytes.slice(i * PART, (i + 1) * PART)) });
+    }
+    await b.commit(); // the note and all its pieces are saved together, or not at all
+  }
+  $('nForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const shared = e.submitter?.value === 'group', text = $('nText').value.trim(), files = [...$('nFile').files], at = item;
+    if (uploading) return;
+    if (!text && !files.length) return nMsg('اكتب ملاحظة أو اختر ملفًا.');
+    if (navigator.onLine === false) return nMsg('لا يوجد اتصال بالإنترنت. لم تُحفظ الملاحظة.');
+    const btns = $('nForm').querySelectorAll('button, textarea, input'); uploading = true; btns.forEach(b => b.disabled = true);
+    try {
+      nMsg('جارٍ تجهيز الملفات…', true);
+      const list = text ? [{ kind: 'text', text }] : [];
+      for (const f of files) list.push(await prepare(f));
+      let n = 0;
+      try {
+        for (const x of list) { nMsg(`جارٍ الحفظ ${n + 1} من ${list.length}…`, true); await addNote(x, at, shared); n++; if (x.kind === 'text' && x.text === text) $('nText').value = ''; }
+      } catch (err) {
+        throw new Error(err?.code === 'permission-denied' ? OLD_RULES : `حُفظ ${n} من ${list.length}. تعذّر حفظ الباقي، تحقق من الإنترنت ثم أعد المحاولة.`);
+      }
+      $('nForm').reset(); nMsg(shared ? 'نُشرت للمجموعة.' : 'حُفظت لك فقط.', true);
+    } catch (err) { nMsg(err.message); }
+    uploading = false; btns.forEach(b => b.disabled = false);
+    delete $('nClose').dataset.sure; if (item) loadNotes();
+  });
 }
 </script>
 </body>

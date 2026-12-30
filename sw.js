@@ -1,7 +1,7 @@
 // Offline support. The site's own files are fetched fresh when online and served from the cache when offline;
 // fonts and the Firebase sign-in scripts are cached the first time they load.
 // Bump VERSION whenever you upload changed files so installed phones refresh their cache.
-const VERSION = 'v4';
+const VERSION = 'v6';
 const CORE = ['./', './index.html', './firebase-config.js', './logo.png', './icon-192.png', './icon-512.png', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -38,13 +38,4 @@ self.addEventListener('fetch', e => {
     );
   }
   // Everything else (Firebase sign-in and database calls) goes straight to the network.
-});
-
-// Tapping a reminder opens (or focuses) the app.
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(list => {
-    for (const c of list) if ('focus' in c) return c.focus();
-    return self.clients.openWindow('./index.html#today');
-  }));
 });
