@@ -42,7 +42,7 @@ header p b{color:var(--red)}
 .stats{display:grid;gap:4px;font-size:15px}
 .stats b{font-size:19px;color:var(--red)}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--green)}
-nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav.tabs .wrap::-webkit-scrollbar{display:none}#goalForm{scroll-margin-top:64px}
 nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:rgba(255,255,255,.78);font-weight:600;border-bottom:3px solid transparent;min-height:46px}
 nav.tabs a.on{color:#fff;border-color:#fff}
 main{padding:22px 0 60px}
@@ -132,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 [hidden]{display:none!important}
 #auth{display:none;min-height:100vh;padding:28px 16px 40px}
 html.locked #auth{display:block}
-html.locked body>header,html.locked body>nav,html.locked body>main,html.locked body>footer,html.locked #ov,html.locked #nv{display:none!important}
+html.locked body>header,html.locked body>nav,html.locked body>main,html.locked body>footer,html.locked #ov,html.locked #nv,html.locked #cv{display:none!important}
 .abox{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--green);border-radius:16px;padding:22px}
 .abox .logo{width:100%;margin:0 0 20px}
 .abox h1{font-size:24px;color:var(--green);margin-bottom:4px}
@@ -177,8 +177,48 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 .note img{display:block;max-width:100%;height:auto;border-radius:8px;margin-top:8px}
 .nacts{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:4px}
 .linkbtn.del{color:var(--red)}
-@media(max-width:820px){.weeks{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.acts{grid-column:2;grid-auto-flow:column;justify-content:start}.people li{grid-template-columns:minmax(0,1fr)}.gsum div{padding:10px;font-size:13px}.ov{padding:10px}.qpanel{padding:18px 16px}}
+/* plan, messages, posters, supervisor */
+select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;max-width:100%}
+.field select{width:100%}
+.vh{font-size:24px;color:var(--green);margin:0 0 4px}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stack{display:grid;gap:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 16px}
+.pick{list-style:none;margin:0 0 10px;padding:0;max-height:310px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pick label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.pick li:last-child label{border-bottom:0}
+.pick input,.days input{width:20px;height:20px;accent-color:var(--green);margin:2px 0 0}
+.days{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0 0 12px;padding:0}
+.days legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}
+.days label{display:flex;gap:6px;align-items:center;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:14px;cursor:pointer}
+.goal .gbody{padding:14px 16px}
+.goal .bar{width:100%;height:9px;margin:6px 0 8px}
+.goal.late .dhead{background:var(--red)}
+.goal details{margin-top:10px}.goal summary,.tg summary{cursor:pointer;font-weight:600;color:var(--green);min-height:32px}
+.sched{margin:6px 0 0;padding:0;list-style:none}
+.sched li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sched li:last-child{border-bottom:0}
+@media(max-width:520px){.sched li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.poster{display:grid;place-items:center;background:var(--sand);padding:12px;min-height:72px}
+.poster img{display:block;max-width:100%;width:auto;height:auto;max-height:420px;border-radius:8px}
+.admbar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 16px;background:var(--alt);font-size:13px}
+button.go{border:0}
+.msgc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.msgc .who{font-weight:700;color:var(--green)}
+.msgc p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 10px;font-size:17px;line-height:1.9;max-width:68ch}
+.t,.desc{overflow-wrap:anywhere}
+.tgrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tgrow>input{width:22px;height:22px;accent-color:var(--green);margin-top:10px}
+.tgrow input[type=text]{width:100%;min-height:42px;font-size:16px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tgrow .src{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:4px 0}
+.ngroup>h3{font-size:17px;color:var(--green);margin:22px 0 8px}
+.uid{display:block;background:var(--alt);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;direction:ltr;text-align:left;font-size:14px;margin:6px 0}
+#cForm textarea{font:inherit;direction:inherit;min-height:150px}
+#cForm input[type=file],.tg input[type=file]{padding:9px;width:100%}
+#notesNav{grid-template-columns:repeat(8,minmax(0,1fr))}
+#noteFor{flex:1 1 220px}
+@media(max-width:820px){.weeks,#notesNav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}#notesNav{grid-template-columns:repeat(4,minmax(0,1fr))}#notesNav button{padding:8px;text-align:center}.poster img{max-height:280px}.acts{grid-column:2;grid-auto-flow:column;justify-content:start}.people li{grid-template-columns:minmax(0,1fr)}.gsum div{padding:10px;font-size:13px}.ov{padding:10px}.qpanel{padding:18px 16px}}
 </style>
 
 </head>
@@ -211,7 +251,7 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 <div class="kicker">المسار المعرفي</div>
 <h1>المحور الأول- قضية فلسطين</h1>
 <h2>متابعة المقررات والاختبارات</h2>
-<p>مقررات الأسابيع 4 و5 و6 و7 و8 و10 و11، مع اختبار لكل أسبوع. تقدّم بالسرعة التي تناسبك، بلا مواعيد نهائية.</p>
+<p>مقررات الأسابيع 4 و5 و6 و7 و8 و10 و11، مع اختبار لكل أسبوع. تقدّم بالسرعة التي تناسبك، أو ضع خطتك ومواعيدك بنفسك.</p>
 </div>
 <div class="ring" aria-live="polite">
 <svg viewBox="0 0 120 120" role="img" aria-label="نسبة الإنجاز"><circle cx="60" cy="60" r="50" fill="none" stroke="#e9e2d4" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#2d6e4e" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/><text id="pct" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="#2d6e4e">0%</text></svg>
@@ -222,9 +262,13 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 </header>
 <nav class="tabs" aria-label="الأقسام"><div class="wrap">
 <a href="#materials" data-v="materials">المواد</a>
-<a href="#group" data-v="group">لوحة المجموعة</a>
+<a href="#plan" data-v="plan">خطتي</a>
+<a href="#notes" data-v="notes">الملاحظات</a>
+<a href="#messages" data-v="messages">رسائل للشباب</a>
+<a href="#extra" data-v="extra">مواد إضافية</a>
 <a href="#quizzes" data-v="quizzes">الاختبارات</a>
-<a href="#extra" data-v="extra">فيديوهات إضافية</a>
+<a href="#group" data-v="group">لوحة المجموعة</a>
+<a href="#initiatives" data-v="initiatives">المبادرات</a>
 <a href="#account" data-v="account">حسابي</a>
 </div></nav>
 <main><div class="wrap">
@@ -232,6 +276,38 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 <div class="install" id="install"><span><b>ثبّت الموقع كتطبيق على هاتفك</b><span class="small" style="display:block">يفتح من الشاشة الرئيسية ويعمل دون إنترنت.</span></span><button class="btn" id="installBtn">تثبيت</button></div>
 <div class="weeks" id="weekNav" role="group" aria-label="اختر الأسبوع"></div>
 <div id="weekCard"></div>
+</section>
+<section id="v-plan">
+<div class="vhead"><div><h2 class="vh">خطتي</h2><p class="small" style="margin:0">اختر المواد التي تريد مراجعتها وموعد إنهائها، ونوزّعها لك على الأيام. خطتك لا يراها أعضاء المجموعة.</p></div><button class="btn" type="button" id="goalNew">هدف جديد +</button></div>
+<form class="card" id="goalForm" style="margin-bottom:16px" hidden>
+<h3 id="gfTitle" style="font-size:20px;color:var(--green);margin-bottom:12px">هدف جديد</h3>
+<div class="field"><label for="gName">اسم الهدف (اختياري)</label><input id="gName" maxlength="80" placeholder="مثال: مراجعة قبل اللقاء القادم"></div>
+<div class="fgrid">
+<div class="field"><label for="gFrom">اعرض مواد</label><select id="gFrom"></select></div>
+<div class="field"><label for="gCount">أو اختر عددًا تلقائيًا من غير المنجز</label><div class="row" style="flex-wrap:nowrap"><input id="gCount" type="number" min="1" max="99" value="5" style="width:90px"><button class="btn alt" type="button" id="gPickN">اختر العدد</button></div></div>
+</div>
+<ul class="pick" id="gPick"></ul>
+<p class="small" id="gSel" role="status" style="margin:0 0 14px"></p>
+<div class="field"><label for="gDue">الموعد النهائي</label><div class="row"><input id="gDue" type="date"><button class="btn alt" type="button" data-plus="7">بعد أسبوع</button><button class="btn alt" type="button" data-plus="14">بعد أسبوعين</button><button class="btn alt" type="button" data-plus="30">بعد شهر</button></div></div>
+<fieldset class="days" id="gDays"><legend>أيام الدراسة</legend></fieldset>
+<div class="row"><button class="btn" type="submit">حفظ الهدف</button><button class="btn alt" type="button" id="goalCancel">إلغاء</button></div>
+<p class="amsg" id="gMsg" role="status"></p>
+</form>
+<div class="stack" id="planBody"></div>
+</section>
+<section id="v-notes">
+<h2 class="vh">الملاحظات</h2><p class="small" style="margin:0 0 14px">كل ما كتبته وما نشرته المجموعة، مرتبًا حسب الأسبوع ثم المادة.</p>
+<div class="weeks" id="notesNav" role="group" aria-label="اختر أسبوع الملاحظات"></div>
+<div class="card row"><label for="noteFor" style="font-weight:600;font-size:14px">أضف ملاحظة على</label><select id="noteFor"></select><button class="btn" type="button" id="noteAdd">اكتب أو ارفع</button></div>
+<p class="amsg" id="ntMsg" role="status"></p>
+<div id="notesBody"></div>
+</section>
+<section id="v-messages">
+<div class="vhead"><div><h2 class="vh">رسائل للشباب</h2><p class="small" style="margin:0">الرسالة التي يختم بها المحاضر كل لقاء.</p></div><button class="btn" type="button" data-cadd="msg" data-adm>رسالة جديدة +</button></div>
+<div class="stack" id="msgBody"></div>
+</section>
+<section id="v-initiatives">
+<div class="card"><h2 class="vh">المبادرات</h2><p style="margin:6px 0 0">هذا القسم قيد الإعداد. ستُعرض هنا مبادرات المجموعة لاحقًا.</p></div>
 </section>
 <section id="v-group">
 <div class="gsum" id="gSum"></div>
@@ -243,7 +319,17 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 <div class="qgrid" id="qGrid"></div>
 </section>
 <section id="v-extra">
-<div class="card" style="margin-bottom:14px"><h2 style="font-size:24px;color:var(--green)">فيديوهات للمشاهدة فقط</h2><p class="small" style="margin:6px 0 0">فيديوهان أُضيفا إلى المقررات للمشاهدة دون اختبار. ضع علامة على كل فيديو بعد مشاهدته.</p></div>
+<div class="vhead"><div><h2 class="vh">مواد إضافية</h2><p class="small" style="margin:0">مواد مقترحة من المجموعة، اختيارية وبلا اختبار ولا تدخل في نسبة التقدم. ضع علامة على كل مادة بعد إنهائها.</p></div><button class="btn" type="button" data-cadd="mat" data-adm>مادة جديدة +</button></div>
+<details class="card tg" data-adm style="margin-bottom:16px"><summary>استيراد الروابط من مجموعة Telegram</summary>
+<ol style="margin:10px 0;padding-inline-start:20px">
+<li>افتح المجموعة في برنامج Telegram Desktop على الكمبيوتر.</li>
+<li>من قائمة النقاط الثلاث اختر <span dir="ltr">Export chat history</span>.</li>
+<li>أزل العلامة عن الصور والملفات، واختر الصيغة <span dir="ltr">JSON</span>، ثم صدّر.</li>
+<li>اختر هنا الملف <span dir="ltr">result.json</span>. ويمكنك أن تختار معه ملفات PDF من جهازك.</li></ol>
+<div class="field"><label for="tgFile">ملف التصدير</label><input id="tgFile" type="file" multiple accept=".json,.html,.pdf,application/json,text/html,application/pdf"><span class="small">تُقرأ المحادثة على جهازك فقط. لا يُنشر إلا ما تختاره من القائمة.</span></div>
+<p class="amsg" id="tgMsg" role="status"></p>
+<div id="tgList"></div>
+</details>
 <div class="plan" id="extraGrid"></div>
 </section>
 <section id="v-account">
@@ -255,6 +341,7 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 <p class="small" style="margin:14px 0 0">البريد: <span id="acctEmail" dir="ltr"></span></p>
 <p class="small" id="syncMsg" role="status" style="margin:4px 0 12px"></p>
 <button class="btn alt" id="signOutBtn" type="button">تسجيل الخروج</button>
+<details style="margin-top:14px"><summary class="small" style="cursor:pointer">رمز الحساب (لتفعيل الإشراف)</summary><code class="uid" id="acctUid"></code><button class="linkbtn" id="uidCopy" type="button">نسخ الرمز</button><p class="small" id="admState" style="margin:0"></p></details>
 </div>
 <div class="card">
 <h2 style="font-size:22px;margin-bottom:8px">تذكير يومي (اختياري)</h2>
@@ -264,7 +351,7 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 </div>
 <div class="card">
 <h2 style="font-size:22px;margin-bottom:8px">البدء من جديد</h2>
-<p class="small" style="margin:0 0 10px">يمسح علاماتك ونتائج اختباراتك من حسابك. ملاحظاتك لا تُحذف.</p>
+<p class="small" style="margin:0 0 10px">يمسح علاماتك ونتائج اختباراتك من حسابك. ملاحظاتك وخطتك لا تُحذف.</p>
 <div class="row"><button class="btn red" id="resetBtn">مسح كل التقدم</button><span class="small" id="resetMsg" role="status"></span></div>
 </div>
 </div>
@@ -283,6 +370,18 @@ html.checking .waitmsg,html.blocked .statemsg{display:block}
 </form>
 <div id="nList"></div>
 </div></div>
+<div class="ov" id="cv" role="dialog" aria-modal="true" aria-labelledby="cHead"><div class="qpanel">
+<div class="qtop"><h2 id="cHead" style="font-size:20px"></h2><button class="x" type="button" id="cClose" aria-label="إغلاق">×</button></div>
+<form id="cForm" novalidate>
+<div class="field" data-for="msg mat"><label for="cWeek">الأسبوع</label><select id="cWeek"></select></div>
+<div class="field" data-for="msg mat"><label for="cTitle" id="cTitleL"></label><input id="cTitle" maxlength="200" dir="auto"></div>
+<div class="field" data-for="mat"><label for="cTag">النوع</label><select id="cTag"><option>فيديو</option><option>مقال</option><option>كتاب</option><option>ملف</option><option>بودكاست</option></select></div>
+<div class="field" data-for="msg"><label for="cText">نص الرسالة</label><textarea id="cText" maxlength="10000" dir="auto"></textarea></div>
+<div class="field" data-for="msg mat"><label for="cUrl" id="cUrlL"></label><input id="cUrl" type="url" maxlength="2000" dir="ltr" placeholder="https://"></div>
+<div class="field" data-for="mat poster"><label for="cFile" id="cFileL"></label><input id="cFile" type="file"></div>
+<button class="btn" type="submit">نشر</button>
+<p class="amsg" id="cMsg" role="status"></p>
+</form></div></div>
 
 <script>
 {
@@ -466,11 +565,11 @@ w11:{src:'وصف المواد في ملف مقررات الأسبوع الحاد
 const KEY='pal-catchup-v1';
 const pad=n=>String(n).padStart(2,'0');
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-let S={remind:'20:00',done:{},quiz:{}};
-const load=d=>{d=obj(d);S={remind:/^\d\d:\d\d$/.test(d.remind)?d.remind:'20:00',done:{...obj(d.done)},quiz:{...obj(d.quiz)}}};
+let S={remind:'20:00',done:{},quiz:{},plan:{}};
+const load=d=>{d=obj(d);S={remind:/^\d\d:\d\d$/.test(d.remind)?d.remind:'20:00',done:{...obj(d.done)},quiz:{...obj(d.quiz)},plan:{...obj(d.plan)}}};
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
-/* path: what changed ('done.a1', 'quiz.w4', 'remind' or 'reset'); the account code sends only that to the cloud */
+/* path: what changed ('done.a1', 'quiz.w4', 'plan.g1', 'remind' or 'reset'); the account code sends only that to the cloud */
 const save=path=>{store();window.cloudSave?.(path)};
 
 const ITEM={};WEEKS.forEach(w=>w.items.forEach(it=>{it.w=w.id;ITEM[it.id]=it}));
@@ -483,8 +582,32 @@ const weekParts=w=>{const c=w.items;return{done:c.filter(i=>S.done[i.id]).length
 const summary=()=>{const items=core.filter(i=>S.done[i.id]).length,quizzes=WEEKS.filter(w=>passed(w.id)).length;
 return{items,itemsTotal:core.length,quizzes,quizzesTotal:WEEKS.length,pct:Math.round((items+quizzes)/(core.length+WEEKS.length)*100),
 weeks:Object.fromEntries(WEEKS.map(w=>{const p=weekParts(w);return[w.id,Math.round(p.done/p.total*100)]}))}};
-window.app={get:()=>JSON.parse(JSON.stringify(S)),set:d=>{load(d);store();renderAll()},clear:()=>{load(null);try{localStorage.removeItem(KEY)}catch(e){}week=null;renderAll()},
-summary,title:id=>ITEM[id]?.t||EXTRA.find(x=>x.id===id)?.t||'',weeks:WEEKS.map(w=>({id:w.id,n:w.n}))};
+/* ---------- things the supervisor adds: materials (mat), week posters (poster), lecturers' messages (msg) ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
+const weekName=w=>ORD[+String(w).slice(1)-1]?'الأسبوع '+ORD[+w.slice(1)-1]:'';
+let C=[],admin=false,contentErr='';
+const BL=new Map(),fkey=c=>c.id+'@'+(c.rev||0); // downloaded files: key -> blob address, or 'err'
+document.querySelectorAll('[data-adm]').forEach(e=>{e.hidden=true});
+const info=id=>{if(id.startsWith('q-')){const w=WK[id.slice(2)];return w&&{id,t:'اختبار '+w.n,k:'اختبار',m:0,quiz:w.id}}
+if(ITEM[id])return ITEM[id];const x=EXTRA.find(x=>x.id===id);if(x)return{id,t:x.t,k:'فيديو',m:0,u:x.u};
+const c=C.find(c=>c.id===id&&c.type==='mat');return c&&{id,t:c.title,k:c.tag||'ملف',m:0,u:c.url}};
+const admBtns=c=>admin?`${c.type==='poster'?'':`<button class="linkbtn" type="button" data-cedit="${esc(c.id)}">تعديل</button>`}<button class="linkbtn del" type="button" data-cdel="${esc(c.id)}">حذف</button>`:'';
+function fileBtn(c){if(!c.parts)return '';const u=BL.get(fkey(c));
+return u&&u!=='err'?`<a class="go" href="${u}" target="_blank" rel="noopener">افتح الملف ←</a><a class="small" href="${u}" download="${esc(c.file||'file')}">تنزيل</a>`:`<button class="go" type="button" data-cfile="${esc(c.id)}">${u==='err'?'أعد المحاولة':'حمّل الملف'}</button>`}
+function posterHTML(w){const c=C.find(c=>c.type==='poster'&&c.week===w),add=admin?`<div class="admbar"><button class="linkbtn" type="button" data-cadd="poster" data-w="${w}">${c?'استبدال الملصق':'أضف ملصق الأسبوع +'}</button>${c?admBtns(c):''}</div>`:'';
+if(!c)return add;const u=BL.get(fkey(c));if(!u)setTimeout(()=>window.loadFile?.(c));
+return `<div class="poster">${u==='err'?`<button class="linkbtn" type="button" data-cfile="${esc(c.id)}">تعذّر تحميل الملصق. أعد المحاولة</button>`:u?`<a href="${u}" target="_blank" rel="noopener" aria-label="افتح الملصق بالحجم الكامل"><img src="${u}" width="${+c.w||0}" height="${+c.h||0}" alt="ملصق ${weekName(w)}"></a>`:'<span class="small">جارٍ تحميل الملصق…</span>'}</div>${add}`}
+
+window.app={get:()=>JSON.parse(JSON.stringify(S)),set:d=>{load(d);store();renderAll()},clear:()=>{load(null);try{localStorage.removeItem(KEY)}catch(e){}try{localStorage.removeItem(TK)}catch(e){}week=null;closeGoal();renderAll()},
+summary,title:id=>WK[id]?WK[id].n+' (ملاحظات عامة)':info(id)?.t||'',content:()=>C,blobs:BL,fkey,weekName,allWeeks:ORD.map((n,i)=>'w'+(i+1)),
+setContent:(list,err='')=>{C=list;contentErr=err;renderAll()},setAdmin:v=>{admin=v;document.querySelectorAll('[data-adm]').forEach(e=>{e.hidden=!v});renderAll()},
+redraw:()=>{renderMaterials();renderExtra()},
+noteItems:w=>w==='extra'?[...EXTRA.map(x=>x.id),...C.filter(c=>c.type==='mat').map(c=>c.id)]:[w,...WK[w].items.map(i=>i.id)],
+linkKey:u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,''),y=h==='youtu.be'?x.pathname.slice(1):h==='youtube.com'?x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live)\/([^/]+)/)||[])[1]:'';
+if(y)return 'yt:'+y;for(const k of [...x.searchParams.keys()])if(/^(utm_|fbclid|si$|usp$)/.test(k))x.searchParams.delete(k);return h+x.pathname.replace(/\/$/,'')+x.search}catch(e){return String(u||'')}},
+known:u=>{const k=window.app.linkKey;return [...core,...EXTRA,...C.map(c=>({u:c.url}))].some(i=>i.u&&k(i.u)===k(u))},weeks:WEEKS.map(w=>({id:w.id,n:w.n}))};
 
 const notesBtn=id=>`<button class="notesbtn" type="button" data-notes="${id}">ملاحظات</button>`;
 function itemHTML(id){const it=ITEM[id],v=/فيديو|حلقة/.test(it.k);
@@ -499,7 +622,7 @@ function renderMaterials(){
 if(!week)week=(WEEKS.find(w=>{const p=weekParts(w);return p.done<p.total})||WEEKS[WEEKS.length-1]).id;
 $('weekNav').innerHTML=WEEKS.map(w=>{const p=weekParts(w);return `<button type="button" data-week="${w.id}" class="${w.id===week?'cur':''}" aria-pressed="${w.id===week}"><b>${w.n.replace('الأسبوع ','')}</b><span class="small">${p.done===p.total?'مكتمل ✓':p.done+' من '+p.total}</span><span class="bar"><i style="width:${p.done/p.total*100}%"></i></span></button>`}).join('');
 const w=WK[week],opt=w.items.filter(i=>i.opt);
-$('weekCard').innerHTML=`<article class="card"><div class="dhead"><h2>${w.n}</h2><div class="wk">${w.topic}</div></div>
+$('weekCard').innerHTML=`<article class="card"><div class="dhead"><h2>${w.n}</h2><div class="wk">${w.topic}</div></div>${posterHTML(w.id)}
 <ul class="items">${w.items.filter(i=>!i.opt).map(i=>itemHTML(i.id)).join('')}</ul>
 ${opt.length?`<h3 class="opthead">مواد اختيارية</h3><ul class="items">${opt.map(i=>itemHTML(i.id)).join('')}</ul>`:''}${quizBox(w.id)}</article>`}
 
@@ -509,7 +632,84 @@ function renderQuizzes(){$('qGrid').innerHTML=WEEKS.map(w=>{const r=S.quiz[w.id]
 <button class="btn${passed(w.id)?' alt':''}" data-quiz="${w.id}">${r?'أعد الاختبار':'ابدأ'}</button>
 ${w.guide?`<details class="guide" style="margin-top:12px"><summary>أسئلة توجيهية للتفكير (من المقررات)</summary><ol>${w.guide.map(g=>`<li>${g}</li>`).join('')}</ol></details>`:''}</article>`}).join('')}
 
-function renderExtra(){$('extraGrid').innerHTML=EXTRA.map(x=>`<article class="card"><ul class="items"><li class="it${S.done[x.id]?' done':''}"><input type="checkbox" class="chk" data-id="${x.id}" id="c-${x.id}" ${S.done[x.id]?'checked':''} aria-label="شاهدت ${x.t}"><div><label class="t" for="c-${x.id}">${x.t}</label><div class="meta"><span class="tag v">فيديو</span><span>للمشاهدة فقط، بلا اختبار</span></div></div><div class="acts">${x.u?`<a class="go v" href="${x.u}" target="_blank" rel="noopener">شاهد ←</a>`:'<span class="small">بلا رابط</span>'}${notesBtn(x.id)}</div></li></ul></article>`).join('')}
+function extraRow({id,t,k,u,tag,file='',adm='',none=''}){const v=/فيديو/.test(k),url=safeUrl(u);return `<article class="card"><ul class="items"><li class="it${S.done[id]?' done':''}"><input type="checkbox" class="chk" data-id="${esc(id)}" id="c-${esc(id)}" ${S.done[id]?'checked':''} aria-label="أنهيت: ${esc(t)}"><div><label class="t" for="c-${esc(id)}">${esc(t)}</label><div class="meta"><span class="tag ${v?'v':'r'}">${esc(k)}</span><span>${tag}</span></div>${adm?`<div class="nacts">${adm}</div>`:''}</div><div class="acts">${url?`<a class="go${v?' v':''}" href="${url}" target="_blank" rel="noopener">${v?'شاهد':'افتح'} ←</a>`:''}${file}${none}${notesBtn(esc(id))}</div></li></ul></article>`}
+function renderExtra(){$('extraGrid').innerHTML=(contentErr?`<p class="banner late">${contentErr}</p>`:'')+C.filter(c=>c.type==='mat').sort((a,b)=>b.at-a.at).map(c=>extraRow({id:c.id,t:c.title,k:c.tag||'ملف',u:c.url,tag:weekName(c.week)||'عام',file:fileBtn(c),adm:admBtns(c)})).join('')
++EXTRA.map(x=>extraRow({...x,k:'فيديو',tag:'للمشاهدة فقط',none:x.u?'':'<span class="small">بلا رابط</span>'})).join('')}
+
+function renderMessages(){const m=C.filter(c=>c.type==='msg').sort((a,b)=>b.week.slice(1)-a.week.slice(1)||b.at-a.at);
+$('msgBody').innerHTML=contentErr?`<p class="banner late">${contentErr}</p>`:m.length?m.map(c=>{const u=safeUrl(c.url);return `<article class="msgc"><div class="wk">${weekName(c.week)}</div><div class="who">${esc(c.title)}</div>${c.text?`<p dir="auto">${esc(c.text)}</p>`:''}<div class="nacts">${u?`<a class="go" href="${u}" target="_blank" rel="noopener">شاهد أو استمع ←</a>`:''}${admBtns(c)}</div></article>`}).join(''):'<p class="card" style="margin:0">لم تُضف رسائل بعد. ستظهر هنا رسالة المحاضر بعد كل لقاء.</p>'}
+
+/* ---------- personal plan: goals with a deadline, spread over the chosen study days ---------- */
+const TK='pal-today',DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],LOC='ar-u-nu-latn';
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dayOf=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today=()=>addD(new Date(),0);
+const nDays=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+const dlabel=d=>{const n=nDays(today(),d);return n===0?'اليوم':n===1?'غدًا':d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})};
+const count=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+' '+few:n+' '+many;
+const nMat=n=>n?count(n,'مادة واحدة','مادتان','مواد','مادة'):'لا مواد',nDay=n=>count(n,'يوم واحد','يومان','أيام','يومًا');
+const isDone=id=>id.startsWith('q-')?passed(id.slice(2)):!!S.done[id];
+const mins=ids=>ids.reduce((a,i)=>a+(info(i)?.m||0),0);
+const openGoals=new Set();
+/* Today's share is fixed once per day, so ticking something does not pull tomorrow's work into today. */
+function todayShare(id,g,left,days){const key=iso(today())+JSON.stringify([g.due,g.days,g.items]);let t={};try{t=obj(JSON.parse(localStorage.getItem(TK)))}catch(e){}
+if(t[id]?.key===key)return t[id].ids.filter(info);
+const ids=days.length&&nDays(today(),days[0])===0?left.filter((_,j)=>Math.floor(j*days.length/left.length)===0):[];
+t[id]={key,ids};for(const k in t)if(!S.plan[k])delete t[k];try{localStorage.setItem(TK,JSON.stringify(t))}catch(e){}return ids}
+function goalView(id){const g=S.plan[id],items=(Array.isArray(g.items)?g.items:[]).filter(info),left=items.filter(i=>!isDone(i)),due=dayOf(g.due),n=nDays(today(),due),sd=Array.isArray(g.days)&&g.days.length?g.days:[0,1,2,3,4,5,6];
+let days=[];for(let i=0;i<=Math.min(n,400);i++){const d=addD(today(),i);if(sd.includes(d.getDay()))days.push(d)}
+if(!days.length)days=[today()];
+const now=left.length||items.length?todayShare(id,g,left,days):[],rest=left.filter(i=>!now.includes(i)),later=days.filter(d=>nDays(today(),d)>0),sched=[];
+if(later.length)rest.forEach((i,j)=>{const d=later[Math.floor(j*later.length/rest.length)],l=sched[sched.length-1];l&&l.d===d?l.ids.push(i):sched.push({d,ids:[i]})});
+else now.push(...rest);
+return{id,g,items,left,n,due,now,sched,done:items.length>0&&!left.length,late:n<0&&left.length>0}}
+const planRow=(i,pre)=>{const x=info(i),u=safeUrl(x.u),v=/فيديو|حلقة/.test(x.k),k=pre+'-'+i;return `<li class="it${isDone(i)?' done':''}">${x.quiz?`<span aria-hidden="true" style="width:24px;text-align:center;font-weight:700;color:var(--green)">${isDone(i)?'✓':'؟'}</span>`:`<input type="checkbox" class="chk" data-id="${esc(i)}" id="${esc(k)}" ${isDone(i)?'checked':''} aria-label="أنهيت: ${esc(x.t)}">`}
+<div><label class="t"${x.quiz?'':` for="${esc(k)}"`}>${esc(x.t)}</label><div class="meta"><span class="tag ${v?'v':'r'}">${esc(x.k)}</span>${x.m?`<span>${fmtM(x.m)}</span>`:''}</div></div>
+<div class="acts">${x.quiz?`<button class="go" type="button" data-quiz="${x.quiz}">ابدأ</button>`:u?`<a class="go${v?' v':''}" href="${u}" target="_blank" rel="noopener">${v?'شاهد':'افتح'} ←</a>`:''}</div></li>`};
+function goalHTML(v){const {g,id}=v,p=v.items.length?Math.round((v.items.length-v.left.length)/v.items.length*100):0,m=mins(v.left);
+const when=v.done?'اكتمل ✓':v.n<0?'تأخر '+nDay(-v.n):v.n===0?'اليوم آخر موعد':'بقي '+nDay(v.n);
+const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('موعد: '+g.name)+'&dates='+g.due.replace(/-/g,'')+'/'+iso(addD(v.due,1)).replace(/-/g,'');
+return `<article class="card goal${v.late?' late':''}"><div class="dhead"><div class="dayhead"><h3 style="font-size:19px">${esc(g.name)}</h3><span class="date">${when}</span></div><div class="wk">الموعد: ${v.due.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
+<div class="gbody"><div class="bar"><i style="width:${p}%"></i></div>
+<div class="small">${v.items.length?`أنجزت ${v.items.length-v.left.length} من ${v.items.length}${v.left.length&&m?` · المتبقي نحو ${fmtM(m)}`:''}`:'لم تعد مواد هذا الهدف موجودة في الموقع.'}</div>
+${v.late?'<p class="small" style="margin:6px 0 0;color:var(--red)">مرّ الموعد. مدّده لنعيد توزيع المتبقي على الأيام.</p>':''}
+${v.items.length?`<details data-goal="${id}"${openGoals.has(id)?' open':''}><summary>${v.done?'مواد الهدف':'التوزيع على الأيام'}</summary>${v.done?`<ul class="sched">${v.items.map(i=>`<li style="grid-template-columns:1fr">${esc(info(i).t)}</li>`).join('')}</ul>`:`<ul class="sched">${[...(v.now.length?[{d:today(),ids:v.now}]:[]),...v.sched].map(x=>`<li><b>${dlabel(x.d)}</b><span>${x.ids.map(i=>(isDone(i)?'✓ ':'')+esc(info(i).t)).join('<br>')}</span></li>`).join('')}</ul>`}</details>`:''}
+<div class="nacts">${v.late?`<button class="linkbtn" type="button" data-gext="${id}">مدّد أسبوعًا من اليوم</button>`:''}<button class="linkbtn" type="button" data-gedit="${id}">تعديل</button>${v.done||v.late?'':`<a class="small" href="${esc(cal)}" target="_blank" rel="noopener">أضف الموعد إلى التقويم</a>`}<button class="linkbtn del" type="button" data-gdel="${id}">حذف</button></div></div></article>`}
+function renderPlan(){const vs=Object.keys(S.plan).filter(k=>/^\d{4}-\d\d-\d\d$/.test(S.plan[k]?.due)).map(goalView).sort((a,b)=>a.done-b.done||a.due-b.due);
+if(!vs.length){$('planBody').innerHTML=$('goalForm').hidden?'<p class="card" style="margin:0">لا أهداف بعد. اضغط «هدف جديد» واختر المواد والموعد.</p>':'';return}
+const now=[...new Set(vs.flatMap(v=>v.now))],todo=now.filter(i=>!isDone(i)),m=mins(todo),act=vs.filter(v=>!v.done);
+$('planBody').innerHTML=`<div class="gsum" style="margin:0"><div><b>${act.length}</b>أهداف جارية</div><div><b>${vs.filter(v=>v.late).length}</b>متأخرة</div><div><b>${vs.length-act.length}</b>مكتملة</div></div>
+${act.length?`<article class="card"><div class="dhead"><div class="dayhead"><h3 style="font-size:21px">مهام اليوم</h3><span class="date">${todo.length?nMat(todo.length)+(m?' · '+fmtM(m):''):now.length?'أنهيتها كلها ✓':''}</span></div></div>${now.length?`<ul class="items">${now.map(i=>planRow(i,'t')).join('')}</ul>`:'<p style="margin:0;padding:14px 16px">لا شيء مجدول اليوم.</p>'}</article>`:''}
+${vs.map(goalHTML).join('')}`}
+
+/* goal form */
+let gEdit=null,picked=new Set();
+const pool=f=>f==='all'?WEEKS.flatMap(w=>pool(w.id)):f==='extra'?[...EXTRA.map(x=>x.id),...C.filter(c=>c.type==='mat').map(c=>c.id)]:[...WK[f].items.map(i=>i.id),'q-'+f];
+$('gFrom').innerHTML='<option value="all">كل الأسابيع</option>'+WEEKS.map(w=>`<option value="${w.id}">${w.n}</option>`).join('')+'<option value="extra">مواد إضافية</option>';
+$('gDays').insertAdjacentHTML('beforeend',[6,0,1,2,3,4,5].map(d=>`<label><input type="checkbox" value="${d}" checked>${DAYN[d]}</label>`).join(''));
+function drawSel(){const a=[...picked].filter(info),m=mins(a);$('gSel').textContent=a.length?'المحدد: '+nMat(a.length)+(m?' · نحو '+fmtM(m):''):'لم تحدد شيئًا بعد.'}
+function drawPick(){const l=pool($('gFrom').value).filter(i=>!isDone(i)||picked.has(i));
+$('gPick').innerHTML=l.length?l.map(i=>{const x=info(i);return `<li><label><input type="checkbox" data-pick="${esc(i)}"${picked.has(i)?' checked':''}><span>${esc(x.t)}</span><span class="small">${x.m?fmtM(x.m):esc(x.k)}</span></label></li>`}).join(''):'<li class="small" style="padding:12px">أنهيت كل ما هنا.</li>';drawSel()}
+function openGoal(id){gEdit=id;const g=S.plan[id];picked=new Set(g?.items||[]);$('gfTitle').textContent=id?'تعديل الهدف':'هدف جديد';$('gName').value=g?.name||'';$('gDue').min=iso(today());$('gDue').value=g?.due||iso(addD(today(),7));
+$('gFrom').value=id?'all':(WEEKS.find(w=>weekParts(w).done<weekParts(w).total)||WEEKS[0]).id;
+$('gDays').querySelectorAll('input').forEach(b=>{b.checked=!g?.days?.length||g.days.includes(+b.value)});$('gMsg').textContent='';$('goalForm').hidden=false;$('goalNew').hidden=true;drawPick();renderPlan();$('goalForm').scrollIntoView({block:'start'});$('gName').focus({preventScroll:true})}
+function closeGoal(){gEdit=null;picked=new Set();$('goalForm').hidden=true;$('goalNew').hidden=false}
+function plusDays(n){$('gDue').value=iso(addD(today(),n))}
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const bad=t=>{$('gMsg').className='amsg err';$('gMsg').textContent=t};
+const items=[...picked].filter(info),due=$('gDue').value,days=[...$('gDays').querySelectorAll('input:checked')].map(b=>+b.value);
+if(!items.length)return bad('اختر مادة واحدة على الأقل.');if(!/^\d{4}-\d\d-\d\d$/.test(due))return bad('اختر الموعد النهائي.');
+if(due<iso(today())&&due!==S.plan[gEdit]?.due)return bad('الموعد في الماضي. اختر يومًا قادمًا.');if(!days.length)return bad('اختر يوم دراسة واحدًا على الأقل.');
+const order=[...pool('all'),...pool('extra')];items.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+const id=gEdit||'g'+Date.now().toString(36);S.plan[id]={name:$('gName').value.trim()||'مراجعة '+nMat(items.length),items,due,days};closeGoal();save('plan.'+id);renderPlan();$('goalNew').focus()});
+$('v-plan').addEventListener('change',e=>{const p=e.target.dataset.pick;if(p){e.target.checked?picked.add(p):picked.delete(p);drawSel()}if(e.target.id==='gFrom')drawPick()});
+$('v-plan').addEventListener('toggle',e=>{const g=e.target.dataset?.goal;if(g)e.target.open?openGoals.add(g):openGoals.delete(g)},true);
+$('v-plan').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(t.id==='goalNew')openGoal(null);else if(t.id==='goalCancel'){closeGoal();renderPlan()}
+else if(t.id==='gPickN'){const n=Math.max(1,Math.min(99,+$('gCount').value||1));const src=pool($('gFrom').value);src.forEach(i=>picked.delete(i));src.filter(i=>!isDone(i)&&!i.startsWith('q-')).slice(0,n).forEach(i=>picked.add(i));drawPick()}
+else if(d.plus)plusDays(+d.plus);else if(d.gedit)openGoal(d.gedit);
+else if(d.gext){S.plan[d.gext]={...S.plan[d.gext],due:iso(addD(today(),7))};save('plan.'+d.gext);renderPlan()}
+else if(d.gdel){if(!d.sure){d.sure=1;t.textContent='اضغط مرة أخرى للحذف';return}delete S.plan[d.gdel];if(gEdit===d.gdel)closeGoal();save('plan.'+d.gdel);renderPlan()}});
 
 function renderReminder(){$('remindTime').value=S.remind;const[h,m]=S.remind.split(':').map(Number),a=new Date();a.setHours(h,m,0,0);const b=new Date(a.getTime()+36e5);
 const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
@@ -518,12 +718,12 @@ $('calLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&t
 function renderStats(){const s=summary();$('pct').textContent=s.pct+'%';$('arc').style.strokeDashoffset=314.16*(1-s.pct/100);
 $('sItems').textContent=s.items+'/'+s.itemsTotal;$('sQuiz').textContent=s.quizzes+'/'+s.quizzesTotal}
 
-function renderAll(){renderStats();renderMaterials();renderQuizzes();renderExtra();renderReminder()}
+function renderAll(){renderStats();renderMaterials();renderQuizzes();renderExtra();renderMessages();renderPlan();renderReminder()}
 
 /* ---------- views ---------- */
-const VIEWS=['materials','group','quizzes','extra','account'];
+const VIEWS=['materials','plan','notes','messages','extra','quizzes','group','initiatives','account'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'materials';
-VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.onView?.(v)}
+VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});document.querySelectorAll('nav.tabs a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on){const p=a.parentNode,x=a.getBoundingClientRect(),y=p.getBoundingClientRect();p.scrollBy(x.left+x.width/2-y.left-y.width/2,0)}});if(v==='plan')renderPlan();window.onView?.(v)}
 addEventListener('hashchange',route);
 
 /* ---------- quiz ---------- */
@@ -546,8 +746,8 @@ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q._o[j]===q
 $('qx').innerHTML=`<div class="expl"><b>${ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+q.o[0]}</b> ${q.e}<span class="src">المصدر: ${QZ[Q.w].src}</span></div><div class="row" style="margin-top:12px"><button class="btn" id="nextQ">${Q.i+1<Q.list.length?'السؤال التالي':'عرض النتيجة'}</button></div>`;$('nextQ').focus()}
 
 /* ---------- events ---------- */
-document.addEventListener('change',e=>{const id=e.target.dataset?.id;
-if(id){if(e.target.checked)S.done[id]=true;else delete S.done[id];save('done.'+id);renderAll();$('c-'+id)?.focus({preventScroll:true})}
+document.addEventListener('change',e=>{const id=e.target.dataset?.id,fid=e.target.id;
+if(id){if(e.target.checked)S.done[id]=true;else delete S.done[id];save('done.'+id);renderAll();$(fid)?.focus({preventScroll:true})}
 if(e.target.id==='remindTime'&&e.target.value){S.remind=e.target.value;save('remind');renderReminder()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.dataset.quiz){openQuiz(t.dataset.quiz);return}
@@ -576,6 +776,8 @@ route();renderAll();
    users/{uid}         private: email, name and progress. Only its owner can read it.
    members/{uid}       what the group sees: name, counts, percentages.
    notes/{id}          a note on one material; files are stored in notes/{id}/parts/{n} in pieces under Firestore's 1 MB limit.
+   content/{id}        what the supervisor publishes: type 'mat', 'poster' or 'msg'; files in content/{id}/parts/{n}.
+   admins/{uid}        exists = this account is a supervisor. Created by hand in the Firebase console only.
    Who may read or write what is enforced by firestore.rules, not by this page. */
 const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const $ = id => document.getElementById(id);
@@ -681,7 +883,7 @@ function start([{ initializeApp }, A, F]) {
 
   window.cloudSave = path => {
     const s = window.app.get();
-    if (path === 'reset') pending = { reset: Date.now() };
+    if (path === 'reset') pending = { ...Object.fromEntries(Object.entries(pending).filter(([k]) => k.startsWith('plan.'))), reset: Date.now() };
     else {
       const [k, id] = path.split('.');
       pending[path] = id ? (s[k][id] ?? null) : s[k];
@@ -698,9 +900,9 @@ function start([{ initializeApp }, A, F]) {
     if (!keys.length && sentSum === sumKey) return;
     const up = { updated: F.serverTimestamp() };
     if (sent.reset) Object.assign(up, { 'state.done': s.done, 'state.quiz': s.quiz, 'state.remind': s.remind });
-    else for (const k of keys) up['state.' + k] = sent[k] === null ? F.deleteField() : sent[k];
+    for (const k of keys) if (k !== 'reset' && (!sent.reset || k.startsWith('plan.'))) up['state.' + k] = sent[k] === null ? F.deleteField() : sent[k];
     const member = { name: myName(), ...sum };
-    if (keys.some(k => k !== 'remind')) member.lastStudy = F.serverTimestamp();
+    if (keys.some(k => k !== 'remind' && !k.startsWith('plan.'))) member.lastStudy = F.serverTimestamp();
     busy = true;
     try {
       const b = F.writeBatch(db);
@@ -728,11 +930,12 @@ function start([{ initializeApp }, A, F]) {
     if (!data || !data.state) await F.setDoc(ref, { name: myName(), email: u.email || '', state: { done: {}, quiz: {} } }, { merge: true });
     if (user?.uid !== u.uid) return;
     const s = { remind: '20:00', ...(data?.state || {}) };
-    s.done = { ...(s.done || {}) }; s.quiz = { ...(s.quiz || {}) };
+    s.done = { ...(s.done || {}) }; s.quiz = { ...(s.quiz || {}) }; s.plan = { ...(s.plan || {}) };
     if (pending.reset) { s.done = {}; s.quiz = {}; }
     for (const [path, v] of Object.entries(pending)) {
       const [k, id] = path.split('.');
       if (k === 'remind') s.remind = v;
+      else if (k === 'plan') { if (v) s.plan[id] = v; else delete s.plan[id]; }
       else if (k === 'done') { if (v) s.done[id] = true; else delete s.done[id]; }
       else if (k === 'quiz' && v) {
         const c = s.quiz[id] || {};
@@ -753,12 +956,12 @@ function start([{ initializeApp }, A, F]) {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || !user) return;
     if (!ready) return connect();
-    if (!busy && !Object.keys(pending).length && !$('ov').classList.contains('on')) pull(user).catch(() => {});
+    if (!busy && !Object.keys(pending).length && !$('ov').classList.contains('on') && $('goalForm').hidden) pull(user).catch(() => {});
   });
 
   A.onAuthStateChanged(auth, async u => {
     user = u; ready = false;
-    stopGroup(); names.clear(); closeNotes();
+    stopGroup(); names.clear(); closeNotes(); closeEditor(); clearTab(); stopContent();
     root.classList.remove('checking');
     if (!u) { root.classList.add('locked'); return; }
     const owner = LS.get('pal-owner');
@@ -770,9 +973,10 @@ function start([{ initializeApp }, A, F]) {
       for (const w of Object.keys(s.quiz)) pending['quiz.' + w] ??= s.quiz[w];
     }
     LS.set('pal-owner', u.uid); keep();
-    $('acctName').value = myName(); $('acctEmail').textContent = u.email || '';
+    $('acctName').value = myName(); $('acctEmail').textContent = u.email || ''; $('acctUid').textContent = u.uid;
     root.classList.remove('locked');
     showView(location.hash.slice(1));
+    startContent(u);
     await connect();
   });
 
@@ -786,7 +990,7 @@ function start([{ initializeApp }, A, F]) {
     delete b.dataset.sure; b.textContent = 'تسجيل الخروج';
     await A.signOut(auth);
     pending = {}; keep(); LS.set('pal-owner', null); signupName = '';
-    window.app.clear(); sync('');
+    LS.set('pal-content', null); window.app.clear(); sync('');
   };
 
   $('nameForm').addEventListener('submit', async e => {
@@ -834,6 +1038,7 @@ function start([{ initializeApp }, A, F]) {
     $('gList').replaceChildren(ul);
   }
   function showView(v) {
+    if (v === 'notes' && user) loadTab();
     if (v !== 'group' || !user) return stopGroup();
     if (stop) return;
     $('gList').replaceChildren(el('p', 'small', 'جارٍ تحميل اللوحة…'));
@@ -850,13 +1055,16 @@ function start([{ initializeApp }, A, F]) {
     return names.get(uid) || 'مشارك';
   };
   const PART = 900000, MAX_FILE = 5 * 1024 * 1024, MAX_TEXT = 20000;
-  let item = null, opener = null, urls = [], uploading = false;
+  let item = null, opener = null, uploading = false, changed = false;
+  const urls = [];
   const nMsg = (t, ok) => setMsg($('nMsg'), t, ok);
 
   function closeNotes() {
     $('nv').classList.remove('on'); document.body.style.overflow = '';
-    urls.forEach(u => URL.revokeObjectURL(u)); urls = []; item = null;
+    urls.forEach(u => URL.revokeObjectURL(u)); urls.length = 0; item = null;
     $('nList').replaceChildren(); $('nForm').reset(); nMsg(''); opener?.isConnected && opener.focus(); opener = null;
+    if (changed && user && location.hash === '#notes') loadTab();
+    changed = false;
   }
   const tryClose = () => {
     if (uploading) return nMsg('انتظر حتى يكتمل الرفع.', true);
@@ -866,11 +1074,14 @@ function start([{ initializeApp }, A, F]) {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-notes]');
     if (!b || !user) return;
-    item = b.dataset.notes; opener = b; delete $('nClose').dataset.sure;
+    openNotes(b.dataset.notes, b);
+  });
+  function openNotes(id, from) {
+    item = id; opener = from; delete $('nClose').dataset.sure;
     $('nTitle').textContent = window.app.title(item);
     $('nv').classList.add('on'); document.body.style.overflow = 'hidden'; $('nClose').focus();
     loadNotes();
-  });
+  }
   $('nClose').onclick = tryClose;
   $('nv').addEventListener('click', e => { if (e.target.id === 'nv') tryClose(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && item) tryClose(); });
@@ -886,8 +1097,9 @@ function start([{ initializeApp }, A, F]) {
       const own = list(mine), others = list(shared).filter(n => n.uid !== uid);
       await Promise.all([...new Set(others.map(n => n.uid))].map(nameOf));
       if (item !== at || user?.uid !== uid) return;
-      const out = [el('h3', '', 'ملاحظاتي'), ...(own.length ? own.map(n => noteCard(n, true)) : [el('p', 'small', 'لم تضف ملاحظة على هذه المادة بعد.')]),
-        el('h3', '', 'ملاحظات المجموعة'), ...(others.length ? others.map(n => noteCard(n, false)) : [el('p', 'small', 'لم ينشر أحد من المجموعة ملاحظة هنا بعد.')])];
+      const ctx = { live: () => item === at, reload: () => { changed = true; return loadNotes(); }, msg: nMsg, urls };
+      const out = [el('h3', '', 'ملاحظاتي'), ...(own.length ? own.map(n => noteCard(n, true, ctx)) : [el('p', 'small', 'لم تضف ملاحظة على هذه المادة بعد.')]),
+        el('h3', '', 'ملاحظات المجموعة'), ...(others.length ? others.map(n => noteCard(n, false, ctx)) : [el('p', 'small', 'لم ينشر أحد من المجموعة ملاحظة هنا بعد.')])];
       $('nList').replaceChildren(...out);
     } catch (e) {
       if (item === at) $('nList').replaceChildren(el('p', 'banner late', e?.code === 'permission-denied' ? OLD_RULES : 'تعذّر تحميل الملاحظات. تحقق من الإنترنت ثم افتحها مجددًا.'));
@@ -895,46 +1107,49 @@ function start([{ initializeApp }, A, F]) {
   }
 
   const button = (text, cls, fn) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = () => fn(b); return b; };
-  function noteCard(n, own) {
+  function noteCard(n, own, ctx) {
     const c = el('div', 'note'), h = el('div', 'nhead'), acts = el('div', 'nacts');
     const date = n.created?.toDate?.().toLocaleDateString('ar', { day: 'numeric', month: 'long' }) || '';
-    h.append(el('b', '', own ? (n.shared ? 'منشورة للمجموعة' : 'لي فقط') : names.get(n.uid) || 'مشارك'), el('span', '', date));
+    h.append(el('b', '', own ? (n.shared ? 'ملاحظتي · منشورة للمجموعة' : 'ملاحظتي · لي فقط') : names.get(n.uid) || 'مشارك'), el('span', '', date));
     c.append(h);
     if (n.kind === 'text') { const t = el('div', 'nbody', n.text); t.dir = 'auto'; c.append(t); }
     else {
       const f = el('div', 'nbody', n.file); f.dir = 'auto'; c.append(f);
-      acts.append(button(n.kind === 'image' ? 'عرض الصورة' : 'تحميل ملف PDF', 'linkbtn', b => openFile(n, c, b)));
+      acts.append(button(n.kind === 'image' ? 'عرض الصورة' : 'تحميل ملف PDF', 'linkbtn', b => openFile(n, c, b, ctx)));
     }
     if (own) {
       acts.append(button(n.shared ? 'اجعلها لي فقط' : 'انشرها للمجموعة', 'linkbtn', async b => {
         b.disabled = true;
-        try { await F.updateDoc(F.doc(db, 'notes', n.id), { shared: !n.shared }); await loadNotes(); } catch (e) { b.disabled = false; nMsg('لم يتم التغيير، حاول مرة أخرى.'); }
+        try { await F.updateDoc(F.doc(db, 'notes', n.id), { shared: !n.shared }); await ctx.reload(); } catch (e) { b.disabled = false; ctx.msg('لم يتم التغيير، حاول مرة أخرى.'); }
       }), button('حذف', 'linkbtn del', async b => {
         if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'اضغط مرة أخرى للحذف نهائيًا'; return; }
         b.disabled = true;
         try {
           const bt = F.writeBatch(db);
           for (let i = 0; i < (n.parts || 0); i++) bt.delete(F.doc(db, 'notes', n.id, 'parts', String(i)));
-          bt.delete(F.doc(db, 'notes', n.id)); await bt.commit(); await loadNotes();
-        } catch (e) { b.disabled = false; nMsg('لم تُحذف، حاول مرة أخرى.'); }
+          bt.delete(F.doc(db, 'notes', n.id)); await bt.commit(); await ctx.reload();
+        } catch (e) { b.disabled = false; ctx.msg('لم تُحذف، حاول مرة أخرى.'); }
       }));
     }
     c.append(acts); return c;
   }
-  async function openFile(n, card, b) {
-    const at = item, label = b.textContent; b.disabled = true; b.textContent = 'جارٍ التحميل…';
+  async function download(col, n) {
+    const parts = await Promise.all(Array.from({ length: num(n.parts, 8) }, (_, i) => F.getDoc(F.doc(db, col, n.id, 'parts', String(i)))));
+    if (!parts.length || parts.some(p => !p.exists())) throw new Error('missing');
+    // The type is fixed here, never taken from the uploader, so a file can't run as a web page.
+    return URL.createObjectURL(new Blob(parts.map(p => p.data().data.toUint8Array()), { type: n.kind === 'image' ? 'image/jpeg' : 'application/pdf' }));
+  }
+  async function openFile(n, card, b, ctx) {
+    const label = b.textContent; b.disabled = true; b.textContent = 'جارٍ التحميل…';
     try {
-      const parts = await Promise.all(Array.from({ length: num(n.parts, 8) }, (_, i) => F.getDoc(F.doc(db, 'notes', n.id, 'parts', String(i)))));
-      if (!parts.length || parts.some(p => !p.exists())) throw 0;
-      if (item !== at) return;
-      // The type is fixed here, never taken from the uploader, so a file can't run as a web page.
-      const url = URL.createObjectURL(new Blob(parts.map(p => p.data().data.toUint8Array()), { type: n.kind === 'image' ? 'image/jpeg' : 'application/pdf' }));
-      urls.push(url);
+      const url = await download('notes', n);
+      if (!ctx.live()) return URL.revokeObjectURL(url);
+      ctx.urls.push(url);
       if (n.kind === 'image') { const i = el('img'); i.src = url; i.alt = n.file; card.insertBefore(i, card.lastChild); b.remove(); }
       else {
         const o = el('a', 'go', 'فتح'), d = el('a', 'linkbtn', 'تنزيل'); o.href = d.href = url; o.target = '_blank'; o.rel = 'noopener'; d.download = /\.pdf$/i.test(n.file) ? n.file : n.file + '.pdf'; b.replaceWith(o, d);
       }
-    } catch (e) { b.disabled = false; b.textContent = label; nMsg('تعذّر تحميل الملف، حاول مرة أخرى.'); }
+    } catch (e) { b.disabled = false; b.textContent = label; ctx.msg('تعذّر تحميل الملف، حاول مرة أخرى.'); }
   }
 
   async function toJpeg(file) {
@@ -946,7 +1161,7 @@ function start([{ initializeApp }, A, F]) {
         c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
         const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
         const b = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
-        if (b && (b.size <= PART || max === 1500)) return new Uint8Array(await b.arrayBuffer());
+        if (b && (b.size <= PART || max === 1500)) return { bytes: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height };
       }
     } catch (e) {} finally { URL.revokeObjectURL(url); }
     throw new Error('تعذّرت قراءة الصورة «' + file.name + '». جرّب حفظها بصيغة JPG.');
@@ -954,7 +1169,7 @@ function start([{ initializeApp }, A, F]) {
   // Turns a chosen file into { kind, file, text? , bytes? }, or throws an Error with a message for the person.
   async function prepare(file) {
     const name = file.name.slice(0, 120) || 'ملف';
-    if (file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(name)) return { kind: 'image', file: name, bytes: await toJpeg(file) };
+    if (file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(name)) return { kind: 'image', file: name, ...await toJpeg(file) };
     if (file.type === 'text/plain' || /\.txt$/i.test(name)) {
       const text = (await file.text()).trim();
       if (!text) throw new Error('الملف «' + name + '» فارغ.');
@@ -978,7 +1193,7 @@ function start([{ initializeApp }, A, F]) {
       b.set(ref, { ...base, file: n.file, parts });
       for (let i = 0; i < parts; i++) b.set(F.doc(db, 'notes', ref.id, 'parts', String(i)), { uid, data: F.Bytes.fromUint8Array(n.bytes.slice(i * PART, (i + 1) * PART)) });
     }
-    await b.commit(); // the note and all its pieces are saved together, or not at all
+    await b.commit(); changed = true; // the note and all its pieces are saved together, or not at all
   }
   $('nForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -1002,6 +1217,261 @@ function start([{ initializeApp }, A, F]) {
     uploading = false; btns.forEach(b => b.disabled = false);
     delete $('nClose').dataset.sure; if (item) loadNotes();
   });
+
+  /* ---------- notes tab: every note of one week, grouped by material ---------- */
+  let nWeek = 'w4', nTok = 0;
+  const tabUrls = [], ntMsg = (t, ok) => setMsg($('ntMsg'), t, ok);
+  function clearTab() { nTok++; tabUrls.forEach(u => URL.revokeObjectURL(u)); tabUrls.length = 0; $('notesBody').replaceChildren(); ntMsg(''); }
+  function drawTabNav() {
+    $('notesNav').replaceChildren(...[...window.app.weeks, { id: 'extra', n: 'إضافية' }].map(w => {
+      const b = el('button', w.id === nWeek ? 'cur' : ''); b.type = 'button'; b.dataset.nweek = w.id; b.setAttribute('aria-pressed', w.id === nWeek);
+      b.append(el('b', '', w.n.replace('الأسبوع ', ''))); return b;
+    }));
+    const keep = $('noteFor').value;
+    $('noteFor').replaceChildren(...window.app.noteItems(nWeek).map(id => { const o = el('option', '', window.app.title(id)); o.value = id; return o; }));
+    if (window.app.noteItems(nWeek).includes(keep)) $('noteFor').value = keep;
+  }
+  $('notesNav').addEventListener('click', e => {
+    const b = e.target.closest('[data-nweek]'); if (!b) return;
+    nWeek = b.dataset.nweek; loadTab(); $('notesNav').querySelector('.cur').focus({ preventScroll: true });
+  });
+  $('noteAdd').onclick = () => { if (user && $('noteFor').value) openNotes($('noteFor').value, $('noteAdd')); };
+  async function loadTab() {
+    clearTab(); drawTabNav();
+    const tok = nTok, uid = user.uid, ids = window.app.noteItems(nWeek), col = F.collection(db, 'notes');
+    const ctx = { live: () => tok === nTok, reload: loadTab, msg: ntMsg, urls: tabUrls };
+    $('notesBody').append(el('p', 'small', 'جارٍ تحميل الملاحظات…'));
+    try {
+      const chunks = []; for (let i = 0; i < ids.length; i += 30) chunks.push(ids.slice(i, i + 30));
+      const [mine, ...shared] = await Promise.all([F.getDocs(F.query(col, F.where('uid', '==', uid))),
+        ...chunks.map(c => F.getDocs(F.query(col, F.where('shared', '==', true), F.where('item', 'in', c), F.limit(300))))]);
+      const row = d => ({ ...d.data(), id: d.id }), others = shared.flatMap(s => s.docs.map(row)).filter(n => n.uid !== uid);
+      // My notes on a material that was later deleted still show, under the additional materials.
+      const own = mine.docs.map(row).filter(n => ids.includes(n.item) || (nWeek === 'extra' && !window.app.title(n.item)));
+      await Promise.all([...new Set(others.map(n => n.uid))].map(nameOf));
+      if (tok !== nTok) return;
+      const all = [...own, ...others].sort((a, b) => (b.created?.toMillis?.() || 0) - (a.created?.toMillis?.() || 0));
+      const groups = [...ids, ...new Set(own.map(n => n.item).filter(i => !ids.includes(i)))].map(id => [id, all.filter(n => n.item === id)]).filter(g => g[1].length);
+      $('notesBody').replaceChildren(...(groups.length ? groups.map(([id, list]) => {
+        const g = el('div', 'ngroup'); g.append(el('h3', '', window.app.title(id) || 'مادة محذوفة'), ...list.map(n => noteCard(n, n.uid === uid, ctx))); return g;
+      }) : [el('p', 'card', 'لا ملاحظات هنا بعد. اختر مادة من الأعلى وأضف أول ملاحظة.')]));
+    } catch (e) {
+      if (tok === nTok) $('notesBody').replaceChildren(el('p', 'banner late', e?.code === 'permission-denied' ? OLD_RULES : 'تعذّر تحميل الملاحظات. تحقق من الإنترنت ثم أعد فتح القسم.'));
+    }
+  }
+
+  /* ---------- what the supervisor publishes: materials, posters, lecturers' messages ---------- */
+  let stopC = null, isAdmin = false, edit = null, saving = false, cands = [];
+  function stopContent() {
+    if (stopC) { stopC(); stopC = null; }
+    window.app.blobs.forEach(u => u !== 'err' && URL.revokeObjectURL(u)); window.app.blobs.clear();
+    isAdmin = false; window.app.setAdmin(false); cands = []; $('tgList').replaceChildren(); $('tgFile').value = ''; setMsg($('tgMsg'), '');
+  }
+  async function startContent(u) {
+    try { const c = JSON.parse(LS.get('pal-content') || 'null'); if (Array.isArray(c)) window.app.setContent(c); } catch (e) {} // last copy, for offline
+    stopC = F.onSnapshot(F.query(F.collection(db, 'content'), F.limit(1000)), s => {
+      const list = s.docs.map(d => { const { created, ...x } = d.data({ serverTimestamps: 'estimate' }); return { ...x, title: String(x.title || ''), week: String(x.week || ''), id: d.id, at: created?.toMillis?.() || 0 }; });
+      if (s.metadata.fromCache && !list.length) return;
+      LS.set('pal-content', JSON.stringify(list)); window.app.setContent(list);
+      if (location.hash === '#notes') drawTabNav();
+    }, e => { if (e?.code === 'permission-denied') window.app.setContent([], OLD_RULES); });
+    $('admState').textContent = '';
+    try {
+      const a = await F.getDoc(F.doc(db, 'admins', u.uid));
+      if (user?.uid !== u.uid) return;
+      isAdmin = a.exists();
+    } catch (e) { isAdmin = false; }
+    if (user?.uid !== u.uid) return;
+    window.app.setAdmin(isAdmin);
+    $('admState').textContent = isAdmin ? 'الإشراف مفعّل لهذا الحساب.' : 'هذا الحساب ليس مشرفًا.';
+  }
+  $('uidCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('acctUid').textContent); $('uidCopy').textContent = 'نُسخ ✓'; }
+    catch (e) { getSelection().selectAllChildren($('acctUid')); }
+  };
+  const loading = new Set(), content = id => window.app.content().find(c => c.id === id);
+  window.loadFile = async c => {
+    const k = window.app.fkey(c);
+    if (!user || loading.has(k)) return;
+    loading.add(k);
+    const uid = user.uid;
+    let u; try { u = await download('content', c); } catch (e) { u = 'err'; }
+    loading.delete(k);
+    if (user?.uid !== uid) { if (u !== 'err') URL.revokeObjectURL(u); return; }
+    window.app.blobs.set(k, u); window.app.redraw();
+  };
+
+  const TYPES = { msg: ['رسالة من لقاء', 'اسم المحاضر', 'رابط تسجيل (اختياري)', ''], mat: ['مادة إضافية', 'عنوان المادة', 'الرابط', 'أو ارفع ملف PDF أو صورة'], poster: ['ملصق ', '', '', 'صورة الملصق'] };
+  const option = (v, t) => { const o = el('option', '', t); o.value = v; return o; };
+  const weekOptions = (sel, general) => { sel.replaceChildren(...(general ? [option('', 'عام، بلا أسبوع')] : []), ...window.app.allWeeks.map(w => option(w, window.app.weekName(w)))); };
+  const cMsg = (t, ok) => setMsg($('cMsg'), t, ok);
+  function openEditor(type, old, w, from) {
+    const t = TYPES[type]; edit = { type, old, w, from };
+    $('cForm').reset(); cMsg('');
+    $('cForm').querySelectorAll('[data-for]').forEach(d => { d.hidden = !d.dataset.for.split(' ').includes(type); });
+    weekOptions($('cWeek'), type === 'mat');
+    $('cHead').textContent = (old && type !== 'poster' ? 'تعديل: ' : '') + t[0] + (type === 'poster' ? window.app.weekName(w) : '');
+    $('cTitleL').textContent = t[1]; $('cUrlL').textContent = t[2]; $('cFileL').textContent = t[3] + (type === 'mat' && old?.parts ? ' (يستبدل الملف الحالي)' : '');
+    $('cFile').accept = type === 'poster' ? 'image/*' : 'application/pdf,.pdf,image/*';
+    const last = window.app.weeks[window.app.weeks.length - 1].id;
+    $('cWeek').value = old ? old.week : type === 'msg' ? last : '';
+    if (old && type !== 'poster') { $('cTitle').value = old.title; $('cUrl').value = old.url || ''; $('cText').value = old.text || ''; $('cTag').value = old.tag || 'ملف'; }
+    $('cv').classList.add('on'); document.body.style.overflow = 'hidden'; $('cClose').focus();
+  }
+  function closeEditor() {
+    if (!edit) return;
+    $('cv').classList.remove('on'); document.body.style.overflow = ''; edit.from?.isConnected && edit.from.focus(); edit = null;
+  }
+  const askClose = () => {
+    if (saving) return cMsg('انتظر حتى يكتمل الحفظ.', true);
+    closeEditor();
+  };
+  $('cClose').onclick = askClose;
+  addEventListener('keydown', e => { if (e.key === 'Escape' && edit) askClose(); });
+
+  const goodUrl = s => { try { const u = new URL(s); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; } };
+  async function saveContent(type, fields, f, old) {
+    const ref = type === 'poster' ? F.doc(db, 'content', 'poster-' + fields.week) : old ? F.doc(db, 'content', old.id) : F.doc(F.collection(db, 'content'));
+    const b = F.writeBatch(db), data = { type, ...fields };
+    if (!old) data.created = F.serverTimestamp();
+    if (f) {
+      const n = Math.ceil(f.bytes.length / PART);
+      Object.assign(data, { kind: f.kind, file: f.file, parts: n, rev: Date.now() }, f.kind === 'image' ? { w: f.w, h: f.h } : {});
+      for (let i = 0; i < n; i++) b.set(F.doc(ref, 'parts', String(i)), { data: F.Bytes.fromUint8Array(f.bytes.slice(i * PART, (i + 1) * PART)) });
+      for (let i = n; i < (old?.parts || 0); i++) b.delete(F.doc(ref, 'parts', String(i)));
+    }
+    b.set(ref, data, { merge: true });
+    await b.commit();
+  }
+  const saveErr = e => e?.code === 'permission-denied' ? 'هذا الحساب ليس مشرفًا، أو لم تُنشر القواعد الجديدة.' : e?.code ? 'لم يُحفظ. تحقق من الإنترنت ثم أعد المحاولة.' : e.message;
+  $('cForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (saving || !edit) return;
+    const { type, old, w } = edit, file = $('cFile').files[0], raw = $('cUrl').value.trim(), url = raw && goodUrl(raw);
+    const title = $('cTitle').value.trim(), text = $('cText').value.trim();
+    if (type === 'poster') { if (!file) return cMsg('اختر صورة الملصق.'); }
+    else {
+      if (!title) return cMsg(type === 'msg' ? 'اكتب اسم المحاضر.' : 'اكتب عنوان المادة.');
+      if (raw && !url) return cMsg('الرابط غير صحيح. يجب أن يبدأ بـ https://');
+      if (type === 'msg' && !text && !url) return cMsg('اكتب نص الرسالة أو أضف رابطًا.');
+      if (type === 'mat' && !url && !file && !old?.parts) return cMsg('أضف رابطًا أو ملفًا.');
+    }
+    if (navigator.onLine === false) return cMsg('لا يوجد اتصال بالإنترنت.');
+    const ctl = $('cForm').querySelectorAll('button, input, select, textarea');
+    saving = true; ctl.forEach(x => x.disabled = true); cMsg('جارٍ الحفظ…', true);
+    try {
+      const f = file && type !== 'msg' ? await prepare(file) : null;
+      if (f && (!f.bytes || (type === 'poster' && f.kind !== 'image'))) throw new Error(type === 'poster' ? 'الملصق يجب أن يكون صورة.' : 'المسموح ملف PDF أو صورة.');
+      await saveContent(type, type === 'poster' ? { week: w, title: '' } : type === 'msg' ? { week: $('cWeek').value, title, text, url } : { week: $('cWeek').value, title, tag: $('cTag').value, url }, f, old);
+      saving = false; closeEditor();
+    } catch (err) { cMsg(saveErr(err)); }
+    saving = false; ctl.forEach(x => x.disabled = false);
+  });
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t || !user) return;
+    const d = t.dataset;
+    if (d.cfile) { const c = content(d.cfile); if (!c) return; t.disabled = true; t.textContent = 'جارٍ التحميل…'; window.loadFile(c); return; }
+    if (!isAdmin) return;
+    if (d.cadd) return openEditor(d.cadd, d.cadd === 'poster' ? content('poster-' + d.w) : null, d.w, t);
+    if (d.cedit) { const c = content(d.cedit); if (c) openEditor(c.type, c, c.week, t); return; }
+    if (d.cdel) {
+      if (!d.sure) { d.sure = 1; t.textContent = 'اضغط مرة أخرى للحذف نهائيًا'; return; }
+      const c = content(d.cdel); if (!c) return;
+      t.disabled = true;
+      try {
+        const b = F.writeBatch(db);
+        for (let i = 0; i < (c.parts || 0); i++) b.delete(F.doc(db, 'content', c.id, 'parts', String(i)));
+        b.delete(F.doc(db, 'content', c.id)); await b.commit();
+      } catch (err) { t.disabled = false; t.textContent = 'لم يُحذف. حاول مرة أخرى'; }
+    }
+  });
+
+  /* ---------- import from a Telegram export (read in this browser only; only chosen rows are published) ---------- */
+  const tgMsg = (t, ok) => setMsg($('tgMsg'), t, ok);
+  const guessTag = u => /youtu\.?be|vimeo|tiktok|\/reel|facebook\.com\/watch/i.test(u) ? 'فيديو' : /spotify|soundcloud|podcast/i.test(u) ? 'بودكاست' : /\.pdf($|\?)|drive\.google|docs\.google|dropbox/i.test(u) ? 'ملف' : 'مقال';
+  const firstLine = t => (t.replace(/https?:\/\/\S+/g, ' ').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).find(x => /[\p{L}]{3}/u.test(x)) || '').slice(0, 150);
+  function fromJson(text) {
+    const j = JSON.parse(text), chats = Array.isArray(j.messages) ? [j] : Array.isArray(j.chats?.list) ? j.chats.list : null;
+    if (!chats) throw new Error('هذا ليس ملف تصدير من Telegram. اختر result.json.');
+    const out = [];
+    for (const c of chats) for (const m of Array.isArray(c.messages) ? c.messages : []) {
+      const ps = [].concat(m.text ?? []), full = ps.map(p => typeof p === 'string' ? p : p?.text || '').join('');
+      const links = ps.filter(p => p && typeof p === 'object').map(p => p.type === 'text_link' ? p.href : p.type === 'link' ? p.text : '').filter(Boolean);
+      for (const u of links.length ? links : full.match(/https?:\/\/\S+/g) || []) out.push({ u, full, date: String(m.date || '').slice(0, 10) });
+    }
+    return out;
+  }
+  function fromHtml(text) {
+    const doc = new DOMParser().parseFromString(text, 'text/html'), ms = [...doc.querySelectorAll('.message')];
+    if (!ms.length) throw new Error('هذا ليس ملف تصدير من Telegram. اختر result.json.');
+    return ms.flatMap(m => {
+      const t = m.querySelector('.text'); if (!t) return [];
+      t.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+      const d = (m.querySelector('.date')?.title || '').match(/^(\d\d)\.(\d\d)\.(\d{4})/);
+      return [...t.querySelectorAll('a[href]')].map(a => ({ u: a.getAttribute('href'), full: t.textContent.trim(), date: d ? `${d[3]}-${d[2]}-${d[1]}` : '' }));
+    });
+  }
+  $('tgFile').addEventListener('change', async () => {
+    const files = [...$('tgFile').files]; cands = []; $('tgList').replaceChildren();
+    if (!files.length) return tgMsg('');
+    tgMsg('جارٍ القراءة…', true);
+    const found = [], bad = []; let known = 0;
+    for (const f of files) {
+      try {
+        if (/\.pdf$/i.test(f.name)) found.push({ f, full: f.name.replace(/\.pdf$/i, '').replace(/_/g, ' '), date: '' });
+        else found.push(...(/\.html?$/i.test(f.name) ? fromHtml : fromJson)(await f.text()));
+      } catch (e) { bad.push(f.name + ': ' + (e instanceof SyntaxError ? 'الملف غير صالح. اختر result.json.' : e.message)); }
+    }
+    const seen = new Map();
+    for (const x of found.sort((a, b) => b.date.localeCompare(a.date))) {
+      if (!x.f) {
+        x.u = goodUrl(/^https?:/i.test(x.u) ? x.u : 'https://' + x.u);
+        // Links into Telegram itself and meeting rooms are not study materials.
+        if (!x.u || x.u.length > 2000 || /^https?:\/\/(www\.)?(t\.me|telegram\.me|meet\.google\.com|([\w-]+\.)?zoom\.us)\//i.test(x.u) ) continue;
+        const k = window.app.linkKey(x.u), twin = seen.get(k);
+        if (twin) { if (!firstLine(twin.full)) twin.full = x.full; continue; } // same link sent again: keep the message that describes it
+        seen.set(k, x);
+        if (window.app.known(x.u)) { known++; continue; }
+      }
+      cands.push(x);
+    }
+    drawCands();
+    tgMsg([cands.length ? `وجدنا ${cands.length} من المواد الجديدة. اختر ما تريد نشره.` : 'لم نجد روابط جديدة.', known ? `استُبعد ${known} من الروابط الموجودة في الموقع.` : '', ...bad].filter(Boolean).join(' '), cands.length > 0);
+  });
+  function drawCands(all) {
+    const show = all ? cands : cands.slice(0, 100);
+    const rows = show.map((x, i) => {
+      const r = el('div', 'tgrow'), c = el('input'), body = el('div'), title = el('input'), sel = el('div', 'row'), tag = el('select'), week = el('select');
+      c.type = 'checkbox'; title.type = 'text'; title.maxLength = 200; title.dir = 'auto';
+      title.value = x.title ?? (firstLine(x.full) || (x.u ? new URL(x.u).hostname.replace(/^www\./, '') : x.full)); c.setAttribute('aria-label', 'نشر المادة ' + (i + 1)); title.setAttribute('aria-label', 'العنوان');
+      tag.replaceChildren(...[...$('cTag').options].map(o => option(o.value, o.value))); tag.value = x.f ? 'ملف' : guessTag(x.u); tag.setAttribute('aria-label', 'النوع');
+      weekOptions(week, true); week.setAttribute('aria-label', 'الأسبوع');
+      const src = x.u ? el('a', 'src', (x.date ? x.date + ' · ' : '') + x.u.slice(0, 90)) : el('span', 'src', 'ملف من جهازك: ' + x.f.name);
+      if (x.u) { src.href = x.u; src.target = '_blank'; src.rel = 'noopener'; }
+      src.dir = 'ltr'; sel.append(tag, week); body.append(title, src, sel); r.append(c, body);
+      x.ui = { c, title, tag, week }; return r;
+    });
+    if (!rows.length) return $('tgList').replaceChildren();
+    const bar = el('div', 'row'); bar.style.marginTop = '12px';
+    bar.append(button('نشر المختار', 'btn', publishCands));
+    if (show.length < cands.length) bar.append(el('span', 'small', `تظهر أحدث ${show.length} من ${cands.length}. انشر المختار أو اعرض الباقي.`), button('اعرض الكل', 'linkbtn', () => drawCands(true)));
+    $('tgList').replaceChildren(...rows, bar);
+  }
+  async function publishCands(b) {
+    const list = cands.filter(x => x.ui?.c.checked);
+    if (!list.length) return tgMsg('ضع علامة على مادة واحدة على الأقل.');
+    if (list.some(x => !x.ui.title.value.trim())) return tgMsg('اكتب عنوانًا لكل مادة مختارة.');
+    b.disabled = true; let n = 0; const fails = [];
+    for (const x of list) {
+      tgMsg(`جارٍ النشر ${n + 1} من ${list.length}…`, true);
+      try {
+        await saveContent('mat', { week: x.ui.week.value, title: x.ui.title.value.trim(), tag: x.ui.tag.value, url: x.u || '' }, x.f ? await prepare(x.f) : null);
+        n++; cands = cands.filter(y => y !== x); x.ui.c.closest('.tgrow').remove();
+      } catch (e) { fails.push(saveErr(e)); if (e?.code) break; }
+    }
+    b.disabled = false; if (!cands.length) { $('tgList').replaceChildren(); $('tgFile').value = ''; }
+    tgMsg(`نُشر ${n} من ${list.length}. ${[...new Set(fails)].join(' ')}`, !fails.length);
+  }
 }
 </script>
 </body>
